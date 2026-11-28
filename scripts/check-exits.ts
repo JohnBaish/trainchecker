@@ -50,6 +50,8 @@ eq('Portsmouth Harbour: the station', stationLine('Portsmouth Harbour', T.PMH), 
 eq('Portsmouth Harbour: platforms 1 and 4', [trainLine(T.PMH, '1', false), trainLine(T.PMH, '4', false)], ['Your train is due into platform 1. The exit is right there.', 'Your train is due into platform 4. Walk to the end of the platform and round to your right, to the exit on platform 1.'])
 eq('Portsmouth Harbour: the guide, platform 5', toPlatform(T.PMH, '5', undefined, pmhFix)!.join(' '), 'From the main station entrance, walk towards your right and round to platform 5.')
 eq('no “the The” in any guide answer', Object.entries(T).flatMap(([c, e]) => Object.keys(e.p).map((p) => toPlatform(e, p, (links as never as Record<string, never>)[c], (fixes as unknown as Record<string, never>)[c])?.join(' ') ?? '')).filter((x) => /\bthe The\b/.test(x)).slice(0, 3), [])
+// Downham Market (John, November 28th 2026): not in the map data, the whole station from his description.
+eq('Downham Market: platforms 1 and 2', [trainLine(T.DOW, '1', false).includes('halfway along the platform'), trainLine(T.DOW, '2', false).startsWith('Your train is due into platform 2, on the river side of the station.')], [true, true])
 const padFix = (await import('../src/data/to-platform.json', { with: { type: 'json' } })).default.PAD as never
 eq('no “Sheldon Square” left at Paddington', JSON.stringify(['1','2','3','4','5','6','7','8','9','10','11','12','14','A','B'].map((p) => [trainLine(T.PAD, p, false), toPlatform(T.PAD, p, undefined, padFix)])).includes('Sheldon'), false)
 // Up or down where the station map shows which; never "up or down" (John, November 22nd 2026).

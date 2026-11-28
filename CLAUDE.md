@@ -76,6 +76,21 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 28th 2026: Downham Market in John's words; live (`main`; Claude Code)
+
+- **John:** Downham Market wasn't in either table (not in the map data), so it had no Exits, no location guide and nothing
+  in Connections. His description: two platforms either side of the level crossing on Railway Road; platform 1 on the
+  town side (the main station building halfway along, and an exit at the level crossing end), platform 2 on the river
+  side (both exits at the level crossing end, by the car park and onto Railway Road); changing means leaving and walking
+  round over the level crossing. Lines drafted twice ("we've gone to the other extreme and lost some of the colour"),
+  then his words for platform 1's second exit ("…which brings you out just round from the town side of the Railway Road
+  level crossing") and platform 2's opening ("…on the river side of the station").
+- **Built:** `DOW` in the three corrections files (a whole `reading`, `line`, `say`; the guide's `say`; `pairs`).
+  `apply_links_overrides.py` now makes an entry for a station the map doesn't have. The tables rebuilt; only Downham
+  Market changes.
+- **Checked:** check-exits 130, check-connection 51; all 11 scripts, `tsc -b`, lint, build. Not checked in a browser (no
+  saved Downham Market board). Merged at John's word.
+
 ### November 28th 2026: Portsmouth Harbour in John's words; "the entrance on The Hard"; live (`main`; Claude Code)
 
 - **John:** one exit, by platform 1 (no Clock Street entrance; the footbridge left out as confusing); platform 2 not

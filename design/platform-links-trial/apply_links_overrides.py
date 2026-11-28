@@ -10,7 +10,8 @@ t = json.load(open(path))
 for crs, o in ov.items():
     if crs.startswith('_'):
         continue
-    st = t[crs]
+    # A station the map doesn't have (Downham Market): John's words alone make its entry.
+    st = t.setdefault(crs, {"g": [], "x": ""})
     if 'islands' in o:
         want = {p for isl in o['islands'] for p in isl}
         for g, grp in enumerate(st['g']):

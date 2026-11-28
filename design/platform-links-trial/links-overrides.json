@@ -288,5 +288,28 @@
     "which means walking to the end of the platform and round"
    ]
   ]
+ },
+ "DOW": {
+  "_who": "John, November 28th 2026: between the platforms, out of the station and round by the road over the level crossing. Not in the map data, so the entry is made here.",
+  "pairs": [
+   [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    "which means leaving the station and walking round by the road over the level crossing"
+   ],
+   [
+    [
+     "2"
+    ],
+    [
+     "1"
+    ],
+    "which means leaving the station and walking round by the road over the level crossing"
+   ]
+  ]
  }
 }

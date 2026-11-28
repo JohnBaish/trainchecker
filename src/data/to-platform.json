@@ -80,5 +80,12 @@
    "4": "From the main station entrance, walk towards your right and round to platform 4.",
    "5": "From the main station entrance, walk towards your right and round to platform 5."
   }
+ },
+ "DOW": {
+  "_who": "John, November 28th 2026: see exits-overrides.json.",
+  "say": {
+   "1": "Platform 1 is on the town side. Go in by the main station building, halfway along the platform, or from Railway Road at the level crossing end.",
+   "2": "Platform 2 is across the level crossing from the town. Go in from the car park or from Railway Road, both at the level crossing end of the platform."
+  }
  }
 }

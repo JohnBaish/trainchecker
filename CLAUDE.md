@@ -76,6 +76,14 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 28th 2026: level crossings in Connections left as they are (notes only, straight to `main`; Claude Code)
+
+- **John (Littleport):** the station map shows a barrow crossing where Connections says "across the level crossing";
+  explained (a platform-level crossing usually for staff, passengers only with staff, if at all). He thinks Littleport
+  is "right enough": left as it is. The same "across the level crossing" from the map data is at 113 stations, some
+  probably barrow crossings (Exits has never used map-data level crossings, since November 22nd); John: leave them,
+  and correct stations one by one as he comes across them.
+
 ### November 28th 2026: Kings Lynn in John's words; live (`main`; Claude Code)
 
 - **John:** a terminus with two platforms, both leading to the concourse and the main exit on Blackfriars Road; the way

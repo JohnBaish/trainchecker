@@ -76,6 +76,18 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 28th 2026: Kings Lynn in John's words; live (`main`; Claude Code)
+
+- **John:** a terminus with two platforms, both leading to the concourse and the main exit on Blackfriars Road; the way
+  out to "the parking on the park side" (platform 1's side; "parking" so "park" isn't said twice) is just round from the
+  concourse; platform 2 has its own side exit, with ticket barriers, to "the car park on the Morrisons side", near the
+  concourse end of the train. Each platform's answers mention both car parks (John); the barriers named wherever
+  someone passes them. Changing: "…which means walking round through the concourse". "Morrisons" without an apostrophe,
+  as the supermarket writes it. Every line drafted and agreed with him.
+- **Built:** `KLN` in the three corrections files (a whole `reading`, `line`, `say`; the guide's `say`; `pairs`). The
+  tables rebuilt; only Kings Lynn changes.
+- **Checked:** check-exits 132, check-connection 52; all 11 scripts, `tsc -b`, lint, build. Merged at John's word.
+
 ### November 28th 2026: Downham Market in John's words; live (`main`; Claude Code)
 
 - **John:** Downham Market wasn't in either table (not in the map data), so it had no Exits, no location guide and nothing

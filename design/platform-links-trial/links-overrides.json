@@ -311,5 +311,28 @@
     "which means leaving the station and walking round by the road over the level crossing"
    ]
   ]
+ },
+ "KLN": {
+  "_who": "John, November 28th 2026: between the platforms, round through the concourse (a terminus).",
+  "pairs": [
+   [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    "which means walking round through the concourse"
+   ],
+   [
+    [
+     "2"
+    ],
+    [
+     "1"
+    ],
+    "which means walking round through the concourse"
+   ]
+  ]
  }
 }

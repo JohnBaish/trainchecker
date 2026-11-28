@@ -525,5 +525,63 @@
    "1": "Your train is due into platform 1. The exit by the main station building is halfway along the platform, or there’s another which brings you out just round from the town side of the Railway Road level crossing.",
    "2": "Your train is due into platform 2, on the river side of the station. Both exits are at the level crossing end of the platform: one by the car park, and one onto Railway Road. For the town, cross the level crossing."
   }
+ },
+ "KLN": {
+  "_who": "John, November 28th 2026: a terminus with two platforms, both leading to the concourse and the main exit on Blackfriars Road; the way out to the parking on the park side (platform 1's side) is just round from the concourse; platform 2 has its own side exit, with ticket barriers, to the car park on the Morrisons side, near the concourse end. Lines agreed with John.",
+  "reading": {
+   "_why": "John, November 28th 2026 (above).",
+   "exits": [
+    {
+     "name": "Blackfriars Road",
+     "by": []
+    },
+    {
+     "name": "the parking on the park side",
+     "by": []
+    },
+    {
+     "name": "the car park on the Morrisons side",
+     "by": [
+      "2"
+     ]
+    }
+   ],
+   "platforms": {
+    "1": [
+     [
+      0,
+      "c"
+     ],
+     [
+      1,
+      "c"
+     ],
+     [
+      2,
+      "c"
+     ]
+    ],
+    "2": [
+     [
+      2,
+      "l"
+     ],
+     [
+      0,
+      "c"
+     ],
+     [
+      1,
+      "c"
+     ]
+    ]
+   },
+   "kind": "mixed"
+  },
+  "line": "At Kings Lynn, both platforms lead to the concourse and the main exit on Blackfriars Road. Just round from the concourse there’s also a way out to the parking on the park side, and platform 2 has its own side exit to the car park on the Morrisons side.",
+  "say": {
+   "1": "Your train is due into platform 1. Walk along to the concourse for the main exit on Blackfriars Road, or go just round from the concourse for the parking on the park side. For the car park on the Morrisons side, go through the concourse and a little way along platform 2 to its side exit, through the ticket barriers.",
+   "2": "Your train is due into platform 2. There’s a side exit to the car park on the Morrisons side, near the concourse end of the train. Or walk along to the concourse for the main exit on Blackfriars Road; the way out to the parking on the park side is just round from there."
+  }
  }
 }

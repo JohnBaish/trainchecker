@@ -87,5 +87,12 @@
    "1": "Platform 1 is on the town side. Go in by the main station building, halfway along the platform, or from Railway Road at the level crossing end.",
    "2": "Platform 2 is across the level crossing from the town. Go in from the car park or from Railway Road, both at the level crossing end of the platform."
   }
+ },
+ "KLN": {
+  "_who": "John, November 28th 2026: see exits-overrides.json.",
+  "say": {
+   "1": "From the main entrance on Blackfriars Road, go through the concourse to platform 1. From the parking on the park side, go in just round from the concourse and through it to platform 1. From the car park on the Morrisons side, go in through the ticket barriers at platform 2’s side entrance, then round through the concourse to platform 1.",
+   "2": "From the main entrance on Blackfriars Road, go through the concourse to platform 2. From the car park on the Morrisons side, the side entrance leads through the ticket barriers straight onto platform 2, near the concourse end. From the parking on the park side, go in just round from the concourse and through it to platform 2."
+  }
  }
 }

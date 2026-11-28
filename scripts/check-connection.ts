@@ -162,6 +162,7 @@ eq('Paddington: platform 14', [howToGet(links.PAD, '12', '14'), howToGet(links.P
 eq('Paddington: 10 to 12 and 1 to 9, the concourse or the footbridges', [howToGet(links.PAD, '9', '10'), howToGet(links.PAD, '11A', '3')], Array(2).fill('which means going onto the concourse and round, or over the footbridges'))
 eq('Portsmouth Harbour: 4 and 5, and round', [howToGet(links.PMH, '4', '5'), howToGet(links.PMH, '1', '3'), howToGet(links.PMH, '5', '1')], ['just across the platform', 'which means walking to the end of the platform and round', 'which means walking to the end of the platform and round'])
 eq('Downham Market: round by the level crossing', [howToGet(links.DOW, '1', '2'), howToGet(links.DOW, '2', '1')], Array(2).fill('which means leaving the station and walking round by the road over the level crossing'))
+eq('Kings Lynn: round through the concourse', howToGet(links.KLN, '2', '1'), 'which means walking round through the concourse')
 eq('Paddington: the Elizabeth Line', [howToGet(links.PAD, '8', 'A'), howToGet(links.PAD, 'B', '11')], ['which means going out through the Eastbourne Terrace exit and in at the Elizabeth Line entrance next to it', 'which means going up to Eastbourne Terrace and in at the main station’s entrance there'])
 console.log(`check-connection: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

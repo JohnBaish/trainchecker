@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### November 29th 2026: Connections further ahead (branch `claude/connections-ahead`, not merged; Claude Code)
+### November 29th 2026: Connections further ahead, and the planned connection; live (branch `claude/connections-ahead`, merged the same day; Claude Code)
 
 - **John:** offer every train in the next two and a half hours in Connections (people plan further ahead);
   "It's too early to say" instead of "You should be fine" where it's only the timetable; the rest as proposed.
@@ -95,6 +95,22 @@ given its own branch). Before committing there, run
   the headings), `tsc -b`, lint, build; `design/previews/connection-ahead/` (`list.mjs`: Reading to Paddington
   at 6.24pm, 43 trains in four groups, the answer under the tapped row; `ahead.mjs`) at 1200px light and 390px
   dark: no errors, no sideways scroll. On a phone the open list is about 3,700px tall.
+- **John:** Connections said "you should be fine" about a later train when the planned one was missed. Agreed: the
+  answer starts from the **planned connection**, the first train to C leaving at least five minutes after your train's
+  timetabled arrival (`PLAN_GAP`, `firstChoice()`); the railway's minimum connection times aren't in the Knowledgebase
+  Stations feed (all 34 files, 2,618 stations, checked with its key), probably only in the timetable files, whose
+  licence is research only. Then, said conditionally (John): 2 late but tight ("…which leaves you four minutes to
+  change trains."); 3 missed ("…so you won't make the 3.39pm to Torquay, if that's the one you'd planned on taking.");
+  4 unlikely; 5 cancelled ("…so if that's the one you'd planned on taking, the next one is…"); 6 the onward train late
+  too (as before); 7 an earlier train now possible ("If you're quick, you might make the earlier 3.06…"); 8 too early to
+  say, in John's words ("…can only go on the timetable, which says you'll have 10 minutes to change trains."); 9 a train
+  chosen: about that train only. Every alternative now says when it gets there and how much later ("…get you to Torquay
+  at 4.15, 26 minutes later than planned"; "26 minutes later" when nothing has gone wrong). You can still ask about any
+  other train. `choices()` now starts from the earlier of the timetabled and expected arrival.
+- **Checked:** `npm run check` (check-connection 67: each case word for word on the Ivybridge boards, the planned train
+  at Twyford to Reading for Swindon, case 7 only when it can be made; the old tight and unlikely examples now ask for
+  their train by name, as by the timetable they aren't the plan); `tsc -b`, lint, build; `ahead.mjs` and `list.mjs`
+  at 1200px light and 390px dark: no errors, no sideways scroll. **John:** "build and move straight to main".
 
 ### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 

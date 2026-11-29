@@ -68,13 +68,27 @@ function ordered(arr: string, trains: Onward[]) {
  *  expected to leave, six at most. Slower trains stay in, as people may be booked on them (John). */
 export function choices(mine: Mine, trains: Onward[]): Onward[] {
   if (!mine.exp) return []
-  return ordered(mine.exp, trains).filter((x) => x.g >= -10).slice(0, 6).map((x) => x.t)
+  // From the earlier of the timetabled and expected arrival, so the planned connection is offered too.
+  const from = mine.sta && diff(mine.sta, mine.exp) > 0 ? mine.sta : mine.exp
+  return ordered(mine.exp, trains).filter((x) => diff(from, x.exp ?? x.t.std) >= -10).slice(0, 6).map((x) => x.t)
 }
-/** The one it answers about first: your own train if it carries on to C, or the first you'd have
- *  at least a minute for (a cancelled one counts, so the page can say so). */
+/** The planned connection (John, November 29th 2026): the first train to C leaving at least five
+ *  minutes after your train's timetabled arrival, by the timetable; the railway's own minimum
+ *  connection times aren't in the data we have (all 34 station files checked). */
+export const PLAN_GAP = 5
+/** The one it answers about first: your own train if it carries on to C, or the planned connection
+ *  (a cancelled one counts, so the page can say so); without a timetabled arrival, the first you'd
+ *  have at least a minute for. */
 export function firstChoice(mine: Mine, trains: Onward[]): Onward | null {
-  const list = choices(mine, trains)
-  return list.find((t) => t.id === mine.id) ?? list.find((t) => diff(mine.exp!, leaves(t) ?? t.std) >= 1) ?? null
+  if (!mine.exp) return null
+  const own = trains.find((t) => t.id === mine.id)
+  if (own) return own
+  if (mine.sta) {
+    const plan = trains.filter((t) => diff(mine.sta!, t.std) >= PLAN_GAP)
+      .sort((x, y) => diff(mine.sta!, x.std) - diff(mine.sta!, y.std) || (reaches(x) && reaches(y) ? diff(reaches(y)!, reaches(x)!) : 0))[0]
+    if (plan) return plan
+  }
+  return choices(mine, trains).find((t) => diff(mine.exp!, leaves(t) ?? t.std) >= 1) ?? null
 }
 
 const minutes = (n: number) => `${num(n)} minute${n === 1 ? '' : 's'}`
@@ -123,6 +137,8 @@ export function answer(o: Asked): Answer {
   const list = ordered(arr, o.trains)
   const sp = speeds(o.trains)
   const first = o.chosen ? o.trains.find((t) => t.id === o.chosen) ?? null : firstChoice(mine, o.trains)
+  // The planned connection, said conditionally (John, November 29th 2026); not when a train is chosen.
+  const planned = !o.chosen && !!first && first.id !== mine.id && !!mine.sta
   if (!first) {
     // Your train gets in near the end of what the boards show (draft, November 29th 2026).
     if (diff(o.now, mine.exp) > ONWARD_REACH - 40) return { kind: 'none', text: `Your train from ${o.from} is due in at ${say(mine.exp)}, and Trainchecker can’t see trains from ${o.at} to ${to} that far ahead yet. It’s worth checking again nearer the time.` }
@@ -148,12 +164,51 @@ export function answer(o: Asked): Answer {
   }
   // "the 3.29pm Elizabeth Line train", "the 3.27 fast train"; plain "the 3.39pm" where trains are alike.
   const named = (t: Onward) => `${say(t.std)}${sp.has(t.id) ? ` ${SPEED[sp.get(t.id)!]} train` : ''}`
+  /** "Torquay at 4.15, 26 minutes later than planned" (John, November 29th 2026), or "" without a time there. */
+  const gets = (t: Onward, base: string | null, plan: boolean) => {
+    const th = reaches(t)
+    if (!th) return ''
+    const d = base ? diff(base, th) : 0
+    return `${to} at ${say(th)}${d > 0 ? `, ${d >= 60 ? longWait(d) : minutes(d)} later${plan ? ' than planned' : ''}` : ''}`
+  }
+  const fromP = (t: Onward) => (t.platform ? ` from platform ${t.platform}` : '')
+  /** An alternative when the plan has gone wrong: "would give you 24 minutes to change trains and get you to …". */
+  const altGive = (x: { t: Onward; g: number }, base: string | null) => {
+    const g = gets(x.t, base, true), and = g ? ` and get you to ${g}` : ''
+    const b = band(x.g)
+    return b === 'unlikely' ? `would only give you ${minutes(x.g)} to change trains, which looks unlikely${g ? `, and get you to ${g}` : ''}`
+      : b === 'tight' ? `would give you ${minutes(x.g)} to change trains, which is going to be tight${g ? `, and get you to ${g}` : ''}`
+      : `would give you ${x.g >= 70 ? longWait(x.g) : minutes(x.g)} to change trains${and}`
+  }
+  /** "You're coming into platform 3 and you'll want platform 1, over the bridge." for an alternative. */
+  const platFor = (t: Onward) => {
+    const mineP = o.arrPlatform, p = t.platform
+    if (!mineP || !p) return ''
+    if (mineP === p) return ` You’re coming into platform ${mineP}, and that train leaves from the same platform.`
+    const how = howToGet(o.links, mineP, p)
+    return ` You’re coming into platform ${mineP} and you’ll want platform ${p}${how ? `, ${how}` : ''}.`
+  }
+  /** When the planned connection has gone: the next one, and a comfortable one if that's tight too. */
+  const instead2 = (fromId: string, base: string | null, lead: string) => {
+    const n = next(fromId, 1)
+    if (!n) return ` Trainchecker can’t see a later train to ${to} in the next four hours.`
+    let t = `${lead}the ${named(n.t)}${fromP(n.t)}`
+    const easy = band(n.g) === 'fine' ? null : next(n.t.id, 6)
+    t += lead.endsWith('is ') && !lead.startsWith(' The') ? `. It ${altGive(n, base)}.` : `, which ${altGive(n, base)}.`
+    if (easy) t += ` The next connection which looks comfortable is the ${named(easy.t)}${fromP(easy.t)}, which ${altGive(easy, base)}.`
+    return t + platFor((easy ?? n).t)
+  }
 
   let text = ''
   let c = list.find((x) => x.t.id === first.id)!
   let instead = ''
   let over: Row | null = null
   // Line 10: the one you wanted is cancelled, so the answer is about the next.
+  const planBase = planned ? first!.sta : null
+  if (c.t.cancelled && planned) {
+    // Case 5 (John, November 29th 2026).
+    return { kind: 'none', text: `The ${named(c.t)} to ${to} has been cancelled, so if that’s the one you’d planned on taking${instead2(c.t.id, planBase, ', the next one is ')}${far}` }
+  }
   if (c.t.cancelled) {
     text = `The ${named(c.t)} to ${to} has been cancelled. `
     const n = after(c.t.id, 1)
@@ -172,19 +227,26 @@ export function answer(o: Asked): Answer {
   // The change only works because the onward train is late (John: say it may make up time).
   const relies = late > 0 && RANK[band(diff(arr, c.t.std))] < RANK[kind]
   const lead = named(c.t)
-  const early = !mine.arrived && mine.lateBy < 1 && diff(o.now, mine.std) > EARLY && late < 1
-  const arrive = early ? `Your train from ${o.from} is due in at ${say(arr)}` // draft
+  const early = !mine.arrived && mine.lateBy < 1 && diff(o.now, mine.std) > EARLY && late < 1 && (kind === 'fine' || kind === 'tight')
+  const arrive = early ? `Your train is due in at ${say(arr)}`
     : mine.arrived ? `Your train from ${o.from} got in at ${say(arr)}` // draft
     : mine.lateBy >= 1 ? `Your train from ${o.from} is running ${minutes(mine.lateBy)} late and is now expected in at ${say(arr)}`
     : mine.lateBy <= -1 ? `Your train from ${o.from} is expected to arrive a little early, at ${say(arr)}` // draft
     : `Your train from ${o.from} is expected to arrive on time at ${say(arr)}`
   const showing = c.t.destination && c.t.destination !== to ? c.t.destination : null
 
+  if (planned && (kind === 'missed' || kind === 'unlikely')) {
+    // Cases 3 and 4 (John, November 29th 2026): your own train first, then the plan, conditionally.
+    text += kind === 'missed' ? `${arrive}, so you won’t make the ${lead} to ${to}, if that’s the one you’d planned on taking.`
+      : `${arrive}, so you’d only have ${minutes(gap)} to change, if you’d planned on taking the ${lead} to ${to}. That looks unlikely.`
+    return { kind, text: text + instead2(c.t.id, planBase, ' The next one is ') + far }
+  }
   if (kind === 'missed') {
     const when = gap === 0 ? `just as it’s ${late > 0 ? 'expected' : 'due'} to leave` : `${minutes(-gap)} after the ${to} train is ${late > 0 ? 'expected' : 'due'} to leave` // the second: draft
     text += `You won’t make the ${lead} to ${to}${instead}. ${arrive}, ${when}.`
   } else {
     const told = relies && kind === 'tight'
+    const lateMine = planned && kind === 'tight' && !told && mine.lateBy >= 1 && !mine.arrived
     // A long wait, more than 40 minutes (John, November 22nd 2026): a firm opening rather than "you
     // should be fine", "between trains", and "currently expected"; the time in words from 70 minutes.
     const long = kind === 'fine' && gap > 40
@@ -193,9 +255,12 @@ export function answer(o: Asked): Answer {
       text += isNext ? `The next connecting train to ${to} is the ${lead}, which is going to give you quite a wait at ${o.at}. `
         : `If you’re planning to get the ${lead} to ${to}${instead}, that’s quite a wait at ${o.at}. `
       text += `You’ll have ${gap >= 70 ? longWait(gap) : minutes(gap)} between trains. `
-    } else if (early && kind === 'fine') {
-      // John, November 29th 2026: not "you should be fine" from the timetable alone. Draft wording.
-      text += `If you’re planning to get the ${lead} to ${to}${instead}, it’s too early to say how the change will go. Your train doesn’t leave ${o.from} until ${say(mine.std)}, so for now Trainchecker only has the timetable to go on. On the timetable, you’ll have ${minutes(gap)} to change trains. `
+    } else if (early) {
+      // Case 8 (John, November 29th 2026): not "you should be fine" from the timetable alone.
+      text += `If you’re planning to get the ${lead} to ${to}${instead}, it’s too early to say how the change will go. Your train doesn’t leave ${o.from} until ${say(mine.std)}, so for now Trainchecker can only go on the timetable, which says you’ll have ${minutes(gap)} to change trains. `
+    } else if (lateMine) {
+      // Case 2 (John, November 29th 2026): your late train leaves you only a few minutes.
+      text += `If you’re planning to get the ${lead} to ${to}, it’s going to be tight. `
     } else {
       text += `If you’re planning to get the ${lead} to ${to}${instead}, ${kind === 'fine' ? 'you should be fine' : kind === 'tight' ? 'it’s going to be tight' : 'that looks unlikely'}. `
       text += told ? `It’s running ${minutes(late)} late, which gives you ${minutes(gap)} to change trains. `
@@ -211,7 +276,8 @@ export function answer(o: Asked): Answer {
     // "…expected to leave on time at 3.29, getting there at 4.25." (John, November 21st 2026: more
     // natural than a sentence of its own.) The expected time, or the timetabled one.
     const there = reaches(c.t)
-    text += `${arrive}, and ${leave}${!mineP && p ? ` from platform ${p}` : ''}${there ? `, getting there at ${say(there)}` : ''}.`
+    text += lateMine ? `${arrive}, which leaves you ${minutes(gap)} to change trains. ${leave.charAt(0).toUpperCase()}${leave.slice(1)}${!mineP && p ? ` from platform ${p}` : ''}${there ? `, getting there at ${say(there)}` : ''}.`
+      : `${arrive}, and ${leave}${!mineP && p ? ` from platform ${p}` : ''}${there ? `, getting there at ${say(there)}` : ''}.`
     if (!mineP && p && showing) text += ` It’ll be showing on the departure board as the ${showing} train.`
     if (relies) text += ' It may make up time, so don’t count on it.'
     // A later train that gets there sooner (John agreed, November 21st 2026).
@@ -248,17 +314,32 @@ export function answer(o: Asked): Answer {
     const d = n.g - c.g
     const later = kind === 'fine' && d >= 1 && d < 10 ? `${minutes(d)} later, ` : ''
     text += ` ${opener} ${later}the ${named(n.t)}${from}`
+    // Its arrival, and how much later (John, November 29th 2026): "than planned" once the plan has gone wrong.
+    const wrong = planned && kind !== 'fine'
+    const base = wrong ? planBase : reaches(c.t)
+    const g = gets(n.t, base, wrong)
     text += b === 'unlikely' ? `. You’d only have ${minutes(n.g)} to change, so that looks unlikely too.`
       : b === 'tight' ? `. You’d have ${minutes(n.g)} to change, so that’s going to be tight too.`
-      : `, which would give you ${aWait(n.g)}.`
+      : kind === 'fine' || !wrong ? `, which would give you ${aWait(n.g)}${g ? ` and get you to ${g}` : ''}.`
+      : `, ${g ? `getting you to ${g}` : `which would give you ${aWait(n.g)}`}.`
     // When the next one is tight or unlikely as well, the first with six minutes or more (John,
     // November 21st 2026, for "unlikely too"; for "tight too" as well is Claude's draft).
     const easy = b === 'fine' ? null : next(n.t.id, 6)
-    if (easy) text += ` The next connection which looks comfortable is the ${named(easy.t)}${easy.t.platform ? ` from platform ${easy.t.platform}` : ''}, which would give you ${aWait(easy.g)}.`
+    if (easy) { const ge = gets(easy.t, base, wrong); text += ` The next connection which looks comfortable is the ${named(easy.t)}${easy.t.platform ? ` from platform ${easy.t.platform}` : ''}, which would give you ${aWait(easy.g)}${ge ? ` and get you to ${ge}` : ''}.` }
   } else if (kind !== 'fine') {
     text += ` Trainchecker can’t see a later train to ${to} in the next four hours.` // draft
   }
-  if (early && kind === 'fine' && !(gap > 40)) return { kind: 'early', text: text + ' It’s worth checking again nearer the time.' }
+  // Case 7 (John, November 29th 2026): an earlier train you could now make, which gets there sooner.
+  if (planned && !instead && (kind === 'fine' || kind === 'tight') && !early) {
+    const ca = reaches(c.t)
+    const e = list.find((x) => !x.t.cancelled && x.exp && x.t.id !== mine.id && x.t.id !== c.t.id && x.g >= 3
+      && diff(x.t.std, c.t.std) > 0 && ca && reaches(x.t) && diff(reaches(x.t)!, ca) > 0)
+    if (e) {
+      const eLate = diff(e.t.std, e.exp!) >= 1
+      text += ` If you’re quick, you might make the earlier ${say(e.t.std)}${eLate ? `, which is running late and is now expected to leave at ${say(e.exp!)}` : ''}${fromP(e.t)}, getting to ${to} at ${say(reaches(e.t)!)}.`
+    }
+  }
+  if (early && !(gap > 40)) return { kind: 'early', text: text + ' It’s worth checking again nearer the time.' }
   return { kind, text: text + (early ? ' It’s worth checking again nearer the time.' : far) }
 }
 

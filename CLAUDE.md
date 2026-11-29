@@ -76,6 +76,26 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 29th 2026: Connections further ahead (branch `claude/connections-ahead`, not merged; Claude Code)
+
+- **John:** offer every train in the next two and a half hours in Connections (people plan further ahead);
+  "It's too early to say" instead of "You should be fine" where it's only the timetable; the rest as proposed.
+- **Built:** `PLAN_AHEAD` (150 minutes) and `byHour()` in `connection.ts`: the list holds every train on its way
+  and every one leaving A within two and a half hours, under headings ("On their way", "6.24 to 7.24pm", …,
+  only when there's more than one group); Exits and Message home unchanged. `EARLY` (60 minutes, Claude's, to
+  tune): your train leaves A more than an hour from now and isn't shown late, and the onward train isn't either:
+  "it's too early to say how the change will go. Your train doesn't leave Ivybridge until 3.04, so for now
+  Trainchecker only has the timetable to go on. On the timetable, you'll have 10 minutes…", "due in", "due to
+  leave", "It's worth checking again nearer the time." (grey edge, kind `early`). Tight, unlikely and missed keep
+  their wording from the timetable (for John). Your train getting in within 40 minutes of the end of what the
+  onward boards show (239 minutes): "…can't see trains from Newton Abbot to Torquay that far ahead yet." The
+  destination suggestions: one more piece, two to four hours ahead (a board can't start further than 119
+  minutes ahead, so its first 25 trains only). All wording drafts.
+- **Checked:** `npm run check` (check-connection 57: too early, an hour or less, a late train, beyond the boards,
+  the headings), `tsc -b`, lint, build; `design/previews/connection-ahead/` (`list.mjs`: Reading to Paddington
+  at 6.24pm, 43 trains in four groups, the answer under the tapped row; `ahead.mjs`) at 1200px light and 390px
+  dark: no errors, no sideways scroll. On a phone the open list is about 3,700px tall.
+
 ### November 29th 2026: Share pictures for the top, the late trains and the later panel; live (branch `claude/epic-cannon-6tuh81`, merged the same day; Claude Code)
 
 - **John:** (1) "Share this journey" sends the next hour's picture, not the link's preview, with the words that open

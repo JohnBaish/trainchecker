@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { places, trimConnect, type RawBoard } from '../api/connect.ts'
 import { trim } from '../api/live.ts'
 import { howToGet, type LinksTable, type StationLinks } from '../src/lib/platformLinks.ts'
-import { aWait, answer, band, chipLabel, choices, firstChoice, longWait, mineOf, speeds } from '../src/lib/connection.ts'
+import { aWait, answer, byHour, band, chipLabel, choices, firstChoice, longWait, mineOf, speeds } from '../src/lib/connection.ts'
 
 let passed = 0, failed = 0
 function eq(what: string, got: unknown, want: unknown) {
@@ -164,5 +164,22 @@ eq('Portsmouth Harbour: 4 and 5, and round', [howToGet(links.PMH, '4', '5'), how
 eq('Downham Market: round by the level crossing', [howToGet(links.DOW, '1', '2'), howToGet(links.DOW, '2', '1')], Array(2).fill('which means leaving the station and walking round by the road over the level crossing'))
 eq('Kings Lynn: round through the concourse', howToGet(links.KLN, '2', '1'), 'which means walking round through the concourse')
 eq('Paddington: the Elizabeth Line', [howToGet(links.PAD, '8', 'A'), howToGet(links.PAD, 'B', '11')], ['which means going out through the Eastbourne Terrace exit and in at the Elizabeth Line entrance next to it', 'which means going up to Eastbourne Terrace and in at the main station’s entrance there'])
+
+// Further ahead (John, November 29th 2026): "too early to say" when the times are only the timetable's.
+{
+  const at = (now: string) => answer({ now, from: 'Ivybridge', at: fine.d.atName, to: fine.d.toName, mine: fine.mine, arrPlatform: fine.d.arrPlatform, trains: fine.d.trains, chosen: null })
+  const e = at('13:50')
+  eq('too early to say: an hour and more before your train leaves', [e.kind, e.text], ['early', 'If you’re planning to get the 3.39pm to Torquay, it’s too early to say how the change will go. Your train doesn’t leave Ivybridge until 3.04, so for now Trainchecker only has the timetable to go on. On the timetable, you’ll have 10 minutes to change trains. Your train from Ivybridge is due in at 3.29, and the Torquay train is due to leave at 3.39, getting there at 3.49. You’re coming into platform 3 and you’ll want platform 1, where your train will be showing on the departure board as the Paignton train. The one after that is the 4.05 from platform 1, which would give you a 36-minute wait. It’s worth checking again nearer the time.'])
+  eq('an hour before or less: as before', at('14:04').kind, 'fine')
+  const late = { ...fine.mine, lateBy: 4, exp: '15:33' }
+  eq('a train already shown late: not "too early"', answer({ now: '13:50', from: 'Ivybridge', at: fine.d.atName, to: fine.d.toName, mine: late, arrPlatform: null, trains: fine.d.trains, chosen: null }).kind, 'fine')
+  const beyond = answer({ now: '11:00', from: 'Ivybridge', at: fine.d.atName, to: fine.d.toName, mine: fine.mine, arrPlatform: null, trains: [], chosen: null })
+  eq('your train gets in beyond what the boards show', beyond.text, 'Your train from Ivybridge is due in at 3.29pm, and Trainchecker can’t see trains from Newton Abbot to Torquay that far ahead yet. It’s worth checking again nearer the time.')
+}
+{
+  const t = (std: string, etd: string | null = 'On time') => ({ std, etd })
+  const g = byHour('18:24', [t('18:10', '18:20'), t('18:30'), t('19:30'), t('20:30'), t('20:50')], (x) => x)
+  eq('hour headings', g.map((x) => [x.head, x.items.map((i) => i.std)]), [['On its way', ['18:10']], ['6.24 to 7.24pm', ['18:30']], ['7.24 to 8.24pm', ['19:30']], ['8.24 to 8.54pm', ['20:30', '20:50']]])
+}
 console.log(`check-connection: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

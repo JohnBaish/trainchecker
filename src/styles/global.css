@@ -405,3 +405,7 @@ details.trains-fold { margin-top: var(--space-3); }
   .one-dirs { margin-bottom: 16px; }
   .simple .shead { font-size: inherit; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--color-text); gap: 8px; }
 }
+
+/* Connections: the trains under hour headings (November 29th 2026, draft). */
+.connect .chour { margin: var(--space-4) 0 var(--space-2); font-weight: 600; }
+.connect .chour:first-of-type { margin-top: var(--space-2); }

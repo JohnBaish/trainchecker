@@ -4,7 +4,7 @@
 // is Claude's and not yet agreed. scripts/check-connection.ts holds the agreed sentences.
 import { onceSay } from './timesSaid.ts'
 import { diff, isTime, type Service } from './analyse.ts'
-import { dueSay, num, t12 } from './sentences.ts'
+import { dueSay, num, rangeSay, t12 } from './sentences.ts'
 import type { Onward } from '../../api/connect.ts'
 import { howToGet, type StationLinks } from './platformLinks.ts'
 
@@ -94,7 +94,12 @@ function clockOnce() {
   return (hhmm: string) => once(t12(hhmm))
 }
 
-export type Answer = { kind: Band | 'through' | 'none' | 'unknown'; text: string }
+export type Answer = { kind: Band | 'through' | 'none' | 'unknown' | 'early'; text: string }
+/** Too early to say (John, November 29th 2026): your train leaves A more than an hour from now and
+ *  isn't shown as late, so the times are still only the timetable's. The hour is Claude's, to tune. */
+export const EARLY = 60
+/** How far ahead the onward trains are asked (api/connect.ts's ONWARD_WINDOWS reach 239 minutes). */
+const ONWARD_REACH = 239
 export type Asked = {
   now: string // "HH:MM", when the boards were fetched
   from: string; at: string; to: string // the names of A, B and C
@@ -119,6 +124,8 @@ export function answer(o: Asked): Answer {
   const sp = speeds(o.trains)
   const first = o.chosen ? o.trains.find((t) => t.id === o.chosen) ?? null : firstChoice(mine, o.trains)
   if (!first) {
+    // Your train gets in near the end of what the boards show (draft, November 29th 2026).
+    if (diff(o.now, mine.exp) > ONWARD_REACH - 40) return { kind: 'none', text: `Your train from ${o.from} is due in at ${say(mine.exp)}, and Trainchecker can’t see trains from ${o.at} to ${to} that far ahead yet. It’s worth checking again nearer the time.` }
     // Draft: "four", as that's how far ahead the boards are asked.
     return { kind: 'none', text: `Trainchecker can’t see a train from ${o.at} to ${to} in the next four hours${list.length ? ' that leaves after yours gets in' : ''}.` }
   }
@@ -165,7 +172,9 @@ export function answer(o: Asked): Answer {
   // The change only works because the onward train is late (John: say it may make up time).
   const relies = late > 0 && RANK[band(diff(arr, c.t.std))] < RANK[kind]
   const lead = named(c.t)
-  const arrive = mine.arrived ? `Your train from ${o.from} got in at ${say(arr)}` // draft
+  const early = !mine.arrived && mine.lateBy < 1 && diff(o.now, mine.std) > EARLY && late < 1
+  const arrive = early ? `Your train from ${o.from} is due in at ${say(arr)}` // draft
+    : mine.arrived ? `Your train from ${o.from} got in at ${say(arr)}` // draft
     : mine.lateBy >= 1 ? `Your train from ${o.from} is running ${minutes(mine.lateBy)} late and is now expected in at ${say(arr)}`
     : mine.lateBy <= -1 ? `Your train from ${o.from} is expected to arrive a little early, at ${say(arr)}` // draft
     : `Your train from ${o.from} is expected to arrive on time at ${say(arr)}`
@@ -184,12 +193,16 @@ export function answer(o: Asked): Answer {
       text += isNext ? `The next connecting train to ${to} is the ${lead}, which is going to give you quite a wait at ${o.at}. `
         : `If you’re planning to get the ${lead} to ${to}${instead}, that’s quite a wait at ${o.at}. `
       text += `You’ll have ${gap >= 70 ? longWait(gap) : minutes(gap)} between trains. `
+    } else if (early && kind === 'fine') {
+      // John, November 29th 2026: not "you should be fine" from the timetable alone. Draft wording.
+      text += `If you’re planning to get the ${lead} to ${to}${instead}, it’s too early to say how the change will go. Your train doesn’t leave ${o.from} until ${say(mine.std)}, so for now Trainchecker only has the timetable to go on. On the timetable, you’ll have ${minutes(gap)} to change trains. `
     } else {
       text += `If you’re planning to get the ${lead} to ${to}${instead}, ${kind === 'fine' ? 'you should be fine' : kind === 'tight' ? 'it’s going to be tight' : 'that looks unlikely'}. `
       text += told ? `It’s running ${minutes(late)} late, which gives you ${minutes(gap)} to change trains. `
         : kind === 'unlikely' ? `You’d only have ${minutes(gap)} to change trains. ` : `You’ll have ${minutes(gap)} to change trains. `
     }
-    const leave = told ? `the ${to} train is now expected to leave at ${say(c.exp)}`
+    const leave = early && !told ? `the ${to} train is due to leave at ${say(c.exp)}` // draft
+      : told ? `the ${to} train is now expected to leave at ${say(c.exp)}`
       : long ? (late >= 1 ? `the ${to} train is currently expected to leave ${minutes(late)} late, at ${say(c.exp)}` : `the ${to} train is currently expected to leave on time`)
       : late >= 1 ? `the ${to} train is expected to leave ${minutes(late)} later than planned at ${say(c.exp)}`
       : `the ${to} train is expected to leave on time at ${say(c.exp)}`
@@ -245,7 +258,28 @@ export function answer(o: Asked): Answer {
   } else if (kind !== 'fine') {
     text += ` Trainchecker can’t see a later train to ${to} in the next four hours.` // draft
   }
-  return { kind, text: text + far }
+  if (early && kind === 'fine' && !(gap > 40)) return { kind: 'early', text: text + ' It’s worth checking again nearer the time.' }
+  return { kind, text: text + (early ? ' It’s worth checking again nearer the time.' : far) }
+}
+
+/** Connections offers every train leaving A in the next two and a half hours (John, November 29th
+ *  2026: people plan their connections further ahead), as well as those already on their way. */
+export const PLAN_AHEAD = 150
+/** The list under hour headings (draft): "On their way", then "6.24 to 7.24pm", "7.24 to 8.24pm",
+ *  "8.24 to 8.54pm", each with the trains leaving in it. */
+export function byHour<T>(now: string, items: T[], train: (x: T) => { std: string; etd: string | null; unknown?: boolean }): { head: string; items: T[] }[] {
+  const leavesAt = (x: T) => { const t = train(x); return isTime(t.etd) ? t.etd : t.std }
+  const left = (x: T) => { const t = train(x); return !t.unknown && t.etd !== 'Delayed' && diff(now, leavesAt(x)) < 0 }
+  const plus = (m: number) => { const [h, mi] = now.split(':').map(Number); const t = (h * 60 + mi + m) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
+  const out: { head: string; items: T[] }[] = []
+  const gone = items.filter(left)
+  if (gone.length) out.push({ head: gone.length === 1 ? 'On its way' : 'On their way', items: gone })
+  for (let f = 0; f < PLAN_AHEAD; f += 60) {
+    const t = Math.min(f + 60, PLAN_AHEAD)
+    const these = items.filter((x) => !left(x) && (() => { const m = diff(now, train(x).std); return f === 0 ? m < t : m >= f && m < t })())
+    if (these.length) out.push({ head: rangeSay(t12(plus(f)), t12(plus(t))), items: these })
+  }
+  return out
 }
 
 /** The trains offered in Connections and Exits (John, November 26th 2026, on the train out of Reading:

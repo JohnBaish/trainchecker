@@ -4,7 +4,7 @@
 // and messages here are Claude's drafts; the answer's wording is in lib/connection.ts.
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { clock, diff, type Analysis } from '../lib/analyse.ts'
-import { answer, chipLabel, choices, firstChoice, mineOf, shownTrains, speeds, whichTrain, type Mine } from '../lib/connection.ts'
+import { PLAN_AHEAD, answer, byHour, chipLabel, choices, firstChoice, mineOf, speeds, whichTrain, type Mine } from '../lib/connection.ts'
 import { fetchConnect, fetchPlaces } from '../lib/load.ts'
 import { dayName, kindOf, t12 } from '../lib/sentences.ts'
 import { answerImage, deliverImage, isTouch } from '../lib/share.ts'
@@ -18,7 +18,7 @@ import { rowEnd, useGridCols } from '../lib/useGridCols.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 
 type Result = { s: 'idle' } | { s: 'ok'; d: Connect } | { s: 'failed' }
-const EDGE = { fine: 'good', tight: 'mixed', unlikely: 'prepared', missed: 'prepared', through: 'good', none: 'none', unknown: 'none' } as const
+const EDGE = { fine: 'good', tight: 'mixed', unlikely: 'prepared', missed: 'prepared', through: 'good', none: 'none', unknown: 'none', early: 'none' } as const
 
 export function Connection({ a, again }: { a: Analysis; again: Again }) {
   const [open, setOpen] = useState(false)
@@ -41,13 +41,13 @@ export function Connection({ a, again }: { a: Analysis; again: Again }) {
     return () => { current = false }
   }, [open, links])
 
-  // The trains you might be on: not cancelled, leaving A within two hours, and still on their way or
-  // arrived within the last three minutes (John, November 21st 2026).
-  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
+  // The trains you might be on: not cancelled, leaving A within two and a half hours (John, November
+  // 29th 2026; it was two), and still on their way or arrived within the last three minutes.
+  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= PLAN_AHEAD).map((s) => ({ s, m: mineOf(s) }))
     .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120)), [a])
-  // What the list shows: the first eight, or at A only the trains still to leave (FindMyTrain).
+  // What the list shows: all of them, under hour headings, or at A only the trains still to leave (FindMyTrain).
   const [only, setOnly] = useState<string[] | null>(null)
-  const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now])
+  const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only])
   const mine: Mine | null = all.find(({ m }) => m.id === mineId)?.m ?? null
 
   useEffect(() => {
@@ -172,7 +172,17 @@ export function Connection({ a, again }: { a: Analysis; again: Again }) {
           }} />
           {found.length > 0 && <div className="cmines" role="group" aria-label={`Trains near you from ${a.from}`}>{list(found)}</div>}
           {found.length > 0 && rest.length > 0 && <p className="small muted cor">Or choose another</p>}
-          <div className="cmines" ref={grid} role="group" aria-label={`Trains from ${a.from}`}>{list(rest)}</div>
+          {(() => {
+            const groups = byHour(a.now, rest, ({ s }) => s)
+            // Headings only when there's more than one group to tell apart.
+            if (groups.length < 2) return <div className="cmines" ref={grid} role="group" aria-label={`Trains from ${a.from}`}>{list(rest)}</div>
+            return groups.map((g, k) => (
+              <Fragment key={g.head}>
+                <p className="small muted chour">{g.head}</p>
+                <div className="cmines" ref={k === 0 ? grid : undefined} role="group" aria-label={`Trains from ${a.from}, ${g.head}`}>{list(g.items)}</div>
+              </Fragment>
+            ))
+          })()}
         </div>
       )}
       </details>

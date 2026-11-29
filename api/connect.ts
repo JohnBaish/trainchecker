@@ -26,7 +26,9 @@ const BASE = 'https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBW
 // John, November 25th 2026), which has trains that end at B too; else B's departure board, as before.
 const ARR_BASE = 'https://api1.raildata.org.uk/1010-live-arrival-board-arr/LDBWS/api/20220120'
 /** [start, length] in minutes from now. */
-export const PLACE_WINDOWS: [number, number][] = [0, 15, 30, 45, 60, 75, 90, 105].map((o): [number, number] => [o, 15])
+// Plus one piece for two to four hours ahead (November 29th 2026, for Connections' trains up to two and a
+// half hours from A): a board can't start more than 119 minutes ahead, so that piece gives its first 25 trains only.
+export const PLACE_WINDOWS: [number, number][] = [...[0, 15, 30, 45, 60, 75, 90, 105].map((o): [number, number] => [o, 15]), [119, 120]]
 export const ONWARD_WINDOWS: [number, number][] = [[-10, 40], [30, 30], [60, 60], [119, 120]]
 
 /** A train from the changing station (B) to the next destination (C). Times "HH:MM" or National

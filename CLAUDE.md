@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### November 29th 2026: Share pictures for the top, the late trains and the later panel (branch `claude/epic-cannon-6tuh81`, not merged; Claude Code)
+### November 29th 2026: Share pictures for the top, the late trains and the later panel; live (branch `claude/epic-cannon-6tuh81`, merged the same day; Claude Code)
 
 - **John:** (1) "Share this journey" sends the next hour's picture, not the link's preview, with the words that open
   "The next hour"; (2) a Share for "Show the trains that aren't on time", as a picture, wording to suggest; (3) the
@@ -91,6 +91,7 @@ given its own branch). Before committing there, run
   `design/previews/share-all/shoot.mjs` on four saved boards: pictures read back from the clipboard at 1200px, the
   top share caught from a stubbed share sheet at 390px (iPhone 13, dark), buttons 44px, no errors, no sideways
   scroll. Not checked: a real phone's share sheet.
+- **John:** merge to `main`, then Connections further ahead on a new branch. Checks, `tsc -b`, lint and build clean first.
 
 ### November 28th 2026: level crossings in Connections left as they are (notes only, straight to `main`; Claude Code)
 

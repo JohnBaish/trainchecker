@@ -11,8 +11,8 @@ import { fetchDays, fetchLive } from '../lib/load.ts'
 import { closedNow, forJourney } from '../lib/incidents.ts'
 import { hashOf, remember, type Journey } from '../lib/route.ts'
 import { useIsNarrow } from '../lib/responsive.ts'
-import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, closedVerdict, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour } from '../lib/sentences.ts'
-import { deliverImage, isTouch, listFileName, listImage, shareText } from '../lib/share.ts'
+import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, closedVerdict, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
+import { answerImage, deliverImage, isTouch, listFileName, listImage, shareText } from '../lib/share.ts'
 import { nameOf } from '../lib/stations.ts'
 import { toPlatform, type Fix, type Links } from '../lib/toPlatform.ts'
 import type { ExitsTable } from '../lib/exits.ts'
@@ -325,17 +325,20 @@ function PicShare({ pic, what, file }: { pic: ListPicture; what: string; file: s
   )
 }
 
-function ShareJourney({ a, text }: { a: Analysis; text?: string }) {
+function ShareJourney({ a, text, lines, kind }: { a: Analysis; text?: string; lines: Line[]; kind: string }) {
   const [status, setStatus] = useState('')
   const touch = isTouch()
   const go = async () => {
     setStatus('')
     const w = shareWords(a)
-    // On a phone, the first panel's picture with the words that open it, rather than the link's preview
-    // (John, November 29th 2026); a computer still copies the words and the link.
-    const pic = !text && touch ? topShare(a) : null
-    const r = pic
-      ? await deliverImage(listImage(pic), `trainchecker-next-hour-${pic.words.hash.slice(1)}.png`, { title: pic.words.title, text: pic.words.text, url: `${location.origin}/${pic.words.hash}` })
+    // On a phone, a picture of the verdict's box, with a soft opening and the words that open the next
+    // hour (John, November 29th 2026); a computer still copies the words and the link. The line pointing
+    // to "Disruption now" below is left out of the picture, as there's nothing below it there.
+    const top = !text && touch ? topShare(a) : null
+    const paras = lines.filter((l) => l.text !== disruptionAdvice).map((l) => (l.bold ?? '') + l.text)
+    const r = top
+      ? await deliverImage(answerImage({ kicker: 'HOW THE TRAINS ARE DOING', heading: `${a.from} to ${a.to}`, text: paras.join(' '), paras, lead: lines[0]?.bold, edge: kind, when: `${dayName(new Date(a.taken))}, ${t12(a.now)}` }),
+        `trainchecker-${top.hash.slice(1)}.png`, { title: top.title, text: top.text, url: `${location.origin}/${top.hash}` })
       : await shareText({ title: w.title, text: text ?? w.text, url: `${location.origin}/${w.hash}` })
     setStatus(r === 'copied' ? 'Copied' : r === 'saved' ? 'Saved as a picture' : r === 'failed' ? 'Sorry, this browser wouldn’t copy it.' : '')
   }
@@ -475,7 +478,7 @@ export function JourneyView({ journey }: { journey: Journey }) {
       <section className={`card verdict state-${v.kind}`}>
         {v.lines.map((l, i) => <p key={i}>{l.bold && <b>{l.bold}</b>}{l.text}</p>)}
       </section>
-      <ShareJourney a={an} text={closed ? closedShare(closed, an) : undefined} />
+      <ShareJourney a={an} text={closed ? closedShare(closed, an) : undefined} lines={v.lines} kind={v.kind} />
       {/* No direct train at all: the boxes to try another, and the quote. The line closed today:
           National Rail's advice, which the verdict points to. The last train gone for now: the last
           two hours, the days ahead and the last week, as people then plan for later (fresh look

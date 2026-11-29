@@ -76,6 +76,20 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 29th 2026: arrival times in both panels, mock-ups (branch `claude/affectionate-mccarthy-tuz9p8`, not merged; Claude Code)
+
+- **John:** show arrivals in "The next hour" and the later panel too, to make the site fully useful.
+- **Mock-ups behind `?arr=A|B|C`** (A without it; `?arr=N` the page as live): A, a column "EXPECTED IN" between the
+  train and the platform; B, "Expected in at 6.58pm" as the first line beside the time; C, the arrival under the
+  leaving time with an arrow, heading "LEAVES → EXPECTED IN". The time is B's expected arrival from the departure
+  board (`eta`), else the timetabled one (`sta`); `PicRow.arr` in `trainsPicture()`; `Board` and `.arr-*` in
+  `global.css`. Share pictures unchanged. Pictures and `shoot.mjs` in `design/previews/arrivals-in-panels/`.
+- **Found:** on a 390px phone, the live board on Reading to Paddington with its folds open makes the page 399px wide
+  (the phone zooms out a little): "was due to go at 6.28" kept on one line plus the platform and "10 coaches" no
+  longer fit since the coaches went in. A and B have it too; C doesn't. Not fixed; for John.
+- **Checked:** `npm run check`, `tsc -b`, lint, build; Reading to Paddington, Bath to Bristol and Kings Cross to
+  York (saved boards) at 390px dark with touch and 1200px light: no errors.
+
 ### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 
 - **John (early testing):** the top Share was sending the next hour's picture; he meant the verdict's box

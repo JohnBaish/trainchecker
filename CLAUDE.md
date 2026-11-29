@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### November 29th 2026: a late planned connection, and a train that gets there sooner (branch `claude/late-plan-better`, not merged; Claude Code)
+### November 29th 2026: a late planned connection, and a train that gets there sooner; live (branch `claude/late-plan-better`, merged the same day; Claude Code)
 
 - **John (iPhone, Reading to Guildford for London Waterloo, 10.28am):** "you should be fine" about the 10.50, running
   25 minutes late (11.15, in at 11.51), never mentioning the on-time 11.05 (in at 11.48), then "the one after that is
@@ -93,7 +93,7 @@ given its own branch). Before committing there, run
   time; the same order in the comfortable-connection line.
 - **Checked:** `npm run check` (check-connection 72: the Guildford answer word for word, one minute sooner (as before),
   two minutes (led with), not comfortably catchable, the plan on time); `tsc -b`, lint, build. Not checked in a browser
-  (the answer's words only).
+  (the answer's words only). **John:** checked the preview, "Please make it live." Merged into `main`.
 
 ### November 29th 2026: Connections further ahead, and the planned connection; live (branch `claude/connections-ahead`, merged the same day; Claude Code)
 

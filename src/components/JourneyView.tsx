@@ -134,6 +134,9 @@ const coachWords = (n: number) => `${n} ${n === 1 ? 'coach' : 'coaches'}`
  *  row read as one sentence: "EXPECTED TO LEAVE ALL FROM PLATFORM"); a computer keeps it in the heading row. */
 export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?: Dirs | null; at?: At; hint?: string; noCoaches?: boolean }) {
   const [openRow, setOpenRow] = useState<string | null>(null)
+  const arr = p.rows.some((r) => r.arr)
+  // A late arrival in the late colour, not bold (John, November 29th 2026).
+  const arrCls = (r: PicRow) => (r.arrLate ? 'arrt late' : 'arrt')
   const tap = dirs ?? null
   const toggle = (k: string) => setOpenRow(openRow === k ? null : k)
   const second = p.rows.some((r) => r.platform || r.noPlat)
@@ -148,7 +151,7 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
           <p className="shead">All from platform {oneBadge()}</p>
           {hint && <p className="ptaphint on-phone">{hint}</p>}
           {tap && openRow === 'one' && <DirLines lines={tap(p.one!)!} pl={p.one!} at={at} />}
-          <div className="stimes" role="list">{onceAmPm(p.rows.map((r) => r.time)).map((t, i) => { const c = count(p.rows[i]); return <b key={i} role="listitem">{t}{c ? <span className="tcoach">{coachWords(c)}</span> : null}</b> })}</div>
+          <div className="stimes" role="list">{onceAmPm(p.rows.map((r) => r.time)).map((t, i) => { const c = count(p.rows[i]); return <b key={i} role="listitem">{t}{arr && p.rows[i].arr ? <span className={`tarr ${arrCls(p.rows[i])}`}><Icon name="right" /> {p.rows[i].arr}</span> : null}{c ? <span className="tcoach">{coachWords(c)}</span> : null}</b> })}</div>
         </div>
       ) : <>
       {p.one && <>
@@ -156,8 +159,9 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
         {hint && <p className="ptaphint on-phone">{hint}</p>}
         {tap && openRow === 'one' && <div className="on-phone one-dirs"><DirLines lines={tap(p.one)!} pl={p.one} at={at} /></div>}
       </>}
-      <div className={p.one ? 'bhead has-one' : 'bhead'} role="row">
-        <span role="columnheader">{p.heads[0]}</span>
+      {/* With arrival times (John, November 29th 2026, option C): "Leaves → expected in". */}
+      <div className={[p.one ? 'bhead has-one' : 'bhead', arr ? 'arr-C' : ''].join(' ')} role="row">
+        <span role="columnheader">{arr ? <>Leaves <Icon name="right" /> expected in</> : p.heads[0]}</span>
         {/* Arrivals with platforms (November 25th 2026): "From Reading" over the trains, the platform on the right. */}
         {p.heads[2] && <span role="columnheader">{p.heads[1]}</span>}
         {p.one
@@ -175,8 +179,8 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
           // One platform for all, said at the top: the count stands where the badge would be.
           : c && p.one ? <span className="bcoaches bstack" role="cell">{coachWords(c)}</span> : null
         return (
-        <div key={i} className={tap && openRow === String(i) ? 'brow open' : 'brow'} role="row">
-          <span className={r.time === '?' ? 'bt q' : 'bt'} role="cell">{r.time}</span>
+        <div key={i} className={[tap && openRow === String(i) ? 'brow open' : 'brow', arr ? 'arr-C' : ''].join(' ')} role="row">
+          <span className={r.time === '?' ? 'bt q' : 'bt'} role="cell">{r.time}{arr && r.arr && <span className={`btarr ${arrCls(r)}`}><Icon name="right" />{r.arr}</span>}</span>
           <span className="bmid" role="cell">
             {r.mid && <span>{r.mid}</span>}
             {r.late && <span className={r.arrow ? 'blate own' : 'blate'}>{r.mid && !r.arrow && <span className="bsep" aria-hidden="true">{'\u00a0· '}</span>}{r.arrow && <span className="barrow"><Icon name="left" /></span>}{r.late.split(/(?<=,) /).map((x, j) => <span key={j} className="nw">{j ? ' ' : ''}{x}</span>)}</span>}

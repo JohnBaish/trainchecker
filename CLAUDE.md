@@ -89,6 +89,10 @@ given its own branch). Before committing there, run
   longer fit since the coaches went in. A and B have it too; C doesn't. Not fixed; for John.
 - **Checked:** `npm run check`, `tsc -b`, lint, build; Reading to Paddington, Bath to Bristol and Kings Cross to
   York (saved boards) at 390px dark with touch and 1200px light: no errors.
+- **John:** C, with the arrow and the arrival time not bold; in the late colour when five or more minutes behind
+  its timetabled arrival (`PicRow.arrLate`); bold for those undecided, so `?late=bold` shows them bold (weight 600, as
+  "was due to go at …") to compare. A and B taken out. The 399px phone width above is gone with C (390px measured).
+  Pictures: `manchester-*-plain-and-bold.png` (two late arrivals), `reading-phone-and-computer.png`. Not merged.
 
 ### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 

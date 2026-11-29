@@ -235,6 +235,24 @@ export function answer(o: Asked): Answer {
     : `Your train from ${o.from} is expected to arrive on time at ${say(arr)}`
   const showing = c.t.destination && c.t.destination !== to ? c.t.destination : null
 
+  // The planned train is running late and another you could comfortably catch leaves before it and gets you
+  // there at least two minutes sooner (John, November 29th 2026, Guildford to London Waterloo): lead with that one.
+  if (planned && !instead && late >= 1 && (kind === 'fine' || kind === 'tight') && reaches(c.t)) {
+    const ca = reaches(c.t)!
+    const b = list.filter((x) => !x.t.cancelled && x.exp && x.t.id !== mine.id && x.t.id !== c.t.id && x.g >= 6 && x.g < c.g
+      && reaches(x.t) && diff(reaches(x.t)!, ca) >= 2)
+      .sort((x, y) => diff(reaches(y.t)!, reaches(x.t)!) || x.g - y.g)[0]
+    if (b) {
+      const bt = reaches(b.t)!, d = planBase ? diff(planBase, bt) : 0
+      text += `If you’d planned on taking the ${lead} to ${to}, it’s running ${minutes(late)} late and is now expected to leave at ${say(c.exp)}, getting there at ${say(ca)}. `
+      text += `The ${named(b.t)}${fromP(b.t)} leaves before it and gets you there sooner, at ${say(bt)}${d > 0 ? `, ${d >= 60 ? longWait(d) : minutes(d)} later than planned` : ''}. `
+      text += `${arrive}, which would give you ${minutes(b.g)} to change trains.${platFor(b.t)}`
+      const i = list.indexOf(b)
+      const n = list.slice(i + 1).find((x) => !x.t.cancelled && x.exp && x.t.id !== mine.id && x.t.id !== c.t.id && x.g >= 1 && !quicker(x).length)
+      if (n) { const nm = named(n.t), g = gets(n.t, planBase, true); text += ` The one after that is the ${nm}${fromP(n.t)}, which would give you ${aWait(n.g)}${g ? ` and get you to ${g}` : ''}.` }
+      return { kind: band(b.g), text: text + far }
+    }
+  }
   if (planned && (kind === 'missed' || kind === 'unlikely')) {
     // Cases 3 and 4 (John, November 29th 2026): your own train first, then the plan, conditionally.
     text += kind === 'missed' ? `${arrive}, so you won’t make the ${lead} to ${to}, if that’s the one you’d planned on taking.`
@@ -325,7 +343,7 @@ export function answer(o: Asked): Answer {
     // When the next one is tight or unlikely as well, the first with six minutes or more (John,
     // November 21st 2026, for "unlikely too"; for "tight too" as well is Claude's draft).
     const easy = b === 'fine' ? null : next(n.t.id, 6)
-    if (easy) { const ge = gets(easy.t, base, wrong); text += ` The next connection which looks comfortable is the ${named(easy.t)}${easy.t.platform ? ` from platform ${easy.t.platform}` : ''}, which would give you ${aWait(easy.g)}${ge ? ` and get you to ${ge}` : ''}.` }
+    if (easy) { const en = named(easy.t), ge = gets(easy.t, base, wrong); text += ` The next connection which looks comfortable is the ${en}${easy.t.platform ? ` from platform ${easy.t.platform}` : ''}, which would give you ${aWait(easy.g)}${ge ? ` and get you to ${ge}` : ''}.` }
   } else if (kind !== 'fine') {
     text += ` Trainchecker can’t see a later train to ${to} in the next four hours.` // draft
   }

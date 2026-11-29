@@ -201,5 +201,19 @@ eq('Paddington: the Elizabeth Line', [howToGet(links.PAD, '8', 'A'), howToGet(li
   eq('case 7: not when it’s gone before you get in', at({}).includes('If you’re quick'), false)
   eq('case 9: a train chosen isn’t the plan', answer({ now: NOW, from: 'Ivybridge', at: fine.d.atName, to: fine.d.toName, mine: { ...M, exp: '15:41', lateBy: 12 }, arrPlatform: fine.d.arrPlatform, trains: T, chosen: T.find((t) => t.std === '16:05')!.id }).text.includes('planned on taking'), false)
 }
+
+// The planned train late, and another leaving before it gets there sooner (John, November 29th 2026: Reading to
+// Guildford for London Waterloo, the live board at 10.29am): lead with it, if it saves two minutes or more.
+{
+  const g = JSON.parse(readFileSync(new URL('../design/mockups/snapshots/20261129-1029-GLD-WAT-connect.json', import.meta.url), 'utf8'))
+  const M = { id: 'x', std: '10:13', sta: '10:44', exp: '10:44', arrived: false, lateBy: 0 }
+  const at = (trains = g.trains, arrPlatform: string | null = null) => answer({ now: '10:29', from: 'Reading', at: g.atName, to: g.toName, mine: M, arrPlatform, trains, chosen: null })
+  eq('Guildford: the 11.05 before the late 10.50', at().text, 'If you’d planned on taking the 10.50am fast train to London Waterloo, it’s running 25 minutes late and is now expected to leave at 11.15, getting there at 11.51. The 11.05 fast train from platform 5 leaves before it and gets you there sooner, at 11.48, 20 minutes later than planned. Your train from Reading is expected to arrive on time at 10.44, which would give you 21 minutes to change trains. The one after that is the 11.35 fast train from platform 5, which would give you a 51-minute wait and get you to London Waterloo at 12.15pm, 47 minutes later than planned.')
+  const set = (std: string, f: Record<string, unknown>) => g.trains.map((t: { std: string }) => (t.std === std ? { ...t, ...f } : t))
+  eq('Guildford: only one minute sooner, so the late 10.50 as before', at(set('11:05', { sta: '11:50' })).text.startsWith('If you’re planning to get the 10.50am fast train to London Waterloo, you should be fine.'), true)
+  eq('Guildford: two minutes sooner is enough', at(set('11:05', { sta: '11:49' })).text.includes('The 11.05 fast train from platform 5 leaves before it'), true)
+  eq('Guildford: not a train you couldn’t comfortably catch', at(set('11:05', { std: '10:49', sta: '11:32' })).text.includes('leaves before it'), false)
+  eq('Guildford: the planned train on time, as before', at(set('10:50', { etd: 'On time', eta: 'On time' })).text.startsWith('If you’re planning to get the 10.50am fast train to London Waterloo, you should be fine.'), true)
+}
 console.log(`check-connection: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

@@ -76,6 +76,25 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 29th 2026: a late planned connection, and a train that gets there sooner (branch `claude/late-plan-better`, not merged; Claude Code)
+
+- **John (iPhone, Reading to Guildford for London Waterloo, 10.28am):** "you should be fine" about the 10.50, running
+  25 minutes late (11.15, in at 11.51), never mentioning the on-time 11.05 (in at 11.48), then "the one after that is
+  the 11.35". Cause: better trains were looked for only among those leaving after it, or timetabled before the plan;
+  the 11.05 is timetabled after the plan but now leaves before it. Live board saved:
+  `design/mockups/snapshots/20261129-1029-GLD-WAT-connect.json`.
+- **Agreed (John):** when the planned train is late and another you could comfortably catch (six minutes or more)
+  leaves before it and gets there **two minutes or more** sooner, lead with it: "If you'd planned on taking the
+  10.50am fast train to London Waterloo, it's running 25 minutes late and is now expected to leave at 11.15, getting
+  there at 11.51. The 11.05 fast train from platform 5 leaves before it and gets you there sooner, at 11.48, 20 minutes
+  later than planned. Your train from Reading is expected to arrive on time at 10.44, which would give you 21 minutes
+  to change trains." Then the platforms and "The one after that…" (the late plan left out of it).
+- **Also fixed:** "am" said twice ("…the 11.35am fast train…") where a train's arrival was worked out before its own
+  time; the same order in the comfortable-connection line.
+- **Checked:** `npm run check` (check-connection 72: the Guildford answer word for word, one minute sooner (as before),
+  two minutes (led with), not comfortably catchable, the plan on time); `tsc -b`, lint, build. Not checked in a browser
+  (the answer's words only).
+
 ### November 29th 2026: Connections further ahead, and the planned connection; live (branch `claude/connections-ahead`, merged the same day; Claude Code)
 
 - **John:** offer every train in the next two and a half hours in Connections (people plan further ahead);

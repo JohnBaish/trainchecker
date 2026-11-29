@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening (branch `claude/affectionate-mccarthy-tuz9p8`, not merged; Claude Code)
+### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 
 - **John (early testing):** the top Share was sending the next hour's picture; he meant the verdict's box
   ("Good news: …"), with the next hour's words, and those words need a soft introduction as other shares have.
@@ -88,6 +88,8 @@ given its own branch). Before committing there, run
   to be on time." A computer and a closed line unchanged.
 - **Checked:** `npm run check` (check-windows 492), `tsc -b`, lint, build; `shoot.mjs` on the four saved boards:
   pictures `design/previews/share-all/verdict-*.png`, no errors, no sideways scroll. Not checked: a real phone.
+- **John:** "This looks great as it is." The drafts agreed; merged into `main` (fast-forward). Checks, `tsc -b`, lint and
+  build clean first.
 
 ### November 29th 2026: Share pictures for the top, the late trains and the later panel; live (branch `claude/epic-cannon-6tuh81`, merged the same day; Claude Code)
 

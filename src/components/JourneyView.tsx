@@ -132,13 +132,11 @@ const coachWords = (n: number) => `${n} ${n === 1 ? 'coach' : 'coaches'}`
  *  first panel (`noCoaches` for the later one) and only once a train has a platform. With one platform for all,
  *  a phone says "All from platform [3]" on its own line, the tap hint and the directions under it (the heading
  *  row read as one sentence: "EXPECTED TO LEAVE ALL FROM PLATFORM"); a computer keeps it in the heading row. */
-// A late arrival in bold as well as the late colour: to compare (?late=bold; John, November 29th 2026).
-const LATE_BOLD = (() => { try { return new URLSearchParams(location.search).get('late') === 'bold' } catch { return false } })()
-
 export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?: Dirs | null; at?: At; hint?: string; noCoaches?: boolean }) {
   const [openRow, setOpenRow] = useState<string | null>(null)
   const arr = p.rows.some((r) => r.arr)
-  const arrCls = (r: PicRow) => ['arrt', r.arrLate ? 'late' : '', r.arrLate && LATE_BOLD ? 'bold' : ''].filter(Boolean).join(' ')
+  // A late arrival in the late colour, not bold (John, November 29th 2026).
+  const arrCls = (r: PicRow) => (r.arrLate ? 'arrt late' : 'arrt')
   const tap = dirs ?? null
   const toggle = (k: string) => setOpenRow(openRow === k ? null : k)
   const second = p.rows.some((r) => r.platform || r.noPlat)

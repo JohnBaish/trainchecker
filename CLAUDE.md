@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### November 29th 2026: arrival times in both panels, mock-ups (branch `claude/affectionate-mccarthy-tuz9p8`, not merged; Claude Code)
+### November 29th 2026: arrival times in both panels; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 
 - **John:** show arrivals in "The next hour" and the later panel too, to make the site fully useful.
 - **Mock-ups behind `?arr=A|B|C`** (A without it; `?arr=N` the page as live): A, a column "EXPECTED IN" between the
@@ -92,7 +92,9 @@ given its own branch). Before committing there, run
 - **John:** C, with the arrow and the arrival time not bold; in the late colour when five or more minutes behind
   its timetabled arrival (`PicRow.arrLate`); bold for those undecided, so `?late=bold` shows them bold (weight 600, as
   "was due to go at …") to compare. A and B taken out. The 399px phone width above is gone with C (390px measured).
-  Pictures: `manchester-*-plain-and-bold.png` (two late arrivals), `reading-phone-and-computer.png`. Not merged.
+  Pictures: `manchester-*-plain-and-bold.png` (two late arrivals), `reading-phone-and-computer.png`.
+- **John:** "the colour alone is enough"; merge. The `?late=bold` switch taken out. Checks, `tsc -b`, lint and build
+  clean first; merged into `main` (fast-forward). Not done: arrival times in the Share pictures.
 
 ### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening; live (branch `claude/affectionate-mccarthy-tuz9p8`, merged the same day; Claude Code)
 

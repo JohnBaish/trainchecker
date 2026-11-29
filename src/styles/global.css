@@ -407,7 +407,7 @@ details.trains-fold { margin-top: var(--space-3); }
 }
 
 /* Arrival times at B in both panels (John, November 29th 2026, option C): under the leaving time, not bold;
-   in the late colour when five or more minutes behind (?late=bold also makes it bold, to compare). */
+   in the late colour (not bold) when five or more minutes behind. */
 .bhead.arr-C, .brow.arr-C { grid-template-columns: 9.6rem 1fr auto; }
 .bhead.arr-C > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
 .bhead.arr-C svg { width: 12px; height: 12px; }
@@ -415,7 +415,6 @@ details.trains-fold { margin-top: var(--space-3); }
 .bt .btarr svg, .stimes .tarr svg { color: var(--color-neutral-700); }
 .bt .btarr svg { width: 14px; height: 14px; }
 .arrt.late { color: var(--color-accent-700); }
-.arrt.late.bold { font-weight: 600; }
 .stimes .tarr { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 2px; font-size: 13px; font-weight: 400; }
 .stimes .tarr svg { width: 12px; height: 12px; }
 @media (min-width: 721px) { .stimes .tarr { justify-content: flex-start; } }

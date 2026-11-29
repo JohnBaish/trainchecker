@@ -12,14 +12,14 @@ const clock = `{ const T = ${Date.parse(s.taken)}; const D = Date; const off = T
 const b = await chromium.launch()
 const errors = []
 for (const [name, opts] of [['390', { ...devices['iPhone 13'], colorScheme: 'dark' }], ['1200', { viewport: { width: 1200, height: 900 }, colorScheme: 'light' }]]) {
-  for (const m of ['plain', 'bold']) {
+  for (const m of ['plain']) {
     const ctx = await b.newContext(opts)
     const p = await ctx.newPage()
     p.on('pageerror', (e) => errors.push(e.message))
     await p.addInitScript(clock)
     await p.route('**/api/live?**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(snap) }))
     await p.route('**/api/days**', (r) => r.fulfill({ status: 503, body: '' }))
-    await p.goto(`http://localhost:4620/${m === 'bold' ? '?late=bold' : ''}#${s.from}-${s.to}`)
+    await p.goto(`http://localhost:4620/#${s.from}-${s.to}`)
     await p.waitForSelector('.grid', { timeout: 8000 })
     await p.evaluate(() => document.fonts.ready)
     const folds = p.locator('.grid details', { has: p.locator('summary', { hasText: 'trains and platforms' }) })

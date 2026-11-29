@@ -76,6 +76,19 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 29th 2026: the top Share sends a picture of the verdict, with a soft opening (branch `claude/affectionate-mccarthy-tuz9p8`, not merged; Claude Code)
+
+- **John (early testing):** the top Share was sending the next hour's picture; he meant the verdict's box
+  ("Good news: …"), with the next hour's words, and those words need a soft introduction as other shares have.
+- **Built:** on a phone, "Share this journey" sends a picture of the verdict box (`answerImage()`, which now takes
+  `lead`, the bold opening; edge in the verdict's colour; kicker "HOW THE TRAINS ARE DOING", heading "Reading to
+  London Paddington"; the line pointing to "Disruption now" below left out). `topShare()` now gives the words only
+  (draft): "Here’s how the trains from Reading to London Paddington are looking on Trainchecker, at 6.24pm on
+  November 17th. There are 15 trains in the next hour. …"; stretched: "… The next three trains: they're all expected
+  to be on time." A computer and a closed line unchanged.
+- **Checked:** `npm run check` (check-windows 492), `tsc -b`, lint, build; `shoot.mjs` on the four saved boards:
+  pictures `design/previews/share-all/verdict-*.png`, no errors, no sideways scroll. Not checked: a real phone.
+
 ### November 29th 2026: Share pictures for the top, the late trains and the later panel; live (branch `claude/epic-cannon-6tuh81`, merged the same day; Claude Code)
 
 - **John:** (1) "Share this journey" sends the next hour's picture, not the link's preview, with the words that open

@@ -138,18 +138,19 @@ export function firstShare(a: Analysis, s = split(a)): ListPicture | null {
   return { ...pic, coaches: true, note: cancelledLine(s.first), kicker: `TRAINCHECKER · ${head.toUpperCase()}`, when: s.stretched ? `after ${now} on ${date}` : `${rangeSay(now, t12(plus(a.now, 60)))} on ${date}`, words: words(text, a) }
 }
 
-/** "Share this journey" at the top (John, November 29th 2026): the first panel's picture, sent with the
- *  words that open it ("There are 15 trains in the next hour. Two are expected…"); stretched, its heading
- *  starts them ("The next three trains from London Kings Cross to York: they're all expected…"). */
-export function topShare(a: Analysis, s = split(a)): ListPicture | null {
-  const pic = firstShare(a, s)
-  if (!pic) return null
+/** "Share this journey" at the top (John, November 29th 2026): a picture of the verdict's box (made in
+ *  JourneyView), sent with a soft opening and then the words that open the next hour: "Here's how the
+ *  trains from Reading to London Paddington are looking on Trainchecker, at 6.24pm on November 17th.
+ *  There are 15 trains in the next hour. …" Stretched, the heading starts them ("The next three trains:
+ *  they're all expected…"). The opening is Claude's draft, for John. */
+export function topShare(a: Analysis, s = split(a)): { text: string; title: string; hash: string } | null {
+  if (a.verdict === 'none') return null
   const f = firstPanel(a, s)
   const said = f.lines.join(' ')
-  const text = !said ? pic.words.text
-    : s.stretched ? `${f.heading} from ${a.from} to ${a.to}: ${said.charAt(0).toLowerCase()}${said.slice(1)}`
-    : said
-  return { ...pic, words: { ...pic.words, text } }
+  if (!said) return null
+  const intro = `Here’s how the trains from ${a.from} to ${a.to} are looking on Trainchecker, at ${t12(a.now)} on ${dateShort(new Date(a.taken))}.`
+  const body = s.stretched ? `${f.heading}: ${said.charAt(0).toLowerCase()}${said.slice(1)}` : said
+  return words(`${intro} ${body}`, a)
 }
 
 /** The later panel's period, as said in its picture: "7.24 to 10.24pm on November 17th", or, stretched,

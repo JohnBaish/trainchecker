@@ -459,15 +459,38 @@ const EDGE: Record<string, string> = { good: '#aebf92', mixed: '#dd8a56', prepar
 /** `paras`: the box's paragraphs, kept apart as on the page (the location guide's entrances: John,
  *  November 25th 2026); otherwise `text` as one. */
 /** `foot`: a line under the box (Message home's "Checked at 10.07am on November 26th"); `when` may then be ''. */
-export function answerImage(o: { heading: string; text: string; edge: string; when: string; kicker?: string; paras?: string[]; foot?: string }): HTMLCanvasElement {
+/** `lead`: words in bold at the start of the first paragraph (the verdict's "Good news:", John, November
+ *  29th 2026). */
+export function answerImage(o: { heading: string; text: string; edge: string; when: string; kicker?: string; paras?: string[]; foot?: string; lead?: string }): HTMLCanvasElement {
   const scale = 2
   const canvas = document.createElement('canvas')
   const probe = canvas.getContext('2d')!
   const textX = 110, textW = W - textX - 100
   const size = o.text.length > 520 ? 30 : 34, lh = Math.round(size * 1.45)
   probe.font = `${size}px ${FIG}`
+  const paras = o.paras ?? [o.text]
+  const lead = o.lead && paras[0]?.startsWith(o.lead) ? o.lead : ''
+  // How much of each line is bold: only the first paragraph's first lines, from `lead`.
+  const bold: number[] = []
+  const boldW = (t: string) => { probe.font = `700 ${size}px ${FIG}`; const w = probe.measureText(t).width; probe.font = `${size}px ${FIG}`; return w }
+  const richWrap = (p: string) => {
+    const out: string[] = []
+    let line = '', start = 0
+    const width = (t: string, at: number) => { const b = Math.max(0, Math.min(t.length, lead.length - at)); return boldW(t.slice(0, b)) + probe.measureText(t.slice(b)).width }
+    for (const w of p.split(' ')) {
+      const t = line ? `${line} ${w}` : w
+      if (width(t, start) > textW && line) { out.push(line); bold.push(Math.max(0, Math.min(line.length, lead.length - start))); start += line.length + 1; line = w } else line = t
+    }
+    if (line) { out.push(line); bold.push(Math.max(0, Math.min(line.length, lead.length - start))) }
+    return out
+  }
   // Each paragraph's lines, then a blank half line between paragraphs ('' marks the gap).
-  const lines = (o.paras ?? [o.text]).flatMap((p, k) => [...(k ? [''] : []), ...wrap(probe, p, textW)])
+  const lines = paras.flatMap((p, k) => {
+    if (k === 0 && lead) return richWrap(p)
+    const ls = wrap(probe, p, textW)
+    bold.push(...(k ? [0] : []), ...ls.map(() => 0))
+    return [...(k ? [''] : []), ...ls]
+  })
   const gapH = Math.round(lh * 0.5)
   const ys: number[] = []
   let yy = 0
@@ -507,7 +530,16 @@ export function answerImage(o: { heading: string; text: string; edge: string; wh
   ctx.restore()
   ctx.fillStyle = D.text
   ctx.font = `${size}px ${FIG}`
-  lines.forEach((l, i) => l && ctx.fillText(l, textX, y0 + pad + size - 6 + ys[i]))
+  lines.forEach((l, i) => {
+    if (!l) return
+    const y = y0 + pad + size - 6 + ys[i], b = bold[i] ?? 0
+    if (!b) { ctx.fillText(l, textX, y); return }
+    ctx.font = `700 ${size}px ${FIG}`
+    ctx.fillText(l.slice(0, b), textX, y)
+    const bw = ctx.measureText(l.slice(0, b)).width
+    ctx.font = `${size}px ${FIG}`
+    ctx.fillText(l.slice(b), textX + bw, y)
+  })
   // Message home's "Checked at …" line under the box.
   if (o.foot) {
     ctx.fillStyle = D.muted

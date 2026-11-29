@@ -125,7 +125,8 @@ const plus = (hhmm: string, m: number) => { const [h, mi] = hhmm.split(':').map(
 const words = (text: string, a: Analysis) => ({ text, title: `Trainchecker: ${a.from} to ${a.to}`, hash: `#${a.fromCrs}-${a.toCrs}` })
 
 /** The first panel's picture and words: "The trains from Reading to London Paddington leaving between
- *  6.24pm and 7.24pm on November 17th, with the platforms announced so far, from Trainchecker." */
+ *  6.24 and 7.24pm on November 17th, with the platforms announced so far, from Trainchecker." Everything
+ *  in the fold: the coaches and the cancelled trains too (November 29th 2026). */
 export function firstShare(a: Analysis, s = split(a)): ListPicture | null {
   const pic = trainsPicture(s.first)
   if (!pic) return null
@@ -134,48 +135,58 @@ export function firstShare(a: Analysis, s = split(a)): ListPicture | null {
   const text = s.stretched
     ? `${head} from ${a.from} to ${a.to} after ${now} on ${date}, with the platforms announced so far, from Trainchecker.`
     : `The trains from ${a.from} to ${a.to} leaving between ${rangeSay(now, t12(plus(a.now, 60)), ' and ')} on ${date}, with the platforms announced so far, from Trainchecker.`
-  return { ...pic, kicker: `TRAINCHECKER · ${head.toUpperCase()}`, when: s.stretched ? `after ${now} on ${date}` : `${rangeSay(now, t12(plus(a.now, 60)))} on ${date}`, words: words(text, a) }
+  return { ...pic, coaches: true, note: cancelledLine(s.first), kicker: `TRAINCHECKER · ${head.toUpperCase()}`, when: s.stretched ? `after ${now} on ${date}` : `${rangeSay(now, t12(plus(a.now, 60)))} on ${date}`, words: words(text, a) }
 }
 
-/** The later panel's period, as said in its picture: "7.24pm to 10.24pm on November 17th", or, stretched,
- *  "after the 9.03pm, up to 11.47pm on November 17th". */
+/** "Share this journey" at the top (John, November 29th 2026): the first panel's picture, sent with the
+ *  words that open it ("There are 15 trains in the next hour. Two are expected…"); stretched, its heading
+ *  starts them ("The next three trains from London Kings Cross to York: they're all expected…"). */
+export function topShare(a: Analysis, s = split(a)): ListPicture | null {
+  const pic = firstShare(a, s)
+  if (!pic) return null
+  const f = firstPanel(a, s)
+  const said = f.lines.join(' ')
+  const text = !said ? pic.words.text
+    : s.stretched ? `${f.heading} from ${a.from} to ${a.to}: ${said.charAt(0).toLowerCase()}${said.slice(1)}`
+    : said
+  return { ...pic, words: { ...pic.words, text } }
+}
+
+/** The later panel's period, as said in its picture: "7.24 to 10.24pm on November 17th", or, stretched,
+ *  "up to 11.47pm on November 17th". */
 function laterWhen(a: Analysis, s: Split) {
   const date = dateShort(new Date(a.taken)), end = t12(plus(a.now, 240))
   return s.stretched ? `up to ${end} on ${date}` : `${rangeSay(t12(plus(a.now, 60)), end)} on ${date}`
 }
 
-/** The later panel's picture (John, November 24th 2026): hour by hour, each row the hour, the trains
- *  running and, in orange, any of these late and any more cancelled; when the first panel was stretched,
- *  the few later trains themselves, each with its platform or "not yet". */
+/** The later panel's picture: everything in its "trains and platforms" fold, each train with its platform
+ *  or "not yet", and the cancelled ones under them (John, November 29th 2026; it replaced hour by hour). */
 export function laterShare(a: Analysis, s = split(a)): ListPicture | null {
   const l = s.later
-  if (!l.ahead.length) return null
+  const pic = trainsPicture(l)
+  if (!pic) return null
   const lp = laterPanel(a, s)
-  const when = laterWhen(a, s)
-  if (s.stretched) {
-    const pic = trainsPicture(l)
-    if (!pic) return null
-    return { ...pic, kicker: `TRAINCHECKER · ${lp.heading.toUpperCase()}`, when, words: words(`The later trains from ${a.from} to ${a.to}, ${when}, with the platforms announced so far, from Trainchecker.`, a) }
+  const date = dateShort(new Date(a.taken))
+  const text = s.stretched
+    ? `The later trains from ${a.from} to ${a.to}, up to ${t12(plus(a.now, 240))} on ${date}, with the platforms announced so far, from Trainchecker.`
+    : `The trains from ${a.from} to ${a.to} leaving between ${rangeSay(t12(plus(a.now, 60)), t12(plus(a.now, 240)), ' and ')} on ${date}, with the platforms announced so far, from Trainchecker.`
+  return { ...pic, note: cancelledLine(l), kicker: `TRAINCHECKER · ${lp.heading.toUpperCase()}`, when: laterWhen(a, s), words: words(text, a) }
+}
+
+/** "Show the trains that aren't on time", as a picture (November 29th 2026; the words are Claude's draft):
+ *  "The trains from Reading to London Paddington that aren't on time, leaving between 7.24 and 10.24pm on
+ *  November 17th, from Trainchecker." */
+export function lateShare(a: Analysis, s = split(a)): ListPicture | null {
+  const lp = laterPanel(a, s)
+  const rows = lp.next?.rows ?? []
+  if (!rows.length) return null
+  const date = dateShort(new Date(a.taken))
+  const which = rows.length === 1 ? "The train from %s that isn't on time" : "The trains from %s that aren't on time"
+  const span = s.stretched ? `up to ${t12(plus(a.now, 240))}` : `between ${rangeSay(t12(plus(a.now, 60)), t12(plus(a.now, 240)), ' and ')}`
+  const text = `${which.replace('%s', `${a.from} to ${a.to}`)}, leaving ${span} on ${date}, from Trainchecker.`
+  return {
+    kicker: 'TRAINCHECKER · NOT ON TIME', title: `${a.from} to ${a.to}`, when: laterWhen(a, s), heads: ['', ''], one: null, note: null, layout: 'issues',
+    rows: rows.map((r): PicRow => ({ time: r.time, mid: `to ${r.dest}`, late: r.what, why: Cap(r.why.trim().replace(/^\.\s*/, '')) })),
+    words: words(text, a),
   }
-  const base = { kicker: `TRAINCHECKER · ${lp.heading.toUpperCase()}`, title: `${a.from} to ${a.to}`, when, one: null as string | null, note: null as string | null }
-  // Hour by hour (John: no platforms said, a time range rather than "FROM").
-  const start = 60
-  const rows: PicRow[] = []
-  const range = (f: number, t: number) => {
-    return rangeSay(t12(plus(a.now, f)), t12(plus(a.now, t)))
-  }
-  for (let from = start; from < 240; from += 60) {
-    const to = Math.min(from + 60, 240)
-    const ts = l.ahead.filter((t) => { const m = leaves(a, t); return m > from && m <= to })
-    const c = ts.filter((t) => t.cancelled).length, late = ts.filter((t) => l.late5.includes(t) || l.arrLate.includes(t) || t.unknown).length
-    // The trains running on the right; under them, any of these late, then those cancelled as "more"
-    // ("one of these is late, three more are cancelled", John, November 24th 2026).
-    const run = ts.length - c
-    const lateBit = !late ? '' : run === 1 ? "it's running late" : late === 1 ? 'one of these is late' : `${num(late)} of these are late`
-    const cBit = !c ? '' : run === 0 ? `${num(c)} ${c === 1 ? 'is' : 'are'} cancelled` : `${num(c)} more ${c === 1 ? 'is' : 'are'} cancelled`
-    const bad = [lateBit, cBit].filter(Boolean).join(', ')
-    rows.push({ time: range(from, to), mid: run ? `${num(run)} ${trainsWord(run)}` : ts.length ? 'no trains running' : 'no trains', late: bad })
-  }
-  const text = `The trains from ${a.from} to ${a.to}, hour by hour, from ${when}, from Trainchecker.`
-  return { ...base, heads: ['', ''], rows, before: lp.lines.join(' '), layout: 'hours', words: words(text, a) }
 }

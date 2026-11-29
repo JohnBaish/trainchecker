@@ -11,7 +11,7 @@
 // to the first page. Always in the light colours; made on the visitor's device, and nothing is
 // sent anywhere until the visitor chooses where it goes.
 import type { Quote } from '../data/quotes.ts'
-import { dateShort, type ListPicture } from './sentences.ts'
+import { dateShort, type ListPicture, type PicRow } from './sentences.ts'
 
 const touch = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 export const isTouch = touch
@@ -208,7 +208,7 @@ function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, si
 }
 
 export function listImage(p: ListPicture): HTMLCanvasElement {
-  if (p.layout === 'hours') return hoursImage(p)
+  if (p.layout === 'issues') return issuesImage(p)
   const LW = 1080, scale = 2, pad = 60, inner = 52
   const canvas = document.createElement('canvas')
   const probe = canvas.getContext('2d')!
@@ -224,7 +224,9 @@ export function listImage(p: ListPicture): HTMLCanvasElement {
   const bandTop = titleTop + title.length * titleLh + 20
   // A late arrival's row is taller: the train, then "← two minutes late" on its own line, the arrow
   // pointing at the big time (John, November 20th 2026).
-  const headH = p.one ? 70 : 50, rowHs = p.rows.map((r) => (r.arrow ? 110 : 90))
+  // The number of coaches, small under the platform, as on the page (first panel only, `p.coaches`).
+  const coach = (r: PicRow) => (p.coaches && r.coaches && (r.platform || p.one) ? r.coaches : 0)
+  const headH = p.one ? 70 : 50, rowHs = p.rows.map((r) => (r.arrow ? 110 : coach(r) && !p.one ? 108 : 90))
   const tops = rowHs.map((_, i) => rowHs.slice(0, i).reduce((a, b) => a + b, 0)), rowsH = rowHs.reduce((a, b) => a + b, 0)
   const bandH = 44 + beforeH + headH + rowsH - 18 + (note.length ? 26 + note.length * 34 : 0) + 44
   const H = bandTop + bandH + 110
@@ -316,7 +318,13 @@ export function listImage(p: ListPicture): HTMLCanvasElement {
     ctx.fillStyle = r.time === '?' ? D.accent : D.text
     ctx.font = `700 36px ${FIG}`
     ctx.fillText(r.time, x0, mid + 13)
-    const right = r.platform && !p.one ? x1 - badge(r.platform, x1, mid) - 20 : x1
+    const c = coach(r)
+    const cw = c ? `${c} ${c === 1 ? 'coach' : 'coaches'}` : ''
+    const right = r.platform && !p.one ? x1 - badge(r.platform, x1, c ? mid - 12 : mid) - 20 : x1
+    if (cw) {
+      ctx.font = `20px ${FIG}`; ctx.fillStyle = D.muted; ctx.textAlign = 'right'
+      ctx.fillText(cw, x1, p.one ? mid + 7 : mid + 40); ctx.textAlign = 'left'
+    }
     // A train with no platform yet: "not yet" where the badge would be (November 24th 2026).
     if (r.noPlat && !p.one) {
       ctx.font = `italic 26px ${FIG}`; ctx.fillStyle = D.muted; ctx.textAlign = 'right'
@@ -375,24 +383,22 @@ export function listImage(p: ListPicture): HTMLCanvasElement {
   return canvas
 }
 
-/** The later panel hour by hour (agreed by John, November 24th 2026): the panel's sentence, then a row
- *  per hour: "7.24 to 8.24pm" on the left, "11 trains" on the right, and under them, in orange, any
- *  that aren't on time ("one cancelled, one late"). */
-function hoursImage(p: ListPicture): HTMLCanvasElement {
+/** "Show the trains that aren't on time" as a picture (November 29th 2026): each train's time on the
+ *  left; beside it, where it's going in grey, what's happening in orange, and why, as on the page. */
+function issuesImage(p: ListPicture): HTMLCanvasElement {
   const LW = 1080, scale = 2, pad = 60, inner = 52
   const canvas = document.createElement('canvas')
   const probe = canvas.getContext('2d')!
   probe.font = `52px ${CAP}`
   const title = wrap(probe, p.title, LW - pad * 2)
-  const x0 = pad + inner, x1 = LW - pad - inner
-  probe.font = `28px ${FIG}`
-  const lead = p.before ? wrap(probe, p.before, x1 - x0) : []
-  const leadH = lead.length ? lead.length * 40 + 30 : 0
+  const x0 = pad + inner, x1 = LW - pad - inner, colX = x0 + 194
+  probe.font = `26px ${FIG}`
+  const whys = p.rows.map((r) => (r.why ? wrap(probe, r.why, x1 - colX) : []))
   const titleTop = 100, titleLh = 60
   const bandTop = titleTop + title.length * titleLh + 20
-  const rowHs = p.rows.map((r) => (r.late ? 124 : 92))
+  const rowHs = p.rows.map((_, i) => 40 + 38 + 40 + whys[i].length * 36 + 20)
   const rowsH = rowHs.reduce((a, b) => a + b, 0)
-  const bandH = 44 + leadH + rowsH + 30
+  const bandH = 34 + rowsH + 20
   const H = bandTop + bandH + 110
   canvas.width = LW * scale
   canvas.height = H * scale
@@ -419,22 +425,19 @@ function hoursImage(p: ListPicture): HTMLCanvasElement {
   ctx.fillStyle = D.band; ctx.fillRect(pad, y0, LW - pad * 2, bandH)
   ctx.fillStyle = D.accent; ctx.fillRect(pad, y0, 10, bandH)
   ctx.restore()
-  let y = y0 + 44
-  ctx.fillStyle = D.text
-  ctx.font = `28px ${FIG}`
-  lead.forEach((l, i) => ctx.fillText(l, x0, y + 28 + i * 40))
-  y += leadH
+  let y = y0 + 34
   p.rows.forEach((r, i) => {
-    const h = rowHs[i]
-    ctx.strokeStyle = D.rule; ctx.lineWidth = 1
-    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke()
-    const mid = y + 56
-    ctx.fillStyle = D.text; ctx.font = `700 34px ${FIG}`
-    ctx.fillText(r.time, x0, mid)
-    ctx.fillStyle = D.muted; ctx.font = `30px ${FIG}`; ctx.textAlign = 'right'
-    ctx.fillText(r.mid, x1, mid); ctx.textAlign = 'left'
-    if (r.late) { ctx.fillStyle = D.accent; ctx.font = `600 28px ${FIG}`; ctx.fillText(r.late, x0, mid + 40) }
-    y += h
+    if (i) { ctx.strokeStyle = D.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke() }
+    const base = y + 54
+    ctx.fillStyle = D.text; ctx.font = `700 36px ${FIG}`
+    ctx.fillText(r.time, x0, base)
+    fitFont(ctx, r.mid, 400, 28, x1 - colX); ctx.fillStyle = D.muted
+    ctx.fillText(r.mid, colX, base - 2)
+    fitFont(ctx, r.late, 600, 28, x1 - colX); ctx.fillStyle = D.accent
+    ctx.fillText(r.late, colX, base + 38)
+    ctx.fillStyle = D.muted; ctx.font = `26px ${FIG}`
+    whys[i].forEach((l, j) => ctx.fillText(l, colX, base + 78 + j * 36))
+    y += rowHs[i]
   })
   ctx.strokeStyle = D.rule
   ctx.beginPath(); ctx.moveTo(pad, y1 + 44); ctx.lineTo(LW - pad, y1 + 44); ctx.stroke()

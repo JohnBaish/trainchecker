@@ -25,7 +25,7 @@ import { Connection } from './Connection.tsx'
 import { MessageHome } from './MessageHome.tsx'
 import { Exits } from './Exits.tsx'
 import { BoxShare } from './BoxShare.tsx'
-import { firstPanel, firstShare, laterPanel, laterShare } from '../lib/windows.ts'
+import { firstPanel, firstShare, lateShare, laterPanel, laterShare, topShare } from '../lib/windows.ts'
 
 
 type State = { s: 'loading' } | { s: 'ok'; a: Analysis } | { s: 'failed'; why: string }
@@ -224,7 +224,7 @@ function Arrivals({ a }: { a: Analysis }) {
   )
 }
 
-function Trains({ n }: { n: NextFour }) {
+function Trains({ n, share }: { n: NextFour; share?: ListPicture | null }) {
   const narrow = useIsNarrow(720)
   if (!n.rows.length) return null
   return (
@@ -251,6 +251,7 @@ function Trains({ n }: { n: NextFour }) {
           </tbody>
         </table>
       )}
+      {share && <PicShare pic={share} what={n.rows.length === 1 ? 'this train' : 'these trains'} file="not-on-time" />}
     </details>
   )
 }
@@ -291,7 +292,7 @@ function LaterPanel({ a }: { a: Analysis }) {
     <section className="card sec">
       <h3>{l.heading}</h3>
       <p className="lead">{l.lines.join(' ')}</p>
-      {l.next && <Trains n={l.next} />}
+      {l.next && <Trains n={l.next} share={lateShare(a)} />}
       {l.platLine && <p>{l.platLine}</p>}
       {pic && (
         <details className="advice trains-fold">
@@ -330,8 +331,13 @@ function ShareJourney({ a, text }: { a: Analysis; text?: string }) {
   const go = async () => {
     setStatus('')
     const w = shareWords(a)
-    const r = await shareText({ title: w.title, text: text ?? w.text, url: `${location.origin}/${w.hash}` })
-    setStatus(r === 'copied' ? 'Copied' : r === 'failed' ? 'Sorry, this browser wouldn’t copy it.' : '')
+    // On a phone, the first panel's picture with the words that open it, rather than the link's preview
+    // (John, November 29th 2026); a computer still copies the words and the link.
+    const pic = !text && touch ? topShare(a) : null
+    const r = pic
+      ? await deliverImage(listImage(pic), `trainchecker-next-hour-${pic.words.hash.slice(1)}.png`, { title: pic.words.title, text: pic.words.text, url: `${location.origin}/${pic.words.hash}` })
+      : await shareText({ title: w.title, text: text ?? w.text, url: `${location.origin}/${w.hash}` })
+    setStatus(r === 'copied' ? 'Copied' : r === 'saved' ? 'Saved as a picture' : r === 'failed' ? 'Sorry, this browser wouldn’t copy it.' : '')
   }
   return (
     <div className="share-row under-verdict">

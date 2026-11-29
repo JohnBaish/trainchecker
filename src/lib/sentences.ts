@@ -913,14 +913,16 @@ export function listShareWords(a: Analysis, kind: 'platforms' | 'arrivals', pros
  *  when the list is grouped, and the platform (said once in the heading when all share one).
  *  Arrivals: "the 8.47pm" from A, its timetabled departure. Delayed trains with no time are rows
  *  of their own. */
-export type PicRow = { time: string; mid: string; late: string; platform?: string; lateBy?: number; arrow?: boolean; noPlat?: boolean; coaches?: number }
+export type PicRow = { time: string; mid: string; late: string; platform?: string; lateBy?: number; arrow?: boolean; noPlat?: boolean; coaches?: number; why?: string }
 export type ListPicture = {
   kicker: string; title: string; when: string; heads: [string, string] | [string, string, string]
   one: string | null; rows: PicRow[]; note: string | null; words: { text: string; title: string; hash: string }
   /** A line above the rows: earlier trains with no platform yet (John, November 22nd 2026). */
   before?: string | null
-  /** "hours": the later panel's hour-by-hour picture (option C, November 24th 2026). */
-  layout?: 'hours'
+  /** "issues": the trains that aren't on time, each with why (November 29th 2026). */
+  layout?: 'issues'
+  /** Draw each row's number of coaches, as the first panel's board does (November 29th 2026). */
+  coaches?: boolean
 }
 // Platforms: "was due to go at 1.42" (the heading says "Expected to leave", so it's plainly late; it
 // fits on one line beside the badge on a 390px phone); arrivals: "running 15 minutes late", the train

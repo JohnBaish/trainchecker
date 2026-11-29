@@ -76,6 +76,22 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### November 29th 2026: Share pictures for the top, the late trains and the later panel (branch `claude/epic-cannon-6tuh81`, not merged; Claude Code)
+
+- **John:** (1) "Share this journey" sends the next hour's picture, not the link's preview, with the words that open
+  "The next hour"; (2) a Share for "Show the trains that aren't on time", as a picture, wording to suggest; (3) the
+  later panel's Share to show everything in its table.
+- **Built:** `topShare()`, `lateShare()` and a new `laterShare()` in `windows.ts`; `issuesImage()` (layout
+  `issues`) in `share.ts`, replacing the hour-by-hour picture; the pictures now draw coaches (first panel only, as
+  on the page) and the cancelled line under the board. On a phone the top button shares the picture with the words
+  and link; a computer still copies the words and the link (for John). Stretched: "The next three trains from London
+  Kings Cross to York: they're all expected to be on time." (draft). Late trains (draft): "The trains from A to B that
+  aren't on time, leaving between 7.24 and 10.24pm on November 17th, from Trainchecker."
+- **Checked:** `npm run check` (check-windows 492: new checks for all three), `tsc -b`, lint, build;
+  `design/previews/share-all/shoot.mjs` on four saved boards: pictures read back from the clipboard at 1200px, the
+  top share caught from a stubbed share sheet at 390px (iPhone 13, dark), buttons 44px, no errors, no sideways
+  scroll. Not checked: a real phone's share sheet.
+
 ### November 28th 2026: level crossings in Connections left as they are (notes only, straight to `main`; Claude Code)
 
 - **John (Littleport):** the station map shows a barrow crossing where Connections says "across the level crossing";

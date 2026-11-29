@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { trim, type RawBoard } from '../api/live.ts'
 import { analyse, type Analysis } from '../src/lib/analyse.ts'
-import { firstPanel, firstShare, laterPanel, laterShare, split } from '../src/lib/windows.ts'
+import { firstPanel, firstShare, lateShare, laterPanel, laterShare, split, topShare } from '../src/lib/windows.ts'
 import { slowerBy } from '../src/lib/sentences.ts'
 
 let passed = 0, failed = 0
@@ -55,9 +55,15 @@ const manMia = A('20261117-1824-MAN-MIA.json')
 eq('later: the rate of trains running, "Seven more in that time" (John)', laterPanel(manMia).lines.join(' '), 'There are five trains per hour. Seven more in that time are cancelled, mostly because of a fault with the signalling system, and one is expected to be more than five minutes late, because of a passenger being taken ill on a train. The rest are expected to be on time.')
 eq('the next hour: the platforms line (John)', [firstPanel(bth).platLine, firstPanel(A('20261117-1824-RDG-PAD.json')).platLine], ['Platforms have been announced for all of these: platform 1.', 'Platforms have been announced for all of these: from platforms 10, 11 and 14.'])
 eq('two trains on two platforms: not "mostly"', firstPanel(A('20261118-0822-RDG-MDG.json')).platLine, 'Platforms have been announced for two of these: from platforms 2 and 12A.')
-eq('hour by hour: running on the right, "of these" late, "more" cancelled (John)', laterShare(manMia)!.rows.map((r) => [r.time, r.mid, r.late]), [['7.24 to 8.24pm', 'four trains', 'one of these is late, three more are cancelled'], ['8.24 to 9.24pm', 'six trains', 'two more are cancelled'], ['9.24 to 10.24pm', 'five trains', 'two more are cancelled']])
+eq('later picture: every train in the fold, cancelled ones under it (John, November 29th 2026)', [laterShare(manMia)!.rows.length, laterShare(manMia)!.rows.map((r) => r.time).slice(0, 3), laterShare(manMia)!.note], [laterPanel(manMia).picture!.rows.length, laterPanel(manMia).picture!.rows.map((r) => r.time).slice(0, 3), laterPanel(manMia).cancelled])
 eq('ranges: "pm" once, at the end (John, November 26th 2026)', [firstShare(manMia)!.words.text, firstShare(manMia)!.when], ['The trains from Manchester Piccadilly to Manchester Airport leaving between 6.24 and 7.24pm on November 17th, with the platforms announced so far, from Trainchecker.', '6.24 to 7.24pm on November 17th'])
-eq('hour by hour: the words (John: commas)', laterShare(manMia)!.words.text, 'The trains from Manchester Piccadilly to Manchester Airport, hour by hour, from 7.24 to 10.24pm on November 17th, from Trainchecker.')
+eq('later picture: the words', laterShare(manMia)!.words.text, 'The trains from Manchester Piccadilly to Manchester Airport leaving between 7.24 and 10.24pm on November 17th, with the platforms announced so far, from Trainchecker.')
+eq('first picture: coaches and the cancelled line', [firstShare(bth)!.coaches, firstShare(bth)!.note], [true, 'The 7.13pm is cancelled, because of a passenger being taken ill on a train.'])
+eq('top share: the words that open the next hour (John, November 29th 2026)', [topShare(rdgPad)!.words.text, topShare(rdgPad)!.rows.length], [firstPanel(rdgPad).lines.join(' '), firstShare(rdgPad)!.rows.length])
+eq('top share, stretched: the heading starts it', topShare(kgxYrk)!.words.text, "The next three trains from London Kings Cross to York: they're all expected to be on time.")
+eq('not on time: one row each, why without its full stop at the start', lateShare(manMia)!.rows.slice(0, 3).map((r) => [r.time, r.mid, r.late, r.why]), [['7.28pm', 'to Manchester Airport', 'Cancelled', 'Because of a member of train crew being unavailable (TransPennine Express).'], ['7.47pm', 'to Manchester Airport', 'Cancelled', 'Because of a fault with the signalling system at Gatley (Northern).'], ['7.51pm', 'to Manchester Airport', 'Expected 7.58pm, 7 minutes late', 'Because of a passenger being taken ill on a train (TransPennine Express).']])
+eq('not on time: the words', [lateShare(manMia)!.words.text, lateShare(bth)!.words.text], ["The trains from Manchester Piccadilly to Manchester Airport that aren't on time, leaving between 7.24 and 10.24pm on November 17th, from Trainchecker.", "The train from Bath Spa to Bristol Temple Meads that isn't on time, leaving between 7.24 and 10.24pm on November 17th, from Trainchecker."])
+eq('not on time: none, no Share', lateShare(padRdg), null)
 eq('stretched: the later trains themselves, not hours (John, (b))', laterShare(A('20261117-1947-KGX-YRK.json'))!.layout, undefined)
 eq('cancelled: under the board, not on it', [firstPanel(bth).cancelled, firstPanel(bth).picture!.rows.some((r) => r.time === '7.13pm')], ['The 7.13pm is cancelled, because of a passenger being taken ill on a train.', false])
 eq('cancelled: "pm" said once, kept on the hour (John, November 26th 2026)', [firstPanel(manMia).cancelled, laterPanel(manMia).cancelled], ['The 6.47pm, 6.55 and 7pm are cancelled, because of a fault with the signalling system at Gatley and a fault with the signalling system.', 'The 7.28pm, 7.47, 7.55, 8.47, 8.55, 9.47 and 9.55 are cancelled, mostly because of a fault with the signalling system.'])

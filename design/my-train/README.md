@@ -57,3 +57,7 @@ list and under "Keep an eye on it".
 Paddington, the main exits are off the concourse: Praed Street, by platforms 9 and 10, and Eastbourne Terrace, by
 platform 1."); the turned-round platform sentence dropped. The list's buttons read "The 5.47pm arrival · platform 11",
 with which train under it. Before a train is chosen the board is "Arrivals board"; after, "More arrivals".
+
+**Then (John, December 4th 2026):** the station's exits summary back on All trains, in full, as an "Exits" card after
+"Changing at …?" (both are about the destination station). Only the summary: the way out from your train stays in
+My train.

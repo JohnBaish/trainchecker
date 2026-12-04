@@ -15,7 +15,8 @@ import { Icon } from './Icon.tsx'
 type Got = { s: 'idle' } | { s: 'ok'; platform: string | null } | { s: 'failed' }
 
 /** `fixed`: the train already chosen (the "My train" mock-ups, December 4th 2026): only the way out for it. */
-export function Exits({ a, fixed }: { a: Analysis; fixed?: string }) {
+/** `only`: just the heading and the station's summary (All trains in the mock-ups, John, December 4th 2026). */
+export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: string; only?: boolean }) {
   const [table, setTable] = useState<ExitsTable | null>(null)
   const [mineId, setMineId] = useState<string | null>(fixed ?? null)
   const [asked, setGot] = useState<Got>({ s: 'idle' })
@@ -73,6 +74,7 @@ export function Exits({ a, fixed }: { a: Analysis; fixed?: string }) {
       }} />}
     </div>
   )
+  if (summaryOnly) return <section className="card sec block exits"><h3>{heading(a.to, e)}</h3><p>{stationLine(a.to, e)}</p></section>
   if (fixed) return <section className="mt-sec"><h3 className="mt-h">Getting off at {a.to}</h3><div className="mt-part">{reply ?? <p>{stationLine(a.to, e)}</p>}</div></section>
   // The trains "Find my train from my location" found go first, with "Or choose another" above the
   // rest (John, November 26th 2026); each list puts the answer under its own row.

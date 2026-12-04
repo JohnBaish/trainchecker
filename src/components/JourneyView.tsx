@@ -535,6 +535,8 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
         </div>
         <DaysAhead days={days} journey={journeyNames} />
         <Connection a={an} again={again} title={`Changing at ${an.to}?`} />
+        {/* The station's exits summary back on All trains, beside Connections (John, December 4th 2026). */}
+        <Exits a={an} only />
         <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>
         <LastWeek key={hashOf(journey)} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />
         {mock === 'C' && <Arrivals a={an} />}

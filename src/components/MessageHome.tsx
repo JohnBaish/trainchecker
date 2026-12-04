@@ -17,8 +17,9 @@ import { isTouch } from '../lib/share.ts'
 import { Icon } from './Icon.tsx'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 
-export function MessageHome({ a, again }: { a: Analysis; again: Again }) {
-  const [mineId, setMineId] = useState<string | null>(null)
+/** `fixed`: the train already chosen (the "My train" mock-ups, December 4th 2026): only the share, no list or box. */
+export function MessageHome({ a, again, fixed }: { a: Analysis; again: Again; fixed?: string }) {
+  const [mineId, setMineId] = useState<string | null>(fixed ?? null)
   // The trains "Find my train from my location" found near you (full ids), marked in the list.
   const [near, setNear] = useState<string[]>([])
   // At A, Find my train shows only the trains still to leave.
@@ -39,6 +40,17 @@ export function MessageHome({ a, again }: { a: Analysis; again: Again }) {
   // 5.05pm · Fast", and how late with an arrow pointing on to the time), then when it's expected in, then the
   // platform, read left to right.
   const r = home?.row
+  if (fixed) {
+    if (!home) return null
+    return !isTouch() ? <DeskMessage text={home.desk} url={`${location.origin}/${link}`} /> : (
+      <BoxShare taken={a.taken} w={{
+        kicker: 'MY TRAIN', heading: home.heading, text: home.line, sent: follows ? `${home.sent} Follow my progress on Trainchecker:` : home.sent, what: 'this journey',
+        file: `trainchecker-my-train-${a.fromCrs}-${a.toCrs}.png`, hash: link,
+        title: `Trainchecker: my train from ${a.from}`, when: '',
+        foot: `Checked at ${t12(clock(a.taken))} on ${dateShort(new Date(a.taken))}`,
+      }} />
+    )
+  }
   // On a computer (John, November 26th 2026): no box and no picture, only the message to copy, with its link.
   const reply = home && !isTouch() ? (
     <div className="tap-reply"><DeskMessage text={home.desk} url={`${location.origin}/${link}`} extra={<CheckAgain {...again} />} /></div>

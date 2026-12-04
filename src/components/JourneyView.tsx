@@ -24,6 +24,7 @@ import { FactCard, QuoteCard } from './Tail.tsx'
 import { Connection } from './Connection.tsx'
 import { MessageHome } from './MessageHome.tsx'
 import { Exits } from './Exits.tsx'
+import { MyTrain, type Look } from './MyTrain.tsx'
 import { BoxShare } from './BoxShare.tsx'
 import { firstPanel, firstShare, lateShare, laterPanel, laterShare, topShare } from '../lib/windows.ts'
 
@@ -354,7 +355,17 @@ function ShareJourney({ a, text, lines, kind }: { a: Analysis; text?: string; li
   )
 }
 
-export function JourneyView({ journey }: { journey: Journey }) {
+export function JourneyView({ journey, train = false }: { journey: Journey; train?: boolean }) {
+  // MOCK-UPS (December 4th 2026, for John; design/my-train/README.md): ?mock=B two views switched under the journey,
+  // ?mock=C an "I'm on a train" page of its own; ?look=card for "My train" in the page's usual cards. Without ?mock
+  // the page is as live.
+  const q = new URLSearchParams(location.search)
+  const mock = q.get('mock') === 'B' || q.get('mock') === 'C' ? q.get('mock') : null
+  const look: Look = q.get('look') === 'card' ? 'card' : 'board'
+  const [picked, setView] = useState<'route' | 'train'>(train ? 'train' : 'route')
+  // C follows the address (its own page); B the switch.
+  const view = mock === 'C' ? (train ? 'train' : 'route') : picked
+  const [myId, setMyId] = useState<string | null>(null)
   const [state, setState] = useState<State>({ s: 'loading' })
   // Back to the same section, with the same folds open, after a refresh (John, November 26th 2026).
   useKeepPlace(hashOf(journey), state.s === 'ok')
@@ -469,6 +480,58 @@ export function JourneyView({ journey }: { journey: Journey }) {
   const noRecord = allEliz && endOut && !stand
   const otherCos = [...new Set(allTrains.filter((s) => !/Elizabeth/i.test(s.operator)).map((s) => s.operator))]
   const others = stand && !allEliz ? { company: otherCos.length === 1 ? companyName(otherCos[0]) : null } : null
+  if (mock && an.verdict !== 'none' && !closed) {
+    const base = `${location.pathname}${location.search}`
+    const go = (to: 'route' | 'train') => { setView(to); history.replaceState(null, '', `${base}${hashOf(journey)}${to === 'train' ? '/mytrain' : ''}`); window.scrollTo(0, 0) }
+    const sw = mock === 'B' && (
+      <div className="mt-switch" role="tablist" aria-label="What to show">
+        <button type="button" role="tab" aria-selected={view === 'route'} className={view === 'route' ? 'on' : ''} onClick={() => go('route')}>All trains</button>
+        <button type="button" role="tab" aria-selected={view === 'train'} className={view === 'train' ? 'on' : ''} onClick={() => go('train')}><Icon name="train" /> My train</button>
+      </div>
+    )
+    if (view === 'train') return (
+      <>
+        {strip}
+        {sw}
+        {mock === 'C' && <p className="mt-back"><a href={`${base}${hashOf(journey)}`}><Icon name="left" /> All trains from {an.from} to {an.to}</a></p>}
+        <MyTrain a={an} again={again} look={look} mineId={myId} setMineId={setMyId} />
+      </>
+    )
+    return (
+      <>
+        {strip}
+        {sw}
+        <div className="dateline">
+          <p className="muted">{dayName(taken)}, {t12(an.now)}. Live from National Rail.</p>
+          <button type="button" className="btn btn-ghost" onClick={load} disabled={refreshing}>
+            {refreshing ? <><span className="spinner" aria-hidden="true"></span>Checking…</> : <><Icon name="refresh" /> Check again</>}
+          </button>
+        </div>
+        <section className={`card verdict state-${v.kind}`}>
+          {v.lines.map((l, i) => <p key={i}>{l.bold && <b>{l.bold}</b>}{l.text}</p>)}
+        </section>
+        <ShareJourney a={an} lines={v.lines} kind={v.kind} />
+        {mock === 'C' && (
+          <a className="mt-onboard" href={`${base}${hashOf(journey)}/mytrain`}>
+            <span className="mt-onboard-icon"><Icon name="train" /></span>
+            <span><b>I’m on a train</b><span className="muted small">Where it is, your platform, the way out, your connection and a message home</span></span>
+            <Icon name="right" />
+          </a>
+        )}
+        <div className="grid">
+          <FirstPanel a={an} />
+          <LaterPanel a={an} />
+        </div>
+        <DaysAhead days={days} journey={journeyNames} />
+        <Connection a={an} again={again} title={`Changing at ${an.to}?`} />
+        <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>
+        <LastWeek key={hashOf(journey)} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />
+        <Arrivals a={an} />
+        <QuoteCard />
+        <FactCard from={an.fromCrs} to={an.toCrs} fromName={an.from} toName={an.to} stops={an.stops.map(([c]) => c)} />
+      </>
+    )
+  }
   return (
     <>
       {strip}

@@ -1,0 +1,129 @@
+// MOCK-UP (December 4th 2026, for John; design/my-train/README.md): "My train", the view for someone on a train now.
+// Asks once which train you're on, then everything is about that train: where it is and when it's expected in, the way
+// out at B, a connection, Message home's share, and the Fact of the Journey for the stretch still ahead. Reuses the
+// follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
+// `look`: "board" (a departure-board panel and plain sections, the different look John asked to see) or "card" (the
+// page's usual cards).
+import { Fragment, useMemo, useState, type ReactNode } from 'react'
+import { diff, type Analysis } from '../lib/analyse.ts'
+import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
+import { followFor, ukDay } from '../lib/follow.ts'
+import { placeName } from '../lib/passesNear.ts'
+import { kindOf, t12 } from '../lib/sentences.ts'
+import { CheckAgain, type Again } from './CheckAgain.tsx'
+import { Connection } from './Connection.tsx'
+import { Exits } from './Exits.tsx'
+import { FindMyTrain } from './FindMyTrain.tsx'
+import { Icon } from './Icon.tsx'
+import { MessageHome } from './MessageHome.tsx'
+import { FactCard } from './Tail.tsx'
+
+export type Look = 'board' | 'card'
+
+export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; again: Again; look: Look; mineId: string | null; setMineId: (id: string | null) => void }) {
+  const [near, setNear] = useState<string[]>([])
+  const [only, setOnly] = useState<string[] | null>(null)
+  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
+    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120)), [a])
+  const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now])
+  const pick = all.find(({ m }) => m.id === mineId)
+  const kind = kindOf(a, all.map(({ s }) => s))
+
+  if (!pick) {
+    const found = all.filter(({ s }) => near.includes(s.id))
+    const rest = mines.filter(({ s }) => !near.includes(s.id))
+    const row = ({ s, m }: (typeof all)[number]) => (
+      <button key={m.id} type="button" className={`cmine${near.includes(s.id) ? ' near' : ''}`} onClick={() => setMineId(m.id)}>
+        <b>{t12(s.std)}</b> from {a.from}{kind(s) && <span className="ckind">{'· '}{kind(s)}</span>}
+        <span className="muted small">{!m.exp ? 'delayed, no time given yet' : m.arrived ? `got in at ${t12(m.exp)}` : m.lateBy >= 1 ? `now expected into ${a.to} at ${t12(m.exp)}` : `expected into ${a.to} at ${t12(m.exp)}`}</span>
+      </button>
+    )
+    return (
+      <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
+        <h3>{whichTrain(a.now, mines.map(({ s }) => s))}</h3>
+        <p className="muted">Choose it once, and everything below will be about that train.</p>
+        <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
+          setNear(ids); setOnly(show)
+          const m = all.find(({ s }) => s.id === p)?.m
+          if (m) setMineId(m.id)
+        }} />
+        {found.length > 0 && <div className="cmines">{found.map(row)}</div>}
+        {found.length > 0 && rest.length > 0 && <p className="small muted cor">Or choose another</p>}
+        <div className="cmines">{rest.map(row)}</div>
+      </section>
+    )
+  }
+
+  const s = pick.s
+  const f = followFor(a, { from: a.fromCrs, to: a.toCrs, std: s.std, id: s.id.slice(0, 8), date: ukDay(new Date(a.taken)) }, ukDay(new Date(a.taken)))
+  const l = f.line
+  // The stops, for the line along the panel, and which have been passed.
+  const calls = s.calls ?? []
+  const passed = calls.map((c) => c[3] === 1).lastIndexOf(true)
+  const left = f.state === 'onway' || f.state === 'arrived'
+  const stops = [{ name: a.from, done: left }, ...calls.map((c, i) => ({ name: placeName(c[0]), done: i <= passed })), { name: a.to, done: f.state === 'arrived' }]
+  // Where the train sits: between the last stop passed and the next (half way, as nothing finer is known).
+  const at = f.state === 'arrived' ? stops.length - 1 : left ? passed + 1.5 : 0
+  const pct = (at / (stops.length - 1)) * 100
+  const status = !l ? '' : l.arrived ? (l.late === 'got in' ? 'Arrived' : l.late.replace(/^got in/, 'Arrived')) : l.late === 'on time' ? 'On time' : l.late.charAt(0).toUpperCase() + l.late.slice(1)
+  const where = f.state === 'onway' && calls.length ? `Between ${stops[passed + 1]?.name ?? a.from} and ${stops[passed + 2]?.name ?? a.to}` : f.state === 'waiting' || f.state === 'delayed' ? `Not left ${a.from} yet` : f.state === 'arrived' ? `At ${a.to}` : `On its way to ${a.to}`
+  // The Fact of the Journey, for the stretch still ahead of the train.
+  const nextCode = left && passed + 1 < calls.length ? calls[passed + 1][0] : null
+  const factFrom = f.state === 'onway' ? (passed >= 0 ? calls[passed][0] : a.fromCrs) : a.fromCrs
+  const factStops = calls.slice(passed + 1).map((c) => c[0])
+
+  const head = look === 'board' ? (
+    <section className={`mt-board tone-${f.tone}`} aria-label="My train">
+      <div className="mt-top">
+        <span className="mt-kick"><Icon name="train" /> My train</span>
+        <button type="button" className="mt-change" onClick={() => setMineId(null)}>Not this train?</button>
+      </div>
+      <p className="mt-name">The {t12(s.std)} from {a.from}{kind(s) && <span> · {kind(s)}</span>}</p>
+      <div className="mt-main">
+        <div>
+          <span className="mt-label">{l?.arrived ? 'Got into' : 'Expected into'} {a.to}</span>
+          <span className="mt-time">{l?.exp ? t12(l.exp) : '?'}</span>
+          {status && <span className="mt-status">{status}</span>}
+        </div>
+        {l && (l.platform || l.noPlat) && (
+          <div className="mt-plat">
+            <span className="mt-label">Platform</span>
+            <span className={l.platform ? 'mt-platnum' : 'mt-platnum none'}>{l.platform ?? 'not yet'}</span>
+          </div>
+        )}
+      </div>
+      <div className="mt-line" aria-hidden="true">
+        <span className="mt-track"><span className="mt-done" style={{ width: `${pct}%` }}></span></span>
+        {stops.map((st, i) => <span key={i} className={`mt-stop${st.done ? ' done' : ''}${i === 0 || i === stops.length - 1 ? ' end' : ''}`} style={{ left: `${(i / (stops.length - 1)) * 100}%` }}></span>)}
+        <span className="mt-here" style={{ left: `${pct}%` }}><Icon name="train" /></span>
+      </div>
+      <div className="mt-ends"><span>{a.from}</span><span className="mt-where">{where}</span><span>{a.to}</span></div>
+      <p className="mt-say">{f.text}</p>
+      <div className="mt-again"><CheckAgain {...again} /></div>
+    </section>
+  ) : (
+    <section className={`card verdict follow state-${f.tone}`}>
+      <div className="card-kicker">My train · The {t12(s.std)} from {a.from}</div>
+      <p>{f.text}</p>
+      <div className="share-row"><CheckAgain {...again} /><button type="button" className="btn btn-ghost" onClick={() => setMineId(null)}>Not this train?</button></div>
+    </section>
+  )
+
+  return (
+    <Fragment key={pick.m.id}>
+      {head}
+      {look === 'board' ? <Exits a={a} fixed={pick.m.id} /> : <section className="card sec block"><Exits a={a} fixed={pick.m.id} /></section>}
+      <Sec look={look} title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Sec look={look} title="Tell someone"><p className="muted">Send when you’ll get in, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
+      {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} kicker="Out of the window" />}
+    </Fragment>
+  )
+}
+
+/** A section of the view: plain, under a rule, in the board look; a card in the card look. Outside MyTrain, so the
+ *  sections inside keep what's been typed when the view draws again. */
+function Sec({ look, title, children }: { look: Look; title: string; children: ReactNode }) {
+  return look === 'board'
+    ? <section className="mt-sec"><h3 className="mt-h">{title}</h3>{children}</section>
+    : <section className="card sec block"><h3>{title}</h3>{children}</section>
+}

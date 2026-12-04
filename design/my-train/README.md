@@ -1,0 +1,35 @@
+# "My train": mock-ups of two ways in (December 4th 2026)
+
+John (December 4th 2026): two kinds of visitor, people travelling later today and people on a train now
+(and a third, Claude's: people meeting a train). Keep the sections, but look again at what goes where, and
+at whether "My train" should look different. John leaned towards B, liked C, ruled out A (one page in two
+halves) and D (the page guessing).
+
+Built into the real page, behind switches, on branch `claude/trusting-dirac-uofrml`. Without `?mock=` the
+page is exactly as live.
+
+- `?mock=B#RDG-PAD`: two views of the journey, switched just under the journey line: "All trains" and "My
+  train". (`#RDG-PAD/mytrain` opens on My train.)
+- `?mock=C#RDG-PAD`: the planning page with an "I'm on a train" panel under the verdict, opening My train
+  as a page of its own, with a link back.
+- `&look=card`: My train in the page's usual cards, instead of the board.
+
+**All trains (both B and C):** the verdict, Share, the next hour and the following three hours, the days
+ahead (moved up: it affects plans), Connections as "Changing at Reading?", the last two hours, the last
+week, more arrivals, the quote, the Fact of the Journey. Message home and Exits move to My train.
+
+**My train:** "Which train are you on, or planning to take?" once, with Find my train from my location;
+then, about that train:
+1. The board: a dark panel in both themes, the expected time large, the platform at B large, on time or
+   how late, a line of its stops with where it is, the follow page's sentence, Check again.
+2. Getting off at B (Exits, for that train).
+3. Changing trains? (Connections, the train already known).
+4. Tell someone (Message home's share and its follow link).
+5. "Out of the window": the Fact of the Journey for the stretches still ahead.
+"Not this train?" goes back to the list.
+
+All wording here is Claude's draft. Where the train sits on the line is halfway between the last stop
+passed and the next (nothing finer is known), so the fact "ahead" can be one just passed.
+
+Pictures: `node design/my-train/shoot.mjs <out-dir>` with `vite preview` on port 4620: Reading to
+Paddington at 6.24pm on November 17th 2026, the arrival board made up (ILLUSTRATION ONLY).

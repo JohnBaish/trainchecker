@@ -49,7 +49,7 @@ export function QuoteCard() {
  *  marks or attribution and its own colour, just under the quote. One fact from the stretches the
  *  journey's train runs along, picked at random on each visit; nothing at all when none of them has
  *  one yet. Its Share makes a picture, as the quote's does. Sky blue (John's choice of three). */
-export function FactCard({ from, to, fromName, toName, stops }: { from: string; to: string; fromName: string; toName: string; stops: string[] }) {
+export function FactCard({ from, to, fromName, toName, stops, kicker = 'Fact of the journey' }: { from: string; to: string; fromName: string; toName: string; stops: string[]; kicker?: string }) {
   const [fact, setFact] = useState<string | null>(null)
   const [status, setStatus] = useState('')
   const stopsKey = stops.join(',')
@@ -74,7 +74,7 @@ export function FactCard({ from, to, fromName, toName, stops }: { from: string; 
       {/* Where the quote has its opening mark: left empty, so the two texts line up. */}
       <div aria-hidden="true"></div>
       <div>
-        <div className="card-kicker">Fact of the journey</div>
+        <div className="card-kicker">{kicker}</div>
         <p className="qt">{fact}</p>
       </div>
       <div className="qend">

@@ -20,12 +20,14 @@ import { CheckAgain, type Again } from './CheckAgain.tsx'
 type Result = { s: 'idle' } | { s: 'ok'; d: Connect } | { s: 'failed' }
 const EDGE = { fine: 'good', tight: 'mixed', unlikely: 'prepared', missed: 'prepared', through: 'good', none: 'none', unknown: 'none', early: 'none' } as const
 
-export function Connection({ a, again }: { a: Analysis; again: Again }) {
-  const [open, setOpen] = useState(false)
+/** `fixed`: the train already chosen (the "My train" mock-ups, December 4th 2026): only where you're going next.
+ *  `title`: the section's heading (the planning view's "Changing at Reading?"). */
+export function Connection({ a, again, fixed, title }: { a: Analysis; again: Again; fixed?: string; title?: string }) {
+  const [open, setOpen] = useState(!!fixed)
   const [text, setText] = useState('')
   const [dest, setDest] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [mineId, setMineId] = useState<string | null>(null)
+  const [mineId, setMineId] = useState<string | null>(fixed ?? null)
   const [chosen, setChosen] = useState<string | null>(null)
   const [places, setPlaces] = useState<Set<string> | undefined>(undefined)
   const [result, setResult] = useState<Result>({ s: 'idle' })
@@ -149,9 +151,21 @@ export function Connection({ a, again }: { a: Analysis; again: Again }) {
     ))
   }
 
+  if (fixed) return (
+    <div className="mt-part connect">
+      <div className="cstep">
+        <p className="cq">Changing at {a.to}? Where are you going next?</p>
+        <div className="cpick">
+          <StationBox label={`From ${a.to} to`} value={text} onChange={(v) => { setText(v); setError(null) }} error={error} go={go} prefer={places} />
+          <button type="button" className="btn btn-primary" onClick={go}>Next</button>
+        </div>
+      </div>
+      {reply}
+    </div>
+  )
   return (
     <section className="card sec block connect">
-      <h3>Connections</h3>
+      <h3>{title ?? 'Connections'}</h3>
       <details className="advice connect-fold" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>Check trains leaving {a.to} <Icon name="down" /></summary>
       <div className="cstep">

@@ -27,12 +27,15 @@ class SafetyNet extends Component<{ children: ReactNode }, { failed: boolean }> 
 }
 
 export default function App() {
-  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash))
+  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash.replace(/\/mytrain$/, '')))
+  // MOCK-UP (December 4th 2026): #RDG-PAD/mytrain, the "My train" view (JourneyView, with ?mock=).
+  const [train, setTrain] = useState(() => /\/mytrain$/.test(location.hash))
   // "Follow my progress" (John, November 26th 2026): #RDG-PAD/follow/1805-10781475-20261126, one train's page.
   const [follow, setFollow] = useState<FollowLink | null>(() => parseFollow(location.hash))
   useEffect(() => {
     const onHash = () => {
-      setJourney(parseHash(location.hash))
+      setJourney(parseHash(location.hash.replace(/\/mytrain$/, '')))
+      setTrain(/\/mytrain$/.test(location.hash))
       setFollow(parseFollow(location.hash))
       window.scrollTo(0, 0)
     }
@@ -47,7 +50,7 @@ export default function App() {
       </nav>
       <main className="col screen">
         <SafetyNet key={follow ? followHash(follow) : journey ? hashOf(journey) : 'first'}>
-          {follow ? <FollowView key={followHash(follow)} link={follow} /> : journey ? <JourneyView key={hashOf(journey)} journey={journey} /> : (
+          {follow ? <FollowView key={followHash(follow)} link={follow} /> : journey ? <JourneyView key={hashOf(journey)} journey={journey} train={train} /> : (
             <>
               <Chooser first />
               <p className="intro">{INTRO}</p>

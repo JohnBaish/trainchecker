@@ -14,10 +14,11 @@ import { Icon } from './Icon.tsx'
 
 type Got = { s: 'idle' } | { s: 'ok'; platform: string | null } | { s: 'failed' }
 
-export function Exits({ a }: { a: Analysis }) {
+/** `fixed`: the train already chosen (the "My train" mock-ups, December 4th 2026): only the way out for it. */
+export function Exits({ a, fixed }: { a: Analysis; fixed?: string }) {
   const [table, setTable] = useState<ExitsTable | null>(null)
-  const [mineId, setMineId] = useState<string | null>(null)
-  const [got, setGot] = useState<Got>({ s: 'idle' })
+  const [mineId, setMineId] = useState<string | null>(fixed ?? null)
+  const [asked, setGot] = useState<Got>({ s: 'idle' })
   // The trains "Find my train from my location" found near you (full ids), marked in the list.
   const [near, setNear] = useState<string[]>([])
   // How many trains sit side by side in the list (one on a phone).
@@ -40,12 +41,16 @@ export function Exits({ a }: { a: Analysis }) {
   const pick = all.find(({ m }) => m.id === mineId)
   const e = table?.[a.toCrs]
   const arr = pick ? pick.m.exp ?? pick.m.sta ?? '' : ''
+  // With the train chosen and its platform on B's arrival board, no need to ask again.
+  const arrPlat = fixed ? a.arr?.find((x) => x.id.slice(0, 8) === fixed.slice(0, 8))?.platform ?? null : null
+  const got: Got = arrPlat ? { s: 'ok', platform: arrPlat } : asked
   useEffect(() => {
     if (!mineId || !arr || !e || e.k === 'concourse') return
+    if (arrPlat) return
     let current = true
     fetchArrPlatform({ at: a.toCrs, from: a.fromCrs, train: mineId, arr }).then((platform) => current && setGot({ s: 'ok', platform }), () => current && setGot({ s: 'failed' }))
     return () => { current = false }
-  }, [mineId, arr, a.toCrs, a.fromCrs, a.taken, e])
+  }, [mineId, arr, a.toCrs, a.fromCrs, a.taken, e, arrPlat])
   if (!e) return null
   // Only without the arrival board is a train that ends here one whose platform can't be seen.
   const ends = !!pick && pick.s.destination === a.to && a.arr === null
@@ -68,6 +73,7 @@ export function Exits({ a }: { a: Analysis }) {
       }} />}
     </div>
   )
+  if (fixed) return <section className="mt-sec"><h3 className="mt-h">Getting off at {a.to}</h3><div className="mt-part">{reply ?? <p>{stationLine(a.to, e)}</p>}</div></section>
   // The trains "Find my train from my location" found go first, with "Or choose another" above the
   // rest (John, November 26th 2026); each list puts the answer under its own row.
   const found = all.filter(({ s }) => near.includes(s.id))

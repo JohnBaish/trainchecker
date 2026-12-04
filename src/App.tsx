@@ -4,6 +4,9 @@ import { Chooser } from './components/Chooser.tsx'
 import { FollowView } from './components/FollowView.tsx'
 import { followHash, parseFollow, type FollowLink } from './lib/follow.ts'
 import { JourneyView } from './components/JourneyView.tsx'
+import { viewOfHash, type View } from './lib/myTrain.ts'
+
+const VIEW_SUFFIX = /\/(mytrain|tracking|meet)$/
 import { INTRO, Tail } from './components/Tail.tsx'
 import { ThemeSwitch } from './components/ThemeSwitch.tsx'
 
@@ -27,15 +30,15 @@ class SafetyNet extends Component<{ children: ReactNode }, { failed: boolean }> 
 }
 
 export default function App() {
-  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash.replace(/\/(mytrain|meet)$/, '')))
-  // MOCK-UP (December 4th 2026): #RDG-PAD/mytrain, the "My train" view (JourneyView, with ?mock=).
-  const [train, setTrain] = useState<boolean | 'meet'>(() => (/\/meet$/.test(location.hash) ? 'meet' : /\/mytrain$/.test(location.hash)))
+  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash.replace(VIEW_SUFFIX, '')))
+  // The journey's view (John, December 4th 2026): #RDG-PAD/mytrain, #RDG-PAD/tracking.
+  const [view, setView] = useState<View | null>(() => viewOfHash(location.hash))
   // "Follow my progress" (John, November 26th 2026): #RDG-PAD/follow/1805-10781475-20261126, one train's page.
   const [follow, setFollow] = useState<FollowLink | null>(() => parseFollow(location.hash))
   useEffect(() => {
     const onHash = () => {
-      setJourney(parseHash(location.hash.replace(/\/(mytrain|meet)$/, '')))
-      setTrain(/\/meet$/.test(location.hash) ? 'meet' : /\/mytrain$/.test(location.hash))
+      setJourney(parseHash(location.hash.replace(VIEW_SUFFIX, '')))
+      setView(viewOfHash(location.hash))
       setFollow(parseFollow(location.hash))
       window.scrollTo(0, 0)
     }
@@ -50,7 +53,7 @@ export default function App() {
       </nav>
       <main className="col screen">
         <SafetyNet key={follow ? followHash(follow) : journey ? hashOf(journey) : 'first'}>
-          {follow ? <FollowView key={followHash(follow)} link={follow} /> : journey ? <JourneyView key={hashOf(journey)} journey={journey} train={train} /> : (
+          {follow ? <FollowView key={followHash(follow)} link={follow} /> : journey ? <JourneyView key={hashOf(journey)} journey={journey} view={view} /> : (
             <>
               <Chooser first />
               <p className="intro">{INTRO}</p>

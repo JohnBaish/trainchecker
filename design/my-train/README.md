@@ -1,4 +1,10 @@
-# "My train": mock-ups of two ways in (December 4th 2026)
+# The journey's three views: All trains, My train, Tracking someone's train (December 4th 2026)
+
+**Built on branch `claude/trusting-dirac-uofrml` (December 4th 2026), for John to test over a couple of days before
+merging.** No switches in the address any more: the views are the page. The notes below are the mock-up rounds that led
+here, in order; the last section says what was built.
+
+## The mock-up rounds
 
 John (December 4th 2026): two kinds of visitor, people travelling later today and people on a train now
 (and a third, Claude's: people meeting a train). Keep the sections, but look again at what goes where, and
@@ -76,3 +82,30 @@ tracking", to match "Tracking someone’s train".
 trains?"; "Send the details, with a link they can use to follow your train."; the tracking list's line ends "will
 be about that train."; "This train has a page of its own, which you can keep open or save." The rest of the drafts
 listed for him are agreed as they are.
+
+## Built (December 4th 2026)
+
+- **The page** (`JourneyView.tsx`): the switch under the journey, on every journey with trains. The address names the view
+  (`#RDG-PAD`, `#RDG-PAD/mytrain`, `#RDG-PAD/tracking`). Mock-up C, the card look, `?mock=` and `&meet=` are gone.
+- **All trains:** the verdict and Share, the next hour, the following three hours, the days ahead, "Changing at …?",
+  the station's Exits summary, the last two hours, the last week, the quote of the day, the Fact of the Journey.
+- **My train** and **Tracking someone's train** (`MyTrain.tsx`): as agreed in the rounds above.
+- **The three situations** (wording agreed by John): no direct train at all, no switch, the page as before; the last
+  train gone, the trains still on their way (or due in) listed, else "None of tonight's trains from Reading to London
+  Paddington is still on its way." / "No trains from Reading are due into London Paddington in the next three hours.",
+  then the existing "The last direct train … seems to have gone" line; the line closed today, "Be prepared: National
+  Rail says no trains are running between … today. Their advice is here." with "here" opening All trains at The days
+  ahead.
+- **Remembering the train** (`lib/myTrain.ts`, John): kept on the device, one per journey, until 30 minutes after it gets
+  in or four hours after it was chosen, whichever first; opening the journey again opens that view with the train
+  chosen; "Not this train?" forgets it.
+- **About these figures:** two sentences that named the old sections reworded (Claude's drafts): "The directions between
+  platforms when changing trains, and the ways out at stations, come from OpenStreetMap…"; "Find my train from my
+  location, in My train and Connections, uses…".
+- **Checks:** `scripts/check-views.ts` (30) in `npm run check`. Pictures and browser checks: `node design/my-train/shoot.mjs
+  <out-dir>` with `vite preview` on port 4620 (every view of three saved journeys at 390px light and dark, 1200px and
+  844×390; remembering a train; "here").
+
+**Not done yet:** the follow page (opened from a link someone sends) is as before, not yet a "Tracking" view; Message
+home's and Exits' old full sections are no longer on the page but their code stays (used, with the train given, in My
+train).

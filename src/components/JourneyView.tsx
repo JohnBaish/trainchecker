@@ -22,9 +22,9 @@ import { DaysAhead, type DaysState } from './DaysAhead.tsx'
 import { LastWeek } from './LastWeek.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
 import { Connection } from './Connection.tsx'
-import { MessageHome } from './MessageHome.tsx'
 import { Exits } from './Exits.tsx'
-import { MyTrain, type Look } from './MyTrain.tsx'
+import { MyTrain } from './MyTrain.tsx'
+import { forget, keep, keptFor, viewSuffix, type View } from '../lib/myTrain.ts'
 import { BoxShare } from './BoxShare.tsx'
 import { firstPanel, firstShare, lateShare, laterPanel, laterShare, topShare } from '../lib/windows.ts'
 
@@ -355,22 +355,23 @@ function ShareJourney({ a, text, lines, kind }: { a: Analysis; text?: string; li
   )
 }
 
-export function JourneyView({ journey, train = false }: { journey: Journey; train?: boolean | 'meet' }) {
-  // MOCK-UPS (December 4th 2026, for John; design/my-train/README.md): ?mock=B two views switched under the journey,
-  // ?mock=C an "I'm on a train" page of its own; ?look=card for "My train" in the page's usual cards. Without ?mock
-  // the page is as live.
-  const q = new URLSearchParams(location.search)
-  const mock = q.get('mock') === 'B' || q.get('mock') === 'C' ? q.get('mock') : null
-  const look: Look = q.get('look') === 'card' ? 'card' : 'board'
-  const [picked, setView] = useState<'route' | 'train' | 'meet'>(train === 'meet' ? 'meet' : train ? 'train' : 'route')
-  // C follows the address (its own page); B the switch.
-  const view = mock === 'C' ? (train ? 'train' : 'route') : picked
-  // The third part's label, to try different words (John, December 4th 2026): &meet=… in the address.
-  const meetLabel = (q.get('meet') || 'Tracking someone’s train').slice(0, 30)
-  const [myId, setMyId] = useState<string | null>(null)
-  // On a phone, Swap and Change up beside "Trains to check", so the journey's panel is shorter (John, December 4th 2026).
-  const mockStrip = !!mock
-  const [meetId, setMeetId] = useState<string | null>(null)
+export function JourneyView({ journey, view: asked }: { journey: Journey; view: View | null }) {
+  // Three views of the journey (John, December 4th 2026; design/my-train/README.md): All trains, My train and Tracking
+  // someone's train, switched under the journey. The address names the view (#RDG-PAD/mytrain); with none named, a train
+  // chosen here in the last few hours (kept on this device) opens its view again, otherwise All trains.
+  const jh = hashOf(journey)
+  const [kept] = useState(() => keptFor(jh))
+  const [view, setView] = useState<View>(() => asked ?? kept?.view ?? 'route')
+  // A view named in the address later (a link to #RDG-PAD/mytrain from this journey's own page) is followed.
+  const [prevAsked, setPrevAsked] = useState(asked)
+  if (asked !== prevAsked) { setPrevAsked(asked); if (asked) setView(asked) }
+  const [myId, setMyId] = useState<string | null>(() => (kept?.view === 'train' ? kept.id : null))
+  const [trackId, setTrackId] = useState<string | null>(() => (kept?.view === 'track' ? kept.id : null))
+  const choose = (v: 'train' | 'track') => (id: string | null) => {
+    (v === 'train' ? setMyId : setTrackId)(id)
+    if (id) keep(jh, v, id)
+    else if (keptFor(jh)?.view === v) forget(jh)
+  }
   const [state, setState] = useState<State>({ s: 'loading' })
   // Back to the same section, with the same folds open, after a refresh (John, November 26th 2026).
   useKeepPlace(hashOf(journey), state.s === 'ok')
@@ -425,7 +426,7 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
   const fromName = a ? a.from : nameOf(journey.from), toName = a ? a.to : nameOf(journey.to)
   const strip = (
     <>
-      <section className={`card strip${mockStrip ? ' mt-strip' : ''}`}>
+      <section className="card strip mt-strip">
         <div><div className="card-kicker">Trains to check</div><h2>{fromName} to {toName}</h2></div>
         <div className="acts">
           <a className="btn btn-ghost" href={hashOf({ from: journey.to, to: journey.from })}><Icon name="swap" /> Swap</a>
@@ -485,116 +486,89 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
   const noRecord = allEliz && endOut && !stand
   const otherCos = [...new Set(allTrains.filter((s) => !/Elizabeth/i.test(s.operator)).map((s) => s.operator))]
   const others = stand && !allEliz ? { company: otherCos.length === 1 ? companyName(otherCos[0]) : null } : null
-  if (mock && an.verdict !== 'none' && !closed) {
-    const base = `${location.pathname}${location.search}`
-    const go = (to: 'route' | 'train' | 'meet') => { setView(to); history.replaceState(null, '', `${base}${hashOf(journey)}${to === 'train' ? '/mytrain' : to === 'meet' ? '/meet' : ''}`); window.scrollTo(0, 0) }
-    const sw = mock === 'B' && (
-      <div className={`mt-switch${meetLabel.length > 10 ? ' two' : ''}`} role="tablist" aria-label="What to show">
-        <button type="button" role="tab" aria-selected={view === 'route'} className={view === 'route' ? 'on' : ''} onClick={() => go('route')}>All trains</button>
-        <button type="button" role="tab" aria-selected={view === 'train'} className={view === 'train' ? 'on' : ''} onClick={() => go('train')}><Icon name="train" /> My train</button>
-        <button type="button" role="tab" aria-selected={view === 'meet'} className={view === 'meet' ? 'on' : ''} onClick={() => go('meet')}>{meetLabel}</button>
-      </div>
-    )
-    if (view === 'meet') return (
-      <>
-        {strip}
-        {sw}
-        <MyTrain a={an} again={again} look={look} mineId={meetId} setMineId={setMeetId} mode="meet" />
-      </>
-    )
-    if (view === 'train') return (
-      <>
-        {strip}
-        {sw}
-        {mock === 'C' && <p className="mt-back"><a href={`${base}${hashOf(journey)}`}><Icon name="left" /> All trains from {an.from} to {an.to}</a></p>}
-        <MyTrain a={an} again={again} look={look} mineId={myId} setMineId={setMyId} />
-      </>
-    )
-    return (
-      <>
-        {strip}
-        {sw}
-        <div className="dateline">
-          <p className="muted">{dayName(taken)}, {t12(an.now)}. Live from National Rail.</p>
-          <button type="button" className="btn btn-ghost" onClick={load} disabled={refreshing}>
-            {refreshing ? <><span className="spinner" aria-hidden="true"></span>Checking…</> : <><Icon name="refresh" /> Check again</>}
-          </button>
-        </div>
-        <section className={`card verdict state-${v.kind}`}>
-          {v.lines.map((l, i) => <p key={i}>{l.bold && <b>{l.bold}</b>}{l.text}</p>)}
-        </section>
-        <ShareJourney a={an} lines={v.lines} kind={v.kind} />
-        {mock === 'C' && (
-          <a className="mt-onboard" href={`${base}${hashOf(journey)}/mytrain`}>
-            <span className="mt-onboard-icon"><Icon name="train" /></span>
-            <span><b>I’m on a train</b><span className="muted small">Where it is, your platform, the way out, your connection and a message home</span></span>
-            <Icon name="right" />
-          </a>
-        )}
-        <div className="grid">
-          <FirstPanel a={an} />
-          <LaterPanel a={an} />
-        </div>
-        <DaysAhead days={days} journey={journeyNames} />
-        <Connection a={an} again={again} title={`Changing at ${an.to}?`} />
-        {/* The station's exits summary back on All trains, beside Connections (John, December 4th 2026). */}
-        <Exits a={an} only />
-        <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>
-        <LastWeek key={hashOf(journey)} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />
-        {mock === 'C' && <Arrivals a={an} />}
-        <QuoteCard />
-        <FactCard from={an.fromCrs} to={an.toCrs} fromName={an.from} toName={an.to} stops={an.stops.map(([c]) => c)} />
-      </>
-    )
-  }
-  return (
+  const dateline = (
+    <div className="dateline">
+      <p className="muted">{dayName(taken)}, {t12(an.now)}. Live from National Rail.</p>
+      <button type="button" className="btn btn-ghost" onClick={load} disabled={refreshing}>
+        {refreshing ? <><span className="spinner" aria-hidden="true"></span>Checking…</> : <><Icon name="refresh" /> Check again</>}
+      </button>
+      {refreshFailed && <p className="muted small" role="status">Sorry, National Rail couldn’t be reached just now, so these are the figures from before.</p>}
+    </div>
+  )
+  const verdictCard = (
     <>
-      {strip}
-      <div className="dateline">
-        <p className="muted">{dayName(taken)}, {t12(an.now)}. Live from National Rail.</p>
-        <button type="button" className="btn btn-ghost" onClick={load} disabled={refreshing}>
-          {refreshing ? <><span className="spinner" aria-hidden="true"></span>Checking…</> : <><Icon name="refresh" /> Check again</>}
-        </button>
-        {refreshFailed && <p className="muted small" role="status">Sorry, National Rail couldn’t be reached just now, so these are the figures from before.</p>}
-      </div>
       <section className={`card verdict state-${v.kind}`}>
         {v.lines.map((l, i) => <p key={i}>{l.bold && <b>{l.bold}</b>}{l.text}</p>)}
       </section>
       <ShareJourney a={an} text={closed ? closedShare(closed, an) : undefined} lines={v.lines} kind={v.kind} />
-      {/* No direct train at all: the boxes to try another, and the quote. The line closed today:
-          National Rail's advice, which the verdict points to. The last train gone for now: the last
-          two hours, the days ahead and the last week, as people then plan for later (fresh look
-          3.1, John, November 18th 2026). Otherwise the whole page. One list, so "The last week"
-          keeps its answer when a check changes which of these it is. */}
-      {an.verdict === 'none' && !closed && !an.lastGone && !changing && <Chooser journey={journey} />}
+    </>
+  )
+  // No direct train at all: no views to switch between, just the boxes to try another and the quote.
+  if (an.verdict === 'none' && !closed && !an.lastGone) {
+    return (
+      <>
+        {strip}
+        {dateline}
+        {verdictCard}
+        {!changing && <Chooser journey={journey} />}
+        <QuoteCard />
+      </>
+    )
+  }
+  const go = (to: View) => {
+    setView(to)
+    history.replaceState(null, '', `${location.pathname}${location.search}${jh}${viewSuffix(to)}`)
+    window.scrollTo(0, 0)
+  }
+  // "Their advice is here" in the other two views: All trains, at The days ahead (John, December 4th 2026).
+  const toAdvice = () => {
+    go('route')
+    requestAnimationFrame(() => document.getElementById('days-ahead')?.scrollIntoView())
+  }
+  const sw = (
+    <div className="mt-switch two" role="tablist" aria-label="What to show">
+      <button type="button" role="tab" aria-selected={view === 'route'} className={view === 'route' ? 'on' : ''} onClick={() => go('route')}>All trains</button>
+      <button type="button" role="tab" aria-selected={view === 'train'} className={view === 'train' ? 'on' : ''} onClick={() => go('train')}><Icon name="train" /> My train</button>
+      <button type="button" role="tab" aria-selected={view === 'track'} className={view === 'track' ? 'on' : ''} onClick={() => go('track')}>Tracking someone’s train</button>
+    </div>
+  )
+  if (view !== 'route') {
+    const id = view === 'train' ? myId : trackId
+    return (
+      <>
+        {strip}
+        {sw}
+        <MyTrain key={view} a={an} again={again} mode={view} mineId={id} setMineId={choose(view)} top={dateline} closed={closed} toAdvice={toAdvice} />
+      </>
+    )
+  }
+  const running = an.verdict !== 'none'
+  return (
+    <>
+      {strip}
+      {sw}
+      {dateline}
+      {verdictCard}
       {/* The next hour first, then the rest of the four hours (John, November 24th 2026). */}
-      {an.verdict !== 'none' && (
+      {running && (
         <div className="grid">
           <FirstPanel a={an} />
           <LaterPanel a={an} />
         </div>
       )}
-      {!closed && <QuoteCard />}
-      {/* "Connections", just under the quote (John, November 21st 2026; a prototype). No key of its
-          own: it shared LastWeek's, and with two children of one key React left the old panel on the
-          page after a change of journey. JourneyView is itself keyed by the journey. */}
-      {!closed && an.verdict !== 'none' && <Connection a={an} again={again} />}
-      {/* Across the full width, so a computer shows no gap beside it (John, November 17th
-          2026, after trying the preview); after the quote (John, stage 4). */}
-      {(an.verdict !== 'none' || (an.lastGone && !closed)) && <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>}
-      {(an.verdict !== 'none' || closed || an.lastGone) && <DaysAhead days={days} journey={journeyNames} />}
-      {closed && <QuoteCard />}
-      {(an.verdict !== 'none' || (an.lastGone && !closed)) && (
-        <LastWeek key={hashOf(journey)} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />
-      )}
-      {/* Message home, then Exits, then More arrivals (John, November 26th 2026). */}
-      {(an.verdict !== 'none' || (an.lastGone && !closed)) && <MessageHome a={an} again={again} />}
-      {(an.verdict !== 'none' || (an.lastGone && !closed)) && <Exits a={an} />}
-      {(an.verdict !== 'none' || (an.lastGone && !closed)) && <Arrivals a={an} />}
-      {/* Fact of the journey, last, just above "About these figures" (John, November 22nd 2026; it
-          was under the quote). Only with a train in the next four hours (not once the last one has
-          gone: John), as its stops say which way the journey goes. */}
-      {!closed && an.verdict !== 'none' && <FactCard from={an.fromCrs} to={an.toCrs} fromName={an.from} toName={an.to} stops={an.stops.map(([c]) => c)} />}
+      {/* The days ahead higher up, as it affects plans; then the destination station: changing there, and its exits; then the
+          history (John, December 4th 2026). The line closed today: National Rail's advice, which the verdict points to. The
+          last train gone for now: the last two hours, the days ahead and the last week, as people then plan for later
+          (fresh look 3.1). Message home, the way out from your train and the arrivals are in the other two views. */}
+      <div id="days-ahead"><DaysAhead days={days} journey={journeyNames} /></div>
+      {running && <Connection a={an} again={again} title={`Changing at ${an.to}?`} />}
+      {!closed && <Exits a={an} only />}
+      {!closed && <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>}
+      {!closed && <LastWeek key={jh} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />}
+      <QuoteCard />
+      {/* Fact of the journey, last, just above "About these figures" (John, November 22nd 2026). Only with a train in the
+          next four hours, as its stops say which way the journey goes. */}
+      {!closed && running && <FactCard from={an.fromCrs} to={an.toCrs} fromName={an.from} toName={an.to} stops={an.stops.map(([c]) => c)} />}
     </>
   )
 }

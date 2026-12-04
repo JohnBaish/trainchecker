@@ -1,15 +1,15 @@
-// MOCK-UP (December 4th 2026, for John; design/my-train/README.md): "My train", the view for someone on a train now.
-// Asks once which train you're on, then everything is about that train: where it is and when it's expected in, the way
-// out at B, a connection, Message home's share, and the Fact of the Journey for the stretch still ahead. Reuses the
-// follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
-// `look`: "board" (a departure-board panel and plain sections, the different look John asked to see) or "card" (the
-// page's usual cards).
+// "My train" and "Tracking someone's train" (John, December 4th 2026; design/my-train/README.md): two of the journey's three
+// views. Each asks once which train, then everything is about that train: a panel like a station display (when it's
+// expected in, the platform, where it is), then, for your own train, the way out, a connection, a message home and the
+// Fact of the Journey for the stretch ahead; for someone else's, where to wait, its own page and the arrivals board.
+// Reuses the follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { diff, type Analysis } from '../lib/analyse.ts'
 import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
+import { AFTER_ARRIVAL, closedLine, noneToChoose } from '../lib/myTrain.ts'
 import { placeName } from '../lib/passesNear.ts'
-import { kindOf, num, t12 } from '../lib/sentences.ts'
+import { kindOf, num, t12, verdict } from '../lib/sentences.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 import { Connection } from './Connection.tsx'
 import { Exits } from './Exits.tsx'
@@ -20,12 +20,14 @@ import { FactCard, QuoteCard } from './Tail.tsx'
 import { Arrivals } from './JourneyView.tsx'
 import { stationLine, type ExitsTable } from '../lib/exits.ts'
 
-export type Look = 'board' | 'card'
-
-/** `mode`: "mine", the train you're on; "meet", a train you're meeting (John, December 4th 2026): the arrivals at B as
- *  the list, then the same board, where to wait and a link to keep. */
-export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { a: Analysis; again: Again; look: Look; mineId: string | null; setMineId: (id: string | null) => void; mode?: 'mine' | 'meet' }) {
-  const meet = mode === 'meet'
+/** `mode`: "train", the train you're on; "track", someone else's train (the arrivals at B as the list). `top`: the time and
+ *  Check again, shown until a train is chosen (the panel has its own after). `closed`: the line closed today, with
+ *  `toAdvice` to show National Rail's advice in All trains. */
+export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvice }: {
+  a: Analysis; again: Again; mode: 'train' | 'track'; mineId: string | null; setMineId: (id: string | null) => void
+  top: ReactNode; closed: 'buses' | 'none' | null; toAdvice: () => void
+}) {
+  const meet = mode === 'track'
   const [near, setNear] = useState<string[]>([])
   const [only, setOnly] = useState<string[] | null>(null)
   const [table, setTable] = useState<ExitsTable | null>(null)
@@ -42,14 +44,18 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
       // three hours, in the order they're expected.
       const src = a.arr ?? [...a.past, ...a.ahead]
       return src.filter((s) => !s.cancelled && s.sta).map((s) => ({ s, m: mineOf(s) }))
-        .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= -3 && diff(a.now, t) <= 180 })
+        .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) && diff(a.now, t) <= 180 })
         .sort((x, y) => diff(y.m.exp ?? y.s.sta!, x.m.exp ?? x.s.sta!))
     }
     return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
-      .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120))
-  }, [a, meet])
+      .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) : s.rel >= -120))
+  }, [a, meet, mineId])
   const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now, meet])
   const pick = all.find(({ m }) => m.id === mineId)
+  // The chosen train stays in the list until 30 minutes after it gets in; after that, or once it's gone from the boards,
+  // it's forgotten (John, December 4th 2026).
+  const lost = !!mineId && !pick
+  useEffect(() => { if (lost) setMineId(null) }, [lost, setMineId])
   const kind = kindOf(a, all.map(({ s }) => s))
 
   if (!pick) {
@@ -67,8 +73,26 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         </>}
       </button>
     )
+    // The line closed today, or the last train gone with none still to choose (John, December 4th 2026).
+    const closedNote = closed && <p><b>Be prepared:</b> {closedLine(closed, a.from, a.to)} Their advice is <a href="#days-ahead" onClick={(e) => { e.preventDefault(); toAdvice() }}>here</a>.</p>
+    if (!all.length) {
+      const gone = a.lastGone ? verdict(a).lines[0]?.text : null
+      return (
+        <>
+          {top}
+          <section className="mt-ask">
+            {closedNote}
+            {!closed && <p>{noneToChoose(mode, a)}</p>}
+            {!closed && gone && <p>{gone}</p>}
+          </section>
+          {meet && <Arrivals a={a} title="Arrivals board" />}
+          <QuoteCard />
+        </>
+      )
+    }
     const ask = (
-      <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
+      <section className="mt-ask exits">
+        {closedNote}
         <h3>{meet ? `Which train to ${a.to} are you tracking?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
         <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about that train.` : 'Choose it once, and everything below will be about that train.'}</p>
         {!meet && <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
@@ -81,8 +105,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         <div className="cmines">{rest.map(row)}</div>
       </section>
     )
-    if (meet) return <>{ask}<Arrivals a={a} title="Arrivals board" /><QuoteCard /></>
-    return ask
+    return <>{top}{ask}{meet && <Arrivals a={a} title="Arrivals board" />}<QuoteCard /></>
   }
 
   const s = pick.s
@@ -103,7 +126,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   const factFrom = f.state === 'onway' ? (passed >= 0 ? calls[passed][0] : a.fromCrs) : a.fromCrs
   const factStops = calls.slice(passed + 1).map((c) => c[0])
 
-  const head = look === 'board' ? (
+  const head = (
     <section className={`mt-board tone-${f.tone}`} aria-label="My train">
       <div className="mt-top">
         <span className="mt-kick"><Icon name="train" /> {meet ? 'The train you’re tracking' : 'My train'}</span>
@@ -127,12 +150,6 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
       <p className="mt-say">{f.text}</p>
       <div className="mt-again"><CheckAgain {...again} /></div>
     </section>
-  ) : (
-    <section className={`card verdict follow state-${f.tone}`}>
-      <div className="card-kicker">{meet ? 'The train you’re tracking' : 'My train'} · The {t12(s.std)} from {a.from}</div>
-      <p>{f.text}</p>
-      <div className="share-row"><CheckAgain {...again} /><button type="button" className="btn btn-ghost" onClick={() => setMineId(null)}>Not this train?</button></div>
-    </section>
   )
 
   if (meet) {
@@ -142,11 +159,11 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         {head}
         {/* Not the way to the platform: someone meeting a train usually can't get past the ticket gates (John, December 4th
             2026). Instead where the exits are. */}
-        {exits && <Sec look={look} title="Where to wait">
+        {exits && <Sec title="Where to wait">
           {/* The Exits section's summary, its first sentence only (John, December 4th 2026). */}
           {exits && <p>{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
         </Sec>}
-        <Sec look={look} title="Keep an eye on it">
+        <Sec title="Keep an eye on it">
           <p className="muted">This train has a page of its own, which you can keep open or save.</p>
           <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>
         </Sec>
@@ -158,9 +175,9 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   return (
     <Fragment key={pick.m.id}>
       {head}
-      {look === 'board' ? <Exits a={a} fixed={pick.m.id} /> : <section className="card sec block"><Exits a={a} fixed={pick.m.id} /></section>}
-      <Sec look={look} title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
-      <Sec look={look} title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Exits a={a} fixed={pick.m.id} />
+      <Sec title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Sec title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
       {/* The quote of the day back at the bottom (John, December 4th 2026). */}
       <QuoteCard />
@@ -168,11 +185,8 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   )
 }
 
-/** A section of the view: plain, under a rule, in the board look; a card in the card look. Outside MyTrain, so the
- *  sections inside keep what's been typed when the view draws again. */
-function Sec({ look, title, children }: { look: Look; title: string; children: ReactNode }) {
-  return look === 'board'
-    ? <section className="mt-sec"><h3 className="mt-h">{title}</h3>{children}</section>
-    : <section className="card sec block"><h3>{title}</h3>{children}</section>
+/** A section of the view, plain under a rule. Outside MyTrain, so the sections inside keep what's been typed when the
+ *  view draws again. */
+function Sec({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="mt-sec"><h3 className="mt-h">{title}</h3>{children}</section>
 }
-

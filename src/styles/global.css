@@ -426,20 +426,11 @@ details.trains-fold { margin-top: var(--space-3); }
   .bt .btarr { display: flex; margin-left: 0; font-size: 15px; }
 }
 
-/* MOCK-UPS (December 4th 2026, for John): "My train" and the two ways in (?mock=B, ?mock=C). */
+/* The journey's three views (John, December 4th 2026; design/my-train/README.md): the switch, and My train's panel. */
 .mt-switch { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: var(--space-4) 0 0; padding: 4px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); }
 .mt-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--color-neutral-700); font: inherit; font-family: var(--font-heading); font-size: 15px; cursor: pointer; padding: 0 12px; }
 .mt-switch button svg { width: 17px; height: 17px; }
 .mt-switch button.on { background: var(--color-text); color: var(--color-bg); }
-.mt-back { margin: var(--space-4) 0 0; }
-.mt-back a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
-.mt-back svg, .mt-onboard > svg { width: 16px; height: 16px; }
-.mt-onboard { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-6); border-radius: calc(var(--radius-lg) * 1.15); background: var(--color-text); color: var(--color-bg); text-decoration: none; box-shadow: var(--shadow-sm); }
-.mt-onboard > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; }
-.mt-onboard b { font-family: var(--font-heading); font-weight: 400; font-size: 19px; }
-.mt-onboard .muted { color: color-mix(in srgb, var(--color-bg) 75%, transparent); }
-.mt-onboard-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent); color: #fff; flex: none; }
-.mt-onboard-icon svg { width: 22px; height: 22px; }
 .mt-ask { margin-top: var(--space-6); }
 .mt-ask h3 { font-size: 24px; }
 
@@ -491,10 +482,9 @@ details.trains-fold { margin-top: var(--space-3); }
   .mt-board { padding: var(--space-4); }
   .mt-time { font-size: 52px; }
   .mt-platnum { font-size: 40px; }
-  .mt-onboard { padding: var(--space-4); }
   .mt-h { font-size: 20px; }
 }
-@media print { .mt-switch, .mt-back, .mt-onboard, .mt-again { display: none; } .mt-board { background: #fff; color: #000; } }
+@media print { .mt-switch, .mt-again { display: none; } .mt-board { background: #fff; color: #000; } }
 @media (max-width: 400px) { .mt-switch button { font-size: 14px; padding: 0 6px; gap: 5px; } }
 @media (max-width: 360px) { .mt-switch button svg { display: none; } }
 /* On a phone (John, December 4th 2026): Swap and Change up beside the kicker; a long third label on a line of its own. */

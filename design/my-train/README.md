@@ -71,3 +71,8 @@ line of the switch to itself ("All trains" and "My train" on the first). The def
 
 **Then (John):** "Which train to London Paddington are you tracking?", and the panel's kicker "The train you’re
 tracking", to match "Tracking someone’s train".
+
+**Wording agreed (John, December 4th 2026):** "Where are you going next from London Paddington?" under "Changing
+trains?"; "Send the details, with a link they can use to follow your train."; the tracking list's line ends "will
+be about that train."; "This train has a page of its own, which you can keep open or save." The rest of the drafts
+listed for him are agreed as they are.

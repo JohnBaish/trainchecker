@@ -70,7 +70,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
     const ask = (
       <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
         <h3>{meet ? `Which train to ${a.to} are you tracking?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
-        <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about it.` : 'Choose it once, and everything below will be about that train.'}</p>
+        <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about that train.` : 'Choose it once, and everything below will be about that train.'}</p>
         {!meet && <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
           setNear(ids); setOnly(show)
           const m = all.find(({ s }) => s.id === p)?.m
@@ -147,7 +147,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
           {exits && <p>{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
         </Sec>}
         <Sec look={look} title="Keep an eye on it">
-          <p className="muted">This train has a page of its own, which you can keep open or save, and which a traveller can send you too.</p>
+          <p className="muted">This train has a page of its own, which you can keep open or save.</p>
           <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>
         </Sec>
         <Arrivals a={a} />
@@ -160,7 +160,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
       {head}
       {look === 'board' ? <Exits a={a} fixed={pick.m.id} /> : <section className="card sec block"><Exits a={a} fixed={pick.m.id} /></section>}
       <Sec look={look} title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
-      <Sec look={look} title="Tell someone"><p className="muted">Send when you’ll get in, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Sec look={look} title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
       {/* The quote of the day back at the bottom (John, December 4th 2026). */}
       <QuoteCard />

@@ -154,7 +154,7 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
   if (fixed) return (
     <div className="mt-part connect">
       <div className="cstep">
-        <p className="cq">Changing at {a.to}? Where are you going next?</p>
+        <p className="cq">Where are you going next from {a.to}?</p>
         <div className="cpick">
           <StationBox label={`From ${a.to} to`} value={text} onChange={(v) => { setText(v); setError(null) }} error={error} go={go} prefer={places} />
           <button type="button" className="btn btn-primary" onClick={go}>Next</button>

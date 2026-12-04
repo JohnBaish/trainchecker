@@ -17,7 +17,7 @@ import { FindMyTrain } from './FindMyTrain.tsx'
 import { Icon } from './Icon.tsx'
 import { MessageHome } from './MessageHome.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
-import { Arrivals, useDirs } from './JourneyView.tsx'
+import { Arrivals } from './JourneyView.tsx'
 import { stationLine, type ExitsTable } from '../lib/exits.ts'
 
 export type Look = 'board' | 'card'
@@ -28,7 +28,6 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   const meet = mode === 'meet'
   const [near, setNear] = useState<string[]>([])
   const [only, setOnly] = useState<string[] | null>(null)
-  const dirs = useDirs(meet ? a.toCrs : '')
   const [table, setTable] = useState<ExitsTable | null>(null)
   useEffect(() => {
     if (!meet) return
@@ -59,7 +58,8 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
     const row = ({ s, m }: (typeof all)[number]) => (
       <button key={m.id} type="button" className={`cmine${near.includes(s.id) ? ' near' : ''}`} onClick={() => setMineId(m.id)}>
         {meet ? <>
-          <b>{m.exp ? t12(m.exp) : '?'}</b> {m.arrived ? 'got in' : 'expected in'}{a.arr && s.platform && !m.arrived && <span className="ckind">{'· '}platform {s.platform}</span>}
+          {/* "The 5.47pm arrival · platform 11" (John, December 4th 2026). */}
+          The <b>{m.exp ? t12(m.exp) : '?'}</b> {m.arrived ? 'arrival, now in' : 'arrival'}{a.arr && s.platform && <span className="ckind">{'· '}platform {s.platform}</span>}
           <span className="muted small">the {t12(s.std)} from {a.from}{kind(s) ? `, ${/Elizabeth/.test(kind(s)) ? kind(s) : kind(s).toLowerCase()}` : ''}{!m.exp ? ', delayed, no time given yet' : m.lateBy >= 2 && !m.arrived ? `, running ${num(m.lateBy)} minutes late` : ''}</span>
         </> : <>
         <b>{t12(s.std)}</b> from {a.from}{kind(s) && <span className="ckind">{'· '}{kind(s)}</span>}
@@ -81,7 +81,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         <div className="cmines">{rest.map(row)}</div>
       </section>
     )
-    if (meet) return <>{ask}<Arrivals a={a} /><QuoteCard /></>
+    if (meet) return <>{ask}<Arrivals a={a} title="Arrivals board" /><QuoteCard /></>
     return ask
   }
 
@@ -136,20 +136,15 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   )
 
   if (meet) {
-    const pl = l?.platform ?? null
-    const guide = pl && dirs ? dirs(pl) : null
     const link = `${location.origin}/${followHash({ from: a.fromCrs, to: a.toCrs, std: s.std, id: s.id.slice(0, 8), date: ukDay(new Date(a.taken)) })}`
     return (
       <Fragment key={pick.m.id}>
         {head}
         {/* Not the way to the platform: someone meeting a train usually can't get past the ticket gates (John, December 4th
-            2026). Instead the Exits summary, and the location guide's own summary turned round ("Platform 9 is right by
-            the Praed Street exit"). Drafts. */}
+            2026). Instead where the exits are. */}
         <Sec look={look} title="Where to wait">
-          {exits && <p>{stationLine(a.to, exits)}</p>}
-          {l?.arrived ? <p>The train is already in{pl ? `, at platform ${pl}` : ''}.</p>
-            : !pl ? <p>National Rail hasn’t announced its platform at {a.to} yet. Check again nearer the time.</p>
-            : <p>{byExit(guide, pl)}</p>}
+          {/* The Exits section's summary, its first sentence only (John, December 4th 2026). */}
+          {exits && <p>{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
         </Sec>
         <Sec look={look} title="Keep an eye on it">
           <p className="muted">This train has a page of its own, which you can keep open or save, and which a traveller can send you too.</p>
@@ -181,10 +176,3 @@ function Sec({ look, title, children }: { look: Look; title: string; children: R
     : <section className="card sec block"><h3>{title}</h3>{children}</section>
 }
 
-/** The location guide's summary turned round for someone meeting the train (John, December 4th 2026): "Platform 9 is
- *  right by the Praed Street entrance" becomes "…exit". Where the platform isn't right by one, a draft sentence. */
-function byExit(guide: string[] | null, pl: string): string {
-  const first = guide?.[0]?.split(/(?<=\.)\s/)[0] ?? ''
-  if (/^Platform \S+ is right by /.test(first)) return first.replace(/\bentrances\b/g, 'exits').replace(/\bentrance\b/g, 'exit')
-  return `Platform ${pl} isn’t right by an exit, so passengers will cross the station to one of these.`
-}

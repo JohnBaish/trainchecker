@@ -52,3 +52,8 @@ person meeting a train can't usually get past the ticket gates): the Exits summa
 location guide's summary for that platform turned round ("Platform 9 is right by the Praed Street exit"; draft
 where the platform isn't right by an exit); and the whole arrivals board (More arrivals) under the "Which train?"
 list and under "Keep an eye on it".
+
+**Then (John, December 4th 2026):** Where to wait is only the first sentence of the Exits section's summary ("At London
+Paddington, the main exits are off the concourse: Praed Street, by platforms 9 and 10, and Eastbourne Terrace, by
+platform 1."); the turned-round platform sentence dropped. The list's buttons read "The 5.47pm arrival · platform 11",
+with which train under it. Before a train is chosen the board is "Arrivals board"; after, "More arrivals".

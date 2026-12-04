@@ -199,12 +199,12 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
 
 /** Arrivals at B, after the last week: a sentence first, then the board folded under "Show the
  *  arrivals" (John, November 19th 2026, option B; the sentence is Claude's draft). */
-export function Arrivals({ a }: { a: Analysis }) {
+export function Arrivals({ a, title = 'More arrivals' }: { a: Analysis; title?: string }) {
   const x = arrivals(a)
   const pic = arrivalsPicture(a)
   if (!pic) return (
     <section className="card sec block">
-      <h3>More arrivals</h3>
+      <h3>{title}</h3>
       <p>{x.text}</p>
     </section>
   )
@@ -217,7 +217,7 @@ export function Arrivals({ a }: { a: Analysis }) {
   const say = known ? [count, limited && late ? `Of the first ten, ${late[0].toLowerCase()}${late.slice(1)}` : late].filter(Boolean).join(' ') : x.prose
   return (
     <section className="card sec block">
-      <h3>More arrivals</h3>
+      <h3>{title}</h3>
       <p>{say}</p>
       <details className="advice arrivals-fold">
         <summary>{x.heading} <Icon name="down" /></summary>

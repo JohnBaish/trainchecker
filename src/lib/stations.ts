@@ -53,3 +53,11 @@ export function suggest(text: string, max = 8, prefer?: Set<string>): [string, s
 export function complete(text: string, list: [string, string][]): boolean {
   return list.some(([, n]) => norm(n) === norm(text))
 }
+
+/** Other stations whose names start with a full name typed ("Reading": Reading Green Park, Reading West), offered under the
+ *  box once it holds a station, so they aren't lost when the list closes (John, December 4th 2026). */
+export function alsoStarting(text: string, code: string, max = 3): [string, string][] {
+  const t = norm(text)
+  if (!t) return []
+  return STATIONS.filter(([c, n]) => c !== code && norm(n).startsWith(t + ' ')).slice(0, max)
+}

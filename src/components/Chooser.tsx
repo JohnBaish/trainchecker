@@ -2,7 +2,7 @@
 // box suggests stations as you type; the arrow keys move through the suggestions and Enter
 // chooses one; a tap or click chooses straight away.
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { complete, nameOf, resolve, suggest } from '../lib/stations.ts'
+import { alsoStarting, complete, nameOf, resolve, suggest } from '../lib/stations.ts'
 import { hashOf, recentJourneys, type Journey } from '../lib/route.ts'
 import { Icon } from './Icon.tsx'
 
@@ -20,7 +20,18 @@ export function StationBox({ label, value, onChange, error, go, next, boxRef, pr
   const list = open ? suggest(value, 8, prefer) : []
   const exact = complete(value, list)
   const shown = exact ? [] : list
-  const choose = (name: string) => { window.clearTimeout(closing.current); onChange(name); setOpen(false); setAt(-1) }
+  // A station recognised (John, December 4th 2026): a tick and its code in the box, the name tidied to its proper form on
+  // leaving the box or pressing Return, other stations starting the same way offered under it, and a name that isn't a
+  // station said so on leaving the box rather than only after "Show trains".
+  // A three-letter word counts only in capitals ("RDG"): typed in small letters it's more likely the start of a name ("Bat",
+  // on the way to "Bath Spa"), and a tick there would name the wrong station.
+  const code = /^\s*[A-Za-z]{3}\s*$/.test(value) && value.trim() !== value.trim().toUpperCase() ? null : resolve(value)
+  const also = code ? alsoStarting(value, code) : []
+  const [left, setLeft] = useState<string | null>(null)
+  const latest = useRef(value)
+  useEffect(() => { latest.current = value }, [value])
+  const tidy = () => { const c = resolve(latest.current); if (c && nameOf(c) !== latest.current) onChange(nameOf(c)) }
+  const choose = (name: string) => { window.clearTimeout(closing.current); onChange(name); setOpen(false); setAt(-1); setLeft(null) }
   const key = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown' && shown.length) { e.preventDefault(); setOpen(true); setAt((at + 1) % shown.length) }
     else if (e.key === 'ArrowUp' && shown.length) { e.preventDefault(); setAt(at <= 0 ? shown.length - 1 : at - 1) }
@@ -29,8 +40,8 @@ export function StationBox({ label, value, onChange, error, go, next, boxRef, pr
       // In From, Return chooses the highlighted suggestion (if any) and moves on to To (fresh look
       // 4.3); in To, it chooses or shows the trains.
       if (at >= 0 && shown[at]) { e.preventDefault(); choose(shown[at][1]); next?.() }
-      else if (go) { e.preventDefault(); setOpen(false); go() }
-      else if (next) { e.preventDefault(); setOpen(false); next() }
+      else if (go) { e.preventDefault(); setOpen(false); tidy(); go() }
+      else if (next) { e.preventDefault(); setOpen(false); tidy(); next() }
     }
   }
   return (
@@ -38,15 +49,24 @@ export function StationBox({ label, value, onChange, error, go, next, boxRef, pr
       <label htmlFor={id}>{label}</label>
       <div className="field">
       <input
-        ref={box} id={id} className={`input${value ? ' has-clear' : ''}`} value={value} placeholder="A station" autoComplete="off" autoCorrect="off" spellCheck={false}
+        ref={box} id={id} className={`input${value ? ' has-clear' : ''}${code ? ' has-ok' : ''}`} value={value} placeholder="A station" autoComplete="off" autoCorrect="off" spellCheck={false}
         autoCapitalize="words" enterKeyHint={go ? 'go' : 'next'} role="combobox" aria-expanded={shown.length > 0} aria-controls={`${id}-list`}
         aria-activedescendant={at >= 0 && shown[at] ? `${id}-${at}` : undefined} aria-invalid={!!error}
-        onChange={(e) => { onChange(e.target.value); setOpen(true); setAt(-1) }}
+        onChange={(e) => { onChange(e.target.value); setOpen(true); setAt(-1); setLeft(null) }}
         onFocus={() => { window.clearTimeout(closing.current); setOpen(true) }}
-        onBlur={() => { closing.current = window.setTimeout(() => setOpen(false), 300) }} onKeyDown={key}
+        onBlur={() => {
+          closing.current = window.setTimeout(() => {
+            setOpen(false)
+            // After the list's own moment, so a suggestion tapped isn't taken for leaving with the half-typed name.
+            const v = latest.current
+            if (resolve(v)) tidy()
+            else setLeft(v.trim() ? 'Choose a station from the list.' : null)
+          }, 300)
+        }} onKeyDown={key}
       />
       {/* A cross to empty the box in one tap, on a phone above all (John, November 18th 2026). It
           keeps the cursor in the box, so the keyboard stays up for the new station. */}
+      {code && <span className="ok" aria-label={`${nameOf(code)} recognised`}>{code}<Icon name="check" /></span>}
       {value && (
         <button type="button" className="clear" aria-label={`Clear ${label}`} title="Clear"
           onMouseDown={(e) => e.preventDefault()} onClick={() => { onChange(''); setOpen(true); setAt(-1); box.current?.focus() }}>
@@ -64,7 +84,12 @@ export function StationBox({ label, value, onChange, error, go, next, boxRef, pr
           ))}
         </ul>
       )}
-      {error && <p className="err">{error}</p>}
+      {also.length > 0 && open && !shown.length && (
+        <p className="also small">Or: {also.map(([c, n], i) => (
+          <span key={c}>{i > 0 && ' · '}<button type="button" className="also-pick" onMouseDown={(e) => e.preventDefault()} onClick={() => choose(n)}>{n}</button></span>
+        ))}</p>
+      )}
+      {(error ?? left) && <p className="err">{error ?? left}</p>}
     </div>
   )
 }

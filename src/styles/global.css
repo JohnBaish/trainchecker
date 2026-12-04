@@ -495,3 +495,9 @@ details.trains-fold { margin-top: var(--space-3); }
 /* A grey pill round each part not chosen, so the switch reads as three buttons (John, December 4th 2026). */
 .mt-switch { gap: 6px; padding: 6px; }
 .mt-switch button:not(.on) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-text) 22%, transparent); }
+/* A station recognised in the box (John, December 4th 2026): its code and a tick, before the clear cross. */
+.input.has-clear.has-ok { padding-right: 104px; }
+.station .ok { position: absolute; right: 42px; top: 0; height: 44px; display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--s-good); pointer-events: none; }
+.station .ok svg { width: 16px; height: 16px; }
+.station .also { margin: 4px 0 0 4px; color: var(--color-neutral-700); }
+.station .also-pick { border: 0; background: none; padding: 0; min-height: 44px; display: inline-flex; align-items: center; font: inherit; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

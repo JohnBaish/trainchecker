@@ -117,3 +117,12 @@ train).
 of the page, as switching views does. Chosen from further down the list, the page used to stay where it was, with the
 panel's time and platform off the top of the screen. Measured with `design/my-train/landing.mjs` (`H=620` for a short
 phone): now the panel starts 364px down, and its time, platform and "on time" end by 567px, inside a 620px-tall screen.
+
+**The station boxes (John, December 4th 2026):** typing a station's full name gave no sign it had been recognised (the
+list just vanished, the same as for a name that isn't a station), the capitals weren't tidied, and Reading West and
+Reading Green Park vanished with the list. Now (`Chooser.tsx`, every station box): a recognised station shows its code
+and a tick in the box ("RDG ✓"; a three-letter word only in capitals, so "Bat" on the way to Bath Spa isn't taken for
+another station); the name is tidied to its proper form on leaving the box or pressing Return; while you're in the box,
+other stations starting the same way are offered under it ("Or: Reading Green Park · Reading West"); and leaving a box
+with a name that isn't a station says "Choose a station from the list." straight away. Checked with
+`design/my-train/stations.mjs` (31 checks at 390px light and dark, and 1200px).

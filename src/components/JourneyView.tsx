@@ -366,8 +366,10 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
   // C follows the address (its own page); B the switch.
   const view = mock === 'C' ? (train ? 'train' : 'route') : picked
   // The third part's label, to try different words (John, December 4th 2026): &meet=… in the address.
-  const meetLabel = (q.get('meet') || 'Meeting').slice(0, 20)
+  const meetLabel = (q.get('meet') || 'Tracking someone’s train').slice(0, 30)
   const [myId, setMyId] = useState<string | null>(null)
+  // On a phone, Swap and Change up beside "Trains to check", so the journey's panel is shorter (John, December 4th 2026).
+  const mockStrip = !!mock
   const [meetId, setMeetId] = useState<string | null>(null)
   const [state, setState] = useState<State>({ s: 'loading' })
   // Back to the same section, with the same folds open, after a refresh (John, November 26th 2026).
@@ -423,7 +425,7 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
   const fromName = a ? a.from : nameOf(journey.from), toName = a ? a.to : nameOf(journey.to)
   const strip = (
     <>
-      <section className="card strip">
+      <section className={`card strip${mockStrip ? ' mt-strip' : ''}`}>
         <div><div className="card-kicker">Trains to check</div><h2>{fromName} to {toName}</h2></div>
         <div className="acts">
           <a className="btn btn-ghost" href={hashOf({ from: journey.to, to: journey.from })}><Icon name="swap" /> Swap</a>
@@ -487,7 +489,7 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
     const base = `${location.pathname}${location.search}`
     const go = (to: 'route' | 'train' | 'meet') => { setView(to); history.replaceState(null, '', `${base}${hashOf(journey)}${to === 'train' ? '/mytrain' : to === 'meet' ? '/meet' : ''}`); window.scrollTo(0, 0) }
     const sw = mock === 'B' && (
-      <div className="mt-switch" role="tablist" aria-label="What to show">
+      <div className={`mt-switch${meetLabel.length > 10 ? ' two' : ''}`} role="tablist" aria-label="What to show">
         <button type="button" role="tab" aria-selected={view === 'route'} className={view === 'route' ? 'on' : ''} onClick={() => go('route')}>All trains</button>
         <button type="button" role="tab" aria-selected={view === 'train'} className={view === 'train' ? 'on' : ''} onClick={() => go('train')}><Icon name="train" /> My train</button>
         <button type="button" role="tab" aria-selected={view === 'meet'} className={view === 'meet' ? 'on' : ''} onClick={() => go('meet')}>{meetLabel}</button>

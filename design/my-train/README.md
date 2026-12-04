@@ -61,3 +61,8 @@ with which train under it. Before a train is chosen the board is "Arrivals board
 **Then (John, December 4th 2026):** the station's exits summary back on All trains, in full, as an "Exits" card after
 "Changing at …?" (both are about the destination station). Only the summary: the way out from your train stays in
 My train.
+
+**Then (John, December 4th 2026, on his phone):** on a phone, Swap and Change sit up beside "Trains to check", so the
+journey panel is shorter (117px, was about 160px at 390px wide); a third label longer than ten letters takes a second
+line of the switch to itself ("All trains" and "My train" on the first). The default third label is now John's
+"Tracking someone’s train"; `&meet=` still tries others. Computers unchanged. Pictures: `design/my-train/top.mjs`.

@@ -497,3 +497,16 @@ details.trains-fold { margin-top: var(--space-3); }
 @media print { .mt-switch, .mt-back, .mt-onboard, .mt-again { display: none; } .mt-board { background: #fff; color: #000; } }
 @media (max-width: 400px) { .mt-switch button { font-size: 14px; padding: 0 6px; gap: 5px; } }
 @media (max-width: 360px) { .mt-switch button svg { display: none; } }
+/* On a phone (John, December 4th 2026): Swap and Change up beside the kicker; a long third label on a line of its own. */
+@media (max-width: 720px) {
+  .mt-strip { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 0; padding-top: var(--space-2); padding-bottom: var(--space-3); }
+  .mt-strip > div:first-child { display: contents; }
+  .mt-strip .card-kicker { grid-column: 1; grid-row: 1; }
+  .mt-strip h2 { grid-column: 1 / -1; grid-row: 2; }
+  .mt-strip .acts { grid-column: 2; grid-row: 1; gap: 0; }
+  .mt-strip .acts .btn { min-height: 44px; }
+  .mt-switch.two { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .mt-switch.two button:nth-child(3) { grid-column: 1 / -1; }
+  .mt-switch.two { border-radius: 26px; }
+}
+@media (max-width: 360px) { .mt-strip .card-kicker { white-space: nowrap; } .mt-strip .acts .btn svg { display: none; } }

@@ -142,10 +142,10 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         {head}
         {/* Not the way to the platform: someone meeting a train usually can't get past the ticket gates (John, December 4th
             2026). Instead where the exits are. */}
-        <Sec look={look} title="Where to wait">
+        {exits && <Sec look={look} title="Where to wait">
           {/* The Exits section's summary, its first sentence only (John, December 4th 2026). */}
           {exits && <p>{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
-        </Sec>
+        </Sec>}
         <Sec look={look} title="Keep an eye on it">
           <p className="muted">This train has a page of its own, which you can keep open or save, and which a traveller can send you too.</p>
           <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>

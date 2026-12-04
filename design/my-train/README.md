@@ -25,7 +25,7 @@ then, about that train:
 2. Getting off at B (Exits, for that train).
 3. Changing trains? (Connections, the train already known).
 4. Tell someone (Message home's share and its follow link).
-5. "Out of the window": the Fact of the Journey for the stretches still ahead.
+5. The Fact of the Journey for the stretches still ahead (John: keep its name), then the quote of the day.
 "Not this train?" goes back to the list.
 
 All wording here is Claude's draft. Where the train sits on the line is halfway between the last stop

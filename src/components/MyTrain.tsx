@@ -16,7 +16,7 @@ import { Exits } from './Exits.tsx'
 import { FindMyTrain } from './FindMyTrain.tsx'
 import { Icon } from './Icon.tsx'
 import { MessageHome } from './MessageHome.tsx'
-import { FactCard } from './Tail.tsx'
+import { FactCard, QuoteCard } from './Tail.tsx'
 
 export type Look = 'board' | 'card'
 
@@ -115,7 +115,9 @@ export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; ag
       {look === 'board' ? <Exits a={a} fixed={pick.m.id} /> : <section className="card sec block"><Exits a={a} fixed={pick.m.id} /></section>}
       <Sec look={look} title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
       <Sec look={look} title="Tell someone"><p className="muted">Send when you’ll get in, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
-      {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} kicker="Out of the window" />}
+      {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
+      {/* The quote of the day back at the bottom (John, December 4th 2026). */}
+      <QuoteCard />
     </Fragment>
   )
 }

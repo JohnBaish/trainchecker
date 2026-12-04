@@ -68,3 +68,6 @@ line of the switch to itself ("All trains" and "My train" on the first). The def
 "Tracking someone’s train"; `&meet=` still tries others. Computers unchanged. Pictures: `design/my-train/top.mjs`.
 
 **Then (John):** a grey pill outline round the two parts of the switch not chosen, so it reads as three buttons.
+
+**Then (John):** "Which train to London Paddington are you tracking?", and the panel's kicker "The train you’re
+tracking", to match "Tracking someone’s train".

@@ -69,7 +69,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
     )
     const ask = (
       <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
-        <h3>{meet ? `Which train are you meeting at ${a.to}?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
+        <h3>{meet ? `Which train to ${a.to} are you tracking?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
         <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about it.` : 'Choose it once, and everything below will be about that train.'}</p>
         {!meet && <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
           setNear(ids); setOnly(show)
@@ -106,7 +106,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   const head = look === 'board' ? (
     <section className={`mt-board tone-${f.tone}`} aria-label="My train">
       <div className="mt-top">
-        <span className="mt-kick"><Icon name="train" /> {meet ? 'The train you’re meeting' : 'My train'}</span>
+        <span className="mt-kick"><Icon name="train" /> {meet ? 'The train you’re tracking' : 'My train'}</span>
         <button type="button" className="mt-change" onClick={() => setMineId(null)}>Not this train?</button>
       </div>
       <p className="mt-name">The {t12(s.std)} from {a.from}{kind(s) && <span> · {kind(s)}</span>}</p>
@@ -129,7 +129,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
     </section>
   ) : (
     <section className={`card verdict follow state-${f.tone}`}>
-      <div className="card-kicker">{meet ? 'The train you’re meeting' : 'My train'} · The {t12(s.std)} from {a.from}</div>
+      <div className="card-kicker">{meet ? 'The train you’re tracking' : 'My train'} · The {t12(s.std)} from {a.from}</div>
       <p>{f.text}</p>
       <div className="share-row"><CheckAgain {...again} /><button type="button" className="btn btn-ghost" onClick={() => setMineId(null)}>Not this train?</button></div>
     </section>

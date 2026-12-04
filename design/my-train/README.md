@@ -66,3 +66,5 @@ My train.
 journey panel is shorter (117px, was about 160px at 390px wide); a third label longer than ten letters takes a second
 line of the switch to itself ("All trains" and "My train" on the first). The default third label is now John's
 "Tracking someone’s train"; `&meet=` still tries others. Computers unchanged. Pictures: `design/my-train/top.mjs`.
+
+**Then (John):** a grey pill outline round the two parts of the switch not chosen, so it reads as three buttons.

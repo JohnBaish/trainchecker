@@ -109,3 +109,6 @@ listed for him are agreed as they are.
 **Not done yet:** the follow page (opened from a link someone sends) is as before, not yet a "Tracking" view; Message
 home's and Exits' old full sections are no longer on the page but their code stays (used, with the train given, in My
 train).
+
+**Then (John, December 4th 2026):** the sections of My train and Tracking someone's train in cards, as in All trains
+(they were plain, under rules); the "Which train?" question too.

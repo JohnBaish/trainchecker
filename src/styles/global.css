@@ -431,8 +431,6 @@ details.trains-fold { margin-top: var(--space-3); }
 .mt-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--color-neutral-700); font: inherit; font-family: var(--font-heading); font-size: 15px; cursor: pointer; padding: 0 12px; }
 .mt-switch button svg { width: 17px; height: 17px; }
 .mt-switch button.on { background: var(--color-text); color: var(--color-bg); }
-.mt-ask { margin-top: var(--space-6); }
-.mt-ask h3 { font-size: 24px; }
 
 /* The board: a dark panel in both themes, like a station display, the time large. */
 .mt-board { --b-bg: #1c1a17; --b-ink: #f5ead8; --b-dim: #b9ad99; --b-rule: #3a352f; --b-amber: #f2b65a;
@@ -472,17 +470,11 @@ details.trains-fold { margin-top: var(--space-3); }
 .mt-again .share-status { color: var(--b-dim); }
 
 /* The sections under the board: no cards, a rule between, so the board stays the one thing that stands out. */
-.mt-sec { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
-.mt-sec + .mt-sec, .mt-board + .mt-sec { border-top: 1px solid var(--color-divider); }
-.mt-board + .mt-sec { border-top: 0; padding-top: var(--space-2); }
-.mt-h { font-size: 22px; margin-bottom: var(--space-3); }
 .mt-sec .cq { font-weight: 600; }
-.card .mt-sec { margin: 0; padding: 0; border: 0; }
 @media (max-width: 720px) {
   .mt-board { padding: var(--space-4); }
   .mt-time { font-size: 52px; }
   .mt-platnum { font-size: 40px; }
-  .mt-h { font-size: 20px; }
 }
 @media print { .mt-switch, .mt-again { display: none; } .mt-board { background: #fff; color: #000; } }
 @media (max-width: 400px) { .mt-switch button { font-size: 14px; padding: 0 6px; gap: 5px; } }

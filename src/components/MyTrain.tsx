@@ -80,7 +80,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       return (
         <>
           {top}
-          <section className="mt-ask">
+          <section className="card sec block mt-ask">
             {closedNote}
             {!closed && <p>{noneToChoose(mode, a)}</p>}
             {!closed && gone && <p>{gone}</p>}
@@ -91,7 +91,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       )
     }
     const ask = (
-      <section className="mt-ask exits">
+      <section className="card sec block mt-ask exits">
         {closedNote}
         <h3>{meet ? `Which train to ${a.to} are you tracking?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
         <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about that train.` : 'Choose it once, and everything below will be about that train.'}</p>
@@ -185,8 +185,8 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   )
 }
 
-/** A section of the view, plain under a rule. Outside MyTrain, so the sections inside keep what's been typed when the
+/** A section of the view, a card as in All trains (John, December 4th 2026). Outside MyTrain, so the sections inside keep what's been typed when the
  *  view draws again. */
 function Sec({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="mt-sec"><h3 className="mt-h">{title}</h3>{children}</section>
+  return <section className="card sec block mt-sec"><h3>{title}</h3>{children}</section>
 }

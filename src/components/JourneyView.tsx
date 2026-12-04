@@ -199,7 +199,7 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
 
 /** Arrivals at B, after the last week: a sentence first, then the board folded under "Show the
  *  arrivals" (John, November 19th 2026, option B; the sentence is Claude's draft). */
-function Arrivals({ a }: { a: Analysis }) {
+export function Arrivals({ a }: { a: Analysis }) {
   const x = arrivals(a)
   const pic = arrivalsPicture(a)
   if (!pic) return (

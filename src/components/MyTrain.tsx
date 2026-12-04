@@ -4,7 +4,7 @@
 // follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
 // `look`: "board" (a departure-board panel and plain sections, the different look John asked to see) or "card" (the
 // page's usual cards).
-import { Fragment, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { diff, type Analysis } from '../lib/analyse.ts'
 import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
@@ -17,7 +17,8 @@ import { FindMyTrain } from './FindMyTrain.tsx'
 import { Icon } from './Icon.tsx'
 import { MessageHome } from './MessageHome.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
-import { DirLines, useDirs } from './JourneyView.tsx'
+import { Arrivals, useDirs } from './JourneyView.tsx'
+import { stationLine, type ExitsTable } from '../lib/exits.ts'
 
 export type Look = 'board' | 'card'
 
@@ -28,6 +29,14 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
   const [near, setNear] = useState<string[]>([])
   const [only, setOnly] = useState<string[] | null>(null)
   const dirs = useDirs(meet ? a.toCrs : '')
+  const [table, setTable] = useState<ExitsTable | null>(null)
+  useEffect(() => {
+    if (!meet) return
+    let current = true
+    import('../data/exits.json').then((m) => current && setTable(m.default as unknown as ExitsTable), () => {})
+    return () => { current = false }
+  }, [meet])
+  const exits = table?.[a.toCrs]
   const all = useMemo(() => {
     if (meet) {
       // The arrivals at B from A (the arrival board, else the departures), not yet in or in within three minutes, in the next
@@ -58,7 +67,7 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         </>}
       </button>
     )
-    return (
+    const ask = (
       <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
         <h3>{meet ? `Which train are you meeting at ${a.to}?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
         <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about it.` : 'Choose it once, and everything below will be about that train.'}</p>
@@ -72,6 +81,8 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         <div className="cmines">{rest.map(row)}</div>
       </section>
     )
+    if (meet) return <>{ask}<Arrivals a={a} /><QuoteCard /></>
+    return ask
   }
 
   const s = pick.s
@@ -99,18 +110,13 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
         <button type="button" className="mt-change" onClick={() => setMineId(null)}>Not this train?</button>
       </div>
       <p className="mt-name">The {t12(s.std)} from {a.from}{kind(s) && <span> · {kind(s)}</span>}</p>
-      <div className="mt-main">
-        <div>
-          <span className="mt-label">{l?.arrived ? 'Got into' : 'Expected into'} {a.to}</span>
-          <span className="mt-time">{l?.exp ? t12(l.exp) : '?'}</span>
-          {status && <span className="mt-status">{status}</span>}
-        </div>
-        {l && (l.platform || l.noPlat) && (
-          <div className="mt-plat">
-            <span className="mt-label">Platform</span>
-            <span className={l.platform ? 'mt-platnum' : 'mt-platnum none'}>{l.platform ?? 'not yet'}</span>
-          </div>
-        )}
+      {/* The labels on one line, the time and the platform on the next, lined up (John, December 4th 2026). */}
+      <div className={`mt-main${l && (l.platform || l.noPlat) ? '' : ' one'}`}>
+        <span className="mt-label">{l?.arrived ? 'Got into' : 'Expected into'} {a.to}</span>
+        {l && (l.platform || l.noPlat) && <span className="mt-label mt-r">Platform</span>}
+        <span className="mt-time">{l?.exp ? t12(l.exp) : '?'}</span>
+        {l && (l.platform || l.noPlat) && <span className={l.platform ? 'mt-platnum' : 'mt-platnum none'}>{l.platform ?? 'not yet'}</span>}
+        {status && <span className="mt-status">{status}</span>}
       </div>
       <div className="mt-line" aria-hidden="true">
         <span className="mt-track"><span className="mt-done" style={{ width: `${pct}%` }}></span></span>
@@ -136,15 +142,20 @@ export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { 
     return (
       <Fragment key={pick.m.id}>
         {head}
+        {/* Not the way to the platform: someone meeting a train usually can't get past the ticket gates (John, December 4th
+            2026). Instead the Exits summary, and the location guide's own summary turned round ("Platform 9 is right by
+            the Praed Street exit"). Drafts. */}
         <Sec look={look} title="Where to wait">
-          {l?.arrived ? <p>It’s already in{pl ? `, at platform ${pl}` : ''}.</p>
-            : pl ? (guide ? <DirLines lines={guide} pl={pl} at={{ station: a.to, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} /> : <p>It’s due into platform {pl}.</p>)
-            : <p>National Rail hasn’t announced its platform at {a.to} yet. It usually appears nearer the time, so check again later.</p>}
+          {exits && <p>{stationLine(a.to, exits)}</p>}
+          {l?.arrived ? <p>The train is already in{pl ? `, at platform ${pl}` : ''}.</p>
+            : !pl ? <p>National Rail hasn’t announced its platform at {a.to} yet. Check again nearer the time.</p>
+            : <p>{byExit(guide, pl)}</p>}
         </Sec>
         <Sec look={look} title="Keep an eye on it">
           <p className="muted">This train has a page of its own, which you can keep open or save, and which a traveller can send you too.</p>
           <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>
         </Sec>
+        <Arrivals a={a} />
         <QuoteCard />
       </Fragment>
     )
@@ -168,4 +179,12 @@ function Sec({ look, title, children }: { look: Look; title: string; children: R
   return look === 'board'
     ? <section className="mt-sec"><h3 className="mt-h">{title}</h3>{children}</section>
     : <section className="card sec block"><h3>{title}</h3>{children}</section>
+}
+
+/** The location guide's summary turned round for someone meeting the train (John, December 4th 2026): "Platform 9 is
+ *  right by the Praed Street entrance" becomes "…exit". Where the platform isn't right by one, a draft sentence. */
+function byExit(guide: string[] | null, pl: string): string {
+  const first = guide?.[0]?.split(/(?<=\.)\s/)[0] ?? ''
+  if (/^Platform \S+ is right by /.test(first)) return first.replace(/\bentrances\b/g, 'exits').replace(/\bentrance\b/g, 'exit')
+  return `Platform ${pl} isn’t right by an exit, so passengers will cross the station to one of these.`
 }

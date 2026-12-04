@@ -45,3 +45,10 @@ John: yes to a third part of the switch; More arrivals moves out of All trains i
 (the arrival board, with each train's platform at B), then the same station-display panel, "Where to wait" (the
 rough location guide to that platform, from the station's entrances), "Keep an eye on it" (the train's own follow
 page) and the quote of the day. Drafts throughout.
+
+**John's changes (December 4th 2026, from his iPhone):** the platform's label in line with "Expected into …" and
+its number in line with the time; "Where to wait" kept as the heading, but no longer the way to the platform (a
+person meeting a train can't usually get past the ticket gates): the Exits summary for the station, then the
+location guide's summary for that platform turned round ("Platform 9 is right by the Praed Street exit"; draft
+where the platform isn't right by an exit); and the whole arrivals board (More arrivals) under the "Which train?"
+list and under "Keep an eye on it".

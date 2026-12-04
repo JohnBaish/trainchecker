@@ -7,9 +7,9 @@
 import { Fragment, useMemo, useState, type ReactNode } from 'react'
 import { diff, type Analysis } from '../lib/analyse.ts'
 import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
-import { followFor, ukDay } from '../lib/follow.ts'
+import { followFor, followHash, ukDay } from '../lib/follow.ts'
 import { placeName } from '../lib/passesNear.ts'
-import { kindOf, t12 } from '../lib/sentences.ts'
+import { kindOf, num, t12 } from '../lib/sentences.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 import { Connection } from './Connection.tsx'
 import { Exits } from './Exits.tsx'
@@ -17,15 +17,30 @@ import { FindMyTrain } from './FindMyTrain.tsx'
 import { Icon } from './Icon.tsx'
 import { MessageHome } from './MessageHome.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
+import { DirLines, useDirs } from './JourneyView.tsx'
 
 export type Look = 'board' | 'card'
 
-export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; again: Again; look: Look; mineId: string | null; setMineId: (id: string | null) => void }) {
+/** `mode`: "mine", the train you're on; "meet", a train you're meeting (John, December 4th 2026): the arrivals at B as
+ *  the list, then the same board, where to wait and a link to keep. */
+export function MyTrain({ a, again, look, mineId, setMineId, mode = 'mine' }: { a: Analysis; again: Again; look: Look; mineId: string | null; setMineId: (id: string | null) => void; mode?: 'mine' | 'meet' }) {
+  const meet = mode === 'meet'
   const [near, setNear] = useState<string[]>([])
   const [only, setOnly] = useState<string[] | null>(null)
-  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
-    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120)), [a])
-  const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now])
+  const dirs = useDirs(meet ? a.toCrs : '')
+  const all = useMemo(() => {
+    if (meet) {
+      // The arrivals at B from A (the arrival board, else the departures), not yet in or in within three minutes, in the next
+      // three hours, in the order they're expected.
+      const src = a.arr ?? [...a.past, ...a.ahead]
+      return src.filter((s) => !s.cancelled && s.sta).map((s) => ({ s, m: mineOf(s) }))
+        .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= -3 && diff(a.now, t) <= 180 })
+        .sort((x, y) => diff(y.m.exp ?? y.s.sta!, x.m.exp ?? x.s.sta!))
+    }
+    return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
+      .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120))
+  }, [a, meet])
+  const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now, meet])
   const pick = all.find(({ m }) => m.id === mineId)
   const kind = kindOf(a, all.map(({ s }) => s))
 
@@ -34,19 +49,24 @@ export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; ag
     const rest = mines.filter(({ s }) => !near.includes(s.id))
     const row = ({ s, m }: (typeof all)[number]) => (
       <button key={m.id} type="button" className={`cmine${near.includes(s.id) ? ' near' : ''}`} onClick={() => setMineId(m.id)}>
+        {meet ? <>
+          <b>{m.exp ? t12(m.exp) : '?'}</b> {m.arrived ? 'got in' : 'expected in'}{a.arr && s.platform && !m.arrived && <span className="ckind">{'· '}platform {s.platform}</span>}
+          <span className="muted small">the {t12(s.std)} from {a.from}{kind(s) ? `, ${/Elizabeth/.test(kind(s)) ? kind(s) : kind(s).toLowerCase()}` : ''}{!m.exp ? ', delayed, no time given yet' : m.lateBy >= 2 && !m.arrived ? `, running ${num(m.lateBy)} minutes late` : ''}</span>
+        </> : <>
         <b>{t12(s.std)}</b> from {a.from}{kind(s) && <span className="ckind">{'· '}{kind(s)}</span>}
         <span className="muted small">{!m.exp ? 'delayed, no time given yet' : m.arrived ? `got in at ${t12(m.exp)}` : m.lateBy >= 1 ? `now expected into ${a.to} at ${t12(m.exp)}` : `expected into ${a.to} at ${t12(m.exp)}`}</span>
+        </>}
       </button>
     )
     return (
       <section className={look === 'board' ? 'mt-ask exits' : 'card sec block exits'}>
-        <h3>{whichTrain(a.now, mines.map(({ s }) => s))}</h3>
-        <p className="muted">Choose it once, and everything below will be about that train.</p>
-        <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
+        <h3>{meet ? `Which train are you meeting at ${a.to}?` : whichTrain(a.now, mines.map(({ s }) => s))}</h3>
+        <p className="muted">{meet ? `The trains from ${a.from} due in the next three hours. Choose one, and everything below will be about it.` : 'Choose it once, and everything below will be about that train.'}</p>
+        {!meet && <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(p, ids, show) => {
           setNear(ids); setOnly(show)
           const m = all.find(({ s }) => s.id === p)?.m
           if (m) setMineId(m.id)
-        }} />
+        }} />}
         {found.length > 0 && <div className="cmines">{found.map(row)}</div>}
         {found.length > 0 && rest.length > 0 && <p className="small muted cor">Or choose another</p>}
         <div className="cmines">{rest.map(row)}</div>
@@ -75,7 +95,7 @@ export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; ag
   const head = look === 'board' ? (
     <section className={`mt-board tone-${f.tone}`} aria-label="My train">
       <div className="mt-top">
-        <span className="mt-kick"><Icon name="train" /> My train</span>
+        <span className="mt-kick"><Icon name="train" /> {meet ? 'The train you’re meeting' : 'My train'}</span>
         <button type="button" className="mt-change" onClick={() => setMineId(null)}>Not this train?</button>
       </div>
       <p className="mt-name">The {t12(s.std)} from {a.from}{kind(s) && <span> · {kind(s)}</span>}</p>
@@ -103,12 +123,32 @@ export function MyTrain({ a, again, look, mineId, setMineId }: { a: Analysis; ag
     </section>
   ) : (
     <section className={`card verdict follow state-${f.tone}`}>
-      <div className="card-kicker">My train · The {t12(s.std)} from {a.from}</div>
+      <div className="card-kicker">{meet ? 'The train you’re meeting' : 'My train'} · The {t12(s.std)} from {a.from}</div>
       <p>{f.text}</p>
       <div className="share-row"><CheckAgain {...again} /><button type="button" className="btn btn-ghost" onClick={() => setMineId(null)}>Not this train?</button></div>
     </section>
   )
 
+  if (meet) {
+    const pl = l?.platform ?? null
+    const guide = pl && dirs ? dirs(pl) : null
+    const link = `${location.origin}/${followHash({ from: a.fromCrs, to: a.toCrs, std: s.std, id: s.id.slice(0, 8), date: ukDay(new Date(a.taken)) })}`
+    return (
+      <Fragment key={pick.m.id}>
+        {head}
+        <Sec look={look} title="Where to wait">
+          {l?.arrived ? <p>It’s already in{pl ? `, at platform ${pl}` : ''}.</p>
+            : pl ? (guide ? <DirLines lines={guide} pl={pl} at={{ station: a.to, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} /> : <p>It’s due into platform {pl}.</p>)
+            : <p>National Rail hasn’t announced its platform at {a.to} yet. It usually appears nearer the time, so check again later.</p>}
+        </Sec>
+        <Sec look={look} title="Keep an eye on it">
+          <p className="muted">This train has a page of its own, which you can keep open or save, and which a traveller can send you too.</p>
+          <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>
+        </Sec>
+        <QuoteCard />
+      </Fragment>
+    )
+  }
   return (
     <Fragment key={pick.m.id}>
       {head}

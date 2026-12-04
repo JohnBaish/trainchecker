@@ -27,15 +27,15 @@ class SafetyNet extends Component<{ children: ReactNode }, { failed: boolean }> 
 }
 
 export default function App() {
-  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash.replace(/\/mytrain$/, '')))
+  const [journey, setJourney] = useState<Journey | null>(() => parseHash(location.hash.replace(/\/(mytrain|meet)$/, '')))
   // MOCK-UP (December 4th 2026): #RDG-PAD/mytrain, the "My train" view (JourneyView, with ?mock=).
-  const [train, setTrain] = useState(() => /\/mytrain$/.test(location.hash))
+  const [train, setTrain] = useState<boolean | 'meet'>(() => (/\/meet$/.test(location.hash) ? 'meet' : /\/mytrain$/.test(location.hash)))
   // "Follow my progress" (John, November 26th 2026): #RDG-PAD/follow/1805-10781475-20261126, one train's page.
   const [follow, setFollow] = useState<FollowLink | null>(() => parseFollow(location.hash))
   useEffect(() => {
     const onHash = () => {
-      setJourney(parseHash(location.hash.replace(/\/mytrain$/, '')))
-      setTrain(/\/mytrain$/.test(location.hash))
+      setJourney(parseHash(location.hash.replace(/\/(mytrain|meet)$/, '')))
+      setTrain(/\/meet$/.test(location.hash) ? 'meet' : /\/mytrain$/.test(location.hash))
       setFollow(parseFollow(location.hash))
       window.scrollTo(0, 0)
     }

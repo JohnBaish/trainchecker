@@ -33,3 +33,15 @@ passed and the next (nothing finer is known), so the fact "ahead" can be one jus
 
 Pictures: `node design/my-train/shoot.mjs <out-dir>` with `vite preview` on port 4620: Reading to
 Paddington at 6.24pm on November 17th 2026, the arrival board made up (ILLUSTRATION ONLY).
+
+## The third view, for someone meeting a train (John, December 4th 2026)
+
+John: yes to a third part of the switch; More arrivals moves out of All trains into it. The label isn't settled
+("Meeting" the best so far; "Arrivals" an option): try others with `&meet=…` in the address, e.g.
+`?mock=B&meet=Arrivals#RDG-PAD/meet`. One-word labels fit on one line down to a 320px phone; two-word ones
+("Meet a train", "Their train") wrap to two lines there (`shoot.mjs` measures them).
+
+**Meeting:** "Which train are you meeting at London Paddington?", the arrivals from A due in the next three hours
+(the arrival board, with each train's platform at B), then the same station-display panel, "Where to wait" (the
+rough location guide to that platform, from the station's entrances), "Keep an eye on it" (the train's own follow
+page) and the quote of the day. Drafts throughout.

@@ -427,7 +427,7 @@ details.trains-fold { margin-top: var(--space-3); }
 }
 
 /* MOCK-UPS (December 4th 2026, for John): "My train" and the two ways in (?mock=B, ?mock=C). */
-.mt-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: var(--space-4) 0 0; padding: 4px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.mt-switch { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: var(--space-4) 0 0; padding: 4px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); }
 .mt-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--color-neutral-700); font: inherit; font-family: var(--font-heading); font-size: 15px; cursor: pointer; padding: 0 12px; }
 .mt-switch button svg { width: 17px; height: 17px; }
 .mt-switch button.on { background: var(--color-text); color: var(--color-bg); }
@@ -493,3 +493,5 @@ details.trains-fold { margin-top: var(--space-3); }
   .mt-h { font-size: 20px; }
 }
 @media print { .mt-switch, .mt-back, .mt-onboard, .mt-again { display: none; } .mt-board { background: #fff; color: #000; } }
+@media (max-width: 400px) { .mt-switch button { font-size: 14px; padding: 0 6px; gap: 5px; } }
+@media (max-width: 360px) { .mt-switch button svg { display: none; } }

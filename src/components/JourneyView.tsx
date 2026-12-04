@@ -82,9 +82,9 @@ function onceAmPm(times: string[]): string[] {
  *  line of times with dots instead. */
 // Directions to a platform (John, November 24th 2026, option A): tap a platform on the Platforms
 // board for a rough location guide, from the exits table read the other way round (lib/toPlatform.ts).
-type Dirs = (platform: string) => string[] | null
+export type Dirs = (platform: string) => string[] | null
 
-function useDirs(crs: string): Dirs | null {
+export function useDirs(crs: string): Dirs | null {
   const [got, setGot] = useState<{ t: ExitsTable; l: Record<string, Links>; f: Record<string, Fix> } | null>(null)
   useEffect(() => {
     if (!crs) return
@@ -98,9 +98,9 @@ function useDirs(crs: string): Dirs | null {
 }
 
 /** Where the boards' directions are for: the station they're at, for the Share (mock-up, November 25th 2026). */
-type At = { station: string; hash: string; taken: string }
+export type At = { station: string; hash: string; taken: string }
 
-function DirLines({ lines, pl, at }: { lines: string[]; pl?: string; at?: At }) {
+export function DirLines({ lines, pl, at }: { lines: string[]; pl?: string; at?: At }) {
   const box = <div className="pdirs" aria-live="polite">{lines.map((l, i) => <p key={i}>{l}</p>)}</div>
   if (!at || !pl) return box
   // Share just below the box, on a line of its own (John, November 25th 2026).
@@ -355,17 +355,20 @@ function ShareJourney({ a, text, lines, kind }: { a: Analysis; text?: string; li
   )
 }
 
-export function JourneyView({ journey, train = false }: { journey: Journey; train?: boolean }) {
+export function JourneyView({ journey, train = false }: { journey: Journey; train?: boolean | 'meet' }) {
   // MOCK-UPS (December 4th 2026, for John; design/my-train/README.md): ?mock=B two views switched under the journey,
   // ?mock=C an "I'm on a train" page of its own; ?look=card for "My train" in the page's usual cards. Without ?mock
   // the page is as live.
   const q = new URLSearchParams(location.search)
   const mock = q.get('mock') === 'B' || q.get('mock') === 'C' ? q.get('mock') : null
   const look: Look = q.get('look') === 'card' ? 'card' : 'board'
-  const [picked, setView] = useState<'route' | 'train'>(train ? 'train' : 'route')
+  const [picked, setView] = useState<'route' | 'train' | 'meet'>(train === 'meet' ? 'meet' : train ? 'train' : 'route')
   // C follows the address (its own page); B the switch.
   const view = mock === 'C' ? (train ? 'train' : 'route') : picked
+  // The third part's label, to try different words (John, December 4th 2026): &meet=… in the address.
+  const meetLabel = (q.get('meet') || 'Meeting').slice(0, 20)
   const [myId, setMyId] = useState<string | null>(null)
+  const [meetId, setMeetId] = useState<string | null>(null)
   const [state, setState] = useState<State>({ s: 'loading' })
   // Back to the same section, with the same folds open, after a refresh (John, November 26th 2026).
   useKeepPlace(hashOf(journey), state.s === 'ok')
@@ -482,12 +485,20 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
   const others = stand && !allEliz ? { company: otherCos.length === 1 ? companyName(otherCos[0]) : null } : null
   if (mock && an.verdict !== 'none' && !closed) {
     const base = `${location.pathname}${location.search}`
-    const go = (to: 'route' | 'train') => { setView(to); history.replaceState(null, '', `${base}${hashOf(journey)}${to === 'train' ? '/mytrain' : ''}`); window.scrollTo(0, 0) }
+    const go = (to: 'route' | 'train' | 'meet') => { setView(to); history.replaceState(null, '', `${base}${hashOf(journey)}${to === 'train' ? '/mytrain' : to === 'meet' ? '/meet' : ''}`); window.scrollTo(0, 0) }
     const sw = mock === 'B' && (
       <div className="mt-switch" role="tablist" aria-label="What to show">
         <button type="button" role="tab" aria-selected={view === 'route'} className={view === 'route' ? 'on' : ''} onClick={() => go('route')}>All trains</button>
         <button type="button" role="tab" aria-selected={view === 'train'} className={view === 'train' ? 'on' : ''} onClick={() => go('train')}><Icon name="train" /> My train</button>
+        <button type="button" role="tab" aria-selected={view === 'meet'} className={view === 'meet' ? 'on' : ''} onClick={() => go('meet')}>{meetLabel}</button>
       </div>
+    )
+    if (view === 'meet') return (
+      <>
+        {strip}
+        {sw}
+        <MyTrain a={an} again={again} look={look} mineId={meetId} setMineId={setMeetId} mode="meet" />
+      </>
     )
     if (view === 'train') return (
       <>
@@ -526,7 +537,7 @@ export function JourneyView({ journey, train = false }: { journey: Journey; trai
         <Connection a={an} again={again} title={`Changing at ${an.to}?`} />
         <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>
         <LastWeek key={hashOf(journey)} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />
-        <Arrivals a={an} />
+        {mock === 'C' && <Arrivals a={an} />}
         <QuoteCard />
         <FactCard from={an.fromCrs} to={an.toCrs} fromName={an.from} toName={an.to} stops={an.stops.map(([c]) => c)} />
       </>

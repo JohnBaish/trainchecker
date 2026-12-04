@@ -44,6 +44,28 @@ for (const [tag, opts, scheme] of [['390-light', PHONE, 'light'], ['390-dark', P
   await shot(`C-1-trains-${tag}`, opts, scheme, '?mock=C#RDG-PAD', async () => {}, false)
   await shot(`C-2-my-train-${tag}`, opts, scheme, '?mock=C#RDG-PAD', async (p) => { await p.locator('.mt-onboard').click(); await p.locator('.mt-ask').waitFor(); await pick(p) })
 }
+// Meeting a train (John, December 4th 2026): the list, then the 6.11pm chosen.
+for (const [tag, opts, scheme] of [['390-light', PHONE, 'light'], ['390-dark', PHONE, 'dark'], ['1200-light', DESK, 'light']]) {
+  await shot(`B-5-meeting-ask-${tag}`, opts, scheme, '?mock=B#RDG-PAD/meet', async () => {}, false)
+  await shot(`B-6-meeting-${tag}`, opts, scheme, '?mock=B#RDG-PAD/meet', async (p) => { await p.locator('.cmine', { has: p.locator('.muted', { hasText: /the 6\.11pm/ }) }).first().click() })
+}
+// The switch with other words for the third part, at 390px and 320px: does each fit on one line?
+for (const w of [390, 320]) {
+  for (const label of ['Meeting', 'Meet a train', 'Their train', 'Arrivals', 'Arriving', 'Waiting']) {
+    const ctx = await b.newContext({ ...PHONE, viewport: { width: w, height: 700 }, colorScheme: 'light' })
+    const p = await ctx.newPage()
+    await p.addInitScript(clockAt)
+    await p.route('**/api/live?**', (q) => q.fulfill({ status: 200, contentType: 'application/json', body }))
+    await p.route('**/api/**', (q) => q.request().url().includes('/api/live') ? q.fallback() : q.fulfill({ status: 503, body: '' }))
+    await p.goto(`http://localhost:4620/?mock=B&meet=${encodeURIComponent(label)}#RDG-PAD/meet`)
+    await p.locator('.mt-switch').waitFor()
+    const lines = await p.evaluate(() => [...document.querySelectorAll('.mt-switch button')].map((x) => Math.round(x.getBoundingClientRect().height)))
+    const over = await p.evaluate(() => [...document.querySelectorAll('.mt-switch button')].map((x) => x.scrollWidth > x.clientWidth ? 'yes' : 'no'))
+    console.log(`${w}px "${label}": heights ${lines.join(', ')}; text wider than its button: ${over.join(', ')}`)
+    await p.locator('.mt-switch').screenshot({ path: `${out}/switch-${w}-${label.replace(/ /g, '-')}.png` })
+    await ctx.close()
+  }
+}
 // The first screen only, on a phone: what you see before scrolling.
 await shot('B-3-my-train-first-screen-390-dark', PHONE, 'dark', '?mock=B#RDG-PAD/mytrain', pick, false)
 await shot('B-3-my-train-first-screen-390-light', PHONE, 'light', '?mock=B#RDG-PAD/mytrain', pick, false)

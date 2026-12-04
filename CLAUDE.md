@@ -76,6 +76,15 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 4th 2026: "My train" mock-ups for John (branch `claude/trusting-dirac-uofrml`, not merged; Claude Code)
+
+- **John:** look again at what goes where, now there are two kinds of visitor (travelling later today, on a train
+  now; Claude added a third, meeting a train). He leant to B (two views switched under the journey), liked C (an
+  "I'm on a train" page of its own), ruled out A (one page in halves) and D (the page guessing).
+- **Built behind switches:** `?mock=B`, `?mock=C`, `&look=card`; notes in `design/my-train/README.md`, pictures from
+  `design/my-train/shoot.mjs`. Checks, `tsc -b`, lint, build clean; no errors or sideways scroll at 390px and 1200px,
+  light and dark. Waiting for John's choice (B or C, board or cards, the switch's words, anything in the wrong view).
+
 ### November 29th 2026: a late planned connection, and a train that gets there sooner; live (branch `claude/late-plan-better`, merged the same day; Claude Code)
 
 - **John (iPhone, Reading to Guildford for London Waterloo, 10.28am):** "you should be fine" about the 10.50, running

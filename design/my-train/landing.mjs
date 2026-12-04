@@ -14,10 +14,10 @@ const out = process.argv[2]
 const b = await chromium.launch()
 const where = (p) => p.evaluate(() => {
   const r = (q) => { const e = document.querySelector(q); return e ? Math.round(e.getBoundingClientRect().top) : null }
-  return { scrollY: Math.round(scrollY), board: r('.mt-board'), ask: r('.mt-ask'), switch: r('.mt-switch'), screen: innerHeight }
+  const t = document.querySelector('.mt-platnum, .mt-time'); return { scrollY: Math.round(scrollY), board: r('.mt-board'), ask: r('.mt-ask'), switch: r('.mt-switch'), timeAndPlatformEnd: t ? Math.round(document.querySelector('.mt-status, .mt-time').getBoundingClientRect().bottom) : null, screen: innerHeight }
 })
 for (const [view, nth] of [['mytrain', 0], ['mytrain', 6], ['tracking', 0], ['tracking', 7]]) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })
+  const ctx = await b.newContext({ viewport: { width: 390, height: Number(process.env.H || 844) }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 })
   const p = await ctx.newPage()
   await p.addInitScript(clockAt)
   await p.route('**/api/live?**', (q) => q.fulfill({ status: 200, contentType: 'application/json', body }))

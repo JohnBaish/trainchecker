@@ -112,3 +112,8 @@ train).
 
 **Then (John, December 4th 2026):** the sections of My train and Tracking someone's train in cards, as in All trains
 (they were plain, under rules); the "Which train?" question too.
+
+**Then (John, December 4th 2026):** choosing a train (by a tap or Find my train), and "Not this train?", go to the top
+of the page, as switching views does. Chosen from further down the list, the page used to stay where it was, with the
+panel's time and platform off the top of the screen. Measured with `design/my-train/landing.mjs` (`H=620` for a short
+phone): now the panel starts 364px down, and its time, platform and "on time" end by 567px, inside a 620px-tall screen.

@@ -371,6 +371,10 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
     (v === 'train' ? setMyId : setTrackId)(id)
     if (id) keep(jh, v, id)
     else if (keptFor(jh)?.view === v) forget(jh)
+    // Choosing a train, or "Not this train?", goes to the top of the page, as switching views does: chosen from further
+    // down the list, the page stayed where it was and the panel's time and platform were off the top of the screen
+    // (John, December 4th 2026).
+    window.scrollTo(0, 0)
   }
   const [state, setState] = useState<State>({ s: 'loading' })
   // Back to the same section, with the same folds open, after a refresh (John, November 26th 2026).

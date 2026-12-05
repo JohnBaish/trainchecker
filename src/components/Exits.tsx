@@ -75,7 +75,7 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
     </div>
   )
   if (summaryOnly) return <section className="card sec block exits"><h3>{heading(a.to, e)}</h3><p>{stationLine(a.to, e)}</p></section>
-  if (fixed) return <section className="card sec block mt-sec"><h3>Getting off at {a.to}</h3><div className="mt-part">{reply ?? <p>{stationLine(a.to, e)}</p>}</div></section>
+  if (fixed) return <section className="card sec block mt-sec"><h3>Leaving at {a.to}</h3><div className="mt-part">{reply ?? <p>{stationLine(a.to, e)}</p>}</div></section>
   // The trains "Find my train from my location" found go first, with "Or choose another" above the
   // rest (John, November 26th 2026); each list puts the answer under its own row.
   const found = all.filter(({ s }) => near.includes(s.id))

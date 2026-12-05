@@ -135,7 +135,12 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     // After a late departure, "getting into" (as Message home); after "leave on time", "and get into" (John, December 5th 2026).
     const lateLeave = !!d && d.late >= ON_TIME
     const get = lateLeave ? 'getting' : 'get'
-    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${get} into ${to} ${minutes(late)} late, at ${t12(exp)}` : `${get} ${into}`
+    // Leaving late but expected to arrive less late: "but it should make up some time" (or "the time"), as once it's on its
+    // way (John, December 5th 2026).
+    const makesUp = lateLeave && late < d!.late - 1
+    const getIn = makesUp
+      ? (lateArr ? `but it should make up some time, getting into ${to} ${minutes(late)} late, at ${t12(exp)}` : `but it should make up the time, getting into ${to} ${early ? 'a little early' : 'as planned'}, at ${t12(exp)}`)
+      : lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${get} into ${to} ${minutes(late)} late, at ${t12(exp)}` : `${get} ${into}`
     return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave}${lateLeave ? '' : ' and'} ${getIn}${on}.${why}` }
   }
 

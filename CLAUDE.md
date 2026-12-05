@@ -86,6 +86,11 @@ given its own branch). Before committing there, run
   Station Approach (Claude's reading, to check with John). Drafts: the station's line, "go through the subway" from
   the university entrance. The table rebuilt: only Bristol changes; Connections unchanged.
 - **Checked:** `npm run check` (check-exits 141), `tsc -b`, lint, build. Not checked in a browser (text only).
+- **John (same day):** platform 3 runs the whole length of the station, the subway halfway along it; 1 and 4 are bays at
+  either end of it (1 at the north end, by the station map); the north barriers are exit only too. Redrafted: no "right
+  by" for 1 and 4; "halfway along platform 3" for the subway; the university exit "at the end of the subway, beyond
+  platform 15" (the station map's note); Connections 1 to 4 "which means walking the length of platform 3", 1 and 4 to 3
+  "on the same level" (`pairs` in `links-overrides.json`). All drafts. Checks: check-exits 143; `tsc -b`, lint, build.
 
 ### December 5th 2026: the three views, and John's changes from testing them, merged; live (branch `claude/trusting-dirac-uofrml`, merged the same day; Claude Code)
 

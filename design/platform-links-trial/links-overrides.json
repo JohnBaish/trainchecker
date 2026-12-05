@@ -334,5 +334,6 @@
     "which means walking round through the concourse"
    ]
   ]
- }
+ },
+ "BRI": {"_who": "John, December 5th 2026: platform 3 runs the whole length of the station; 1 and 4 are bays at either end of it, so 1 and 4 are a walk apart, not just across the platform.", "pairs": [[["1"], ["4"], "which means walking the length of platform 3"], [["4"], ["1"], "which means walking the length of platform 3"], [["1"], ["3"], "on the same level"], [["3"], ["1"], "on the same level"], [["3"], ["4"], "on the same level"], [["4"], ["3"], "on the same level"]]}
 }

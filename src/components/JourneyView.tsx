@@ -97,6 +97,14 @@ export function useDirs(crs: string): Dirs | null {
   return e ? (pl: string) => toPlatform(e, pl, got!.l[crs], got!.f[crs]) : null
 }
 
+/** The directions only when at least one platform on the board has a guide, so "Tap a platform…" isn't offered over
+ *  badges that do nothing (John, December 5th 2026: Manchester Airport, whose map names its platforms "1a", "1b"…). */
+function guided(dirs: Dirs | null, pic: ListPicture | null | undefined): Dirs | null {
+  if (!dirs || !pic) return null
+  const pls = pic.one ? [pic.one] : pic.rows.map((r) => r.platform).filter((x): x is string => !!x)
+  return pls.some((pl) => dirs(pl)) ? dirs : null
+}
+
 /** Where the boards' directions are for: the station they're at, for the Share (mock-up, November 25th 2026). */
 export type At = { station: string; hash: string; taken: string }
 
@@ -266,7 +274,7 @@ function Trains({ n, share }: { n: NextFour; share?: ListPicture | null }) {
 function FirstPanel({ a }: { a: Analysis }) {
   const f = firstPanel(a)
   const pic = f.picture
-  const dirs = useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : '')
+  const dirs = guided(useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : ''), pic)
   const k = pic?.rows.length ?? 0
   return (
     <section className="card sec">
@@ -292,7 +300,7 @@ function FirstPanel({ a }: { a: Analysis }) {
 function LaterPanel({ a }: { a: Analysis }) {
   const l = laterPanel(a)
   const pic = l.picture
-  const dirs = useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : '')
+  const dirs = guided(useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : ''), pic)
   return (
     <section className="card sec">
       <h3>{l.heading}</h3>

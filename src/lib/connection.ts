@@ -366,15 +366,15 @@ export function answer(o: Asked): Answer {
 export const PLAN_AHEAD = 150
 /** The list under hour headings (draft): "On their way", then "6.24 to 7.24pm", "7.24 to 8.24pm",
  *  "8.24 to 8.54pm", each with the trains leaving in it. */
-export function byHour<T>(now: string, items: T[], train: (x: T) => { std: string; etd: string | null; unknown?: boolean }): { head: string; items: T[] }[] {
+export function byHour<T>(now: string, items: T[], train: (x: T) => { std: string; etd: string | null; unknown?: boolean }, ahead = PLAN_AHEAD): { head: string; items: T[] }[] {
   const leavesAt = (x: T) => { const t = train(x); return isTime(t.etd) ? t.etd : t.std }
   const left = (x: T) => { const t = train(x); return !t.unknown && t.etd !== 'Delayed' && diff(now, leavesAt(x)) < 0 }
   const plus = (m: number) => { const [h, mi] = now.split(':').map(Number); const t = (h * 60 + mi + m) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
   const out: { head: string; items: T[] }[] = []
   const gone = items.filter(left)
   if (gone.length) out.push({ head: gone.length === 1 ? 'On its way' : 'On their way', items: gone })
-  for (let f = 0; f < PLAN_AHEAD; f += 60) {
-    const t = Math.min(f + 60, PLAN_AHEAD)
+  for (let f = 0; f < ahead; f += 60) {
+    const t = Math.min(f + 60, ahead)
     const these = items.filter((x) => !left(x) && (() => { const m = diff(now, train(x).std); return f === 0 ? m < t : m >= f && m < t })())
     if (these.length) out.push({ head: rangeSay(t12(plus(f)), t12(plus(t))), items: these })
   }

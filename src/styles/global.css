@@ -407,8 +407,8 @@ details.trains-fold { margin-top: var(--space-3); }
 }
 
 /* Connections: the trains under hour headings (November 29th 2026, draft). */
-.connect .chour { margin: var(--space-4) 0 var(--space-2); font-weight: 600; }
-.connect .chour:first-of-type { margin-top: var(--space-2); }
+.connect .chour, .mt-ask .chour { margin: var(--space-4) 0 var(--space-2); font-weight: 600; }
+.connect .chour:first-of-type, .mt-ask .chour:first-of-type { margin-top: var(--space-2); }
 /* Arrival times at B in both panels (John, November 29th 2026, option C): under the leaving time, not bold;
    in the late colour (not bold) when five or more minutes behind. */
 .bhead.arr-C, .brow.arr-C { grid-template-columns: 9.6rem 1fr auto; }

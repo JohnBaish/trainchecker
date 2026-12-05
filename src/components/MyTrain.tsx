@@ -5,9 +5,9 @@
 // Reuses the follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { diff, type Analysis } from '../lib/analyse.ts'
-import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
+import { byHour, mineOf, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
-import { AFTER_ARRIVAL, bigTime, closedLine, leaveLine, noneToChoose } from '../lib/myTrain.ts'
+import { AFTER_ARRIVAL, MY_TRAIN_AHEAD, bigTime, closedLine, leaveLine, noneToChoose } from '../lib/myTrain.ts'
 import { placeName } from '../lib/passesNear.ts'
 import { kindOf, num, t12, verdict } from '../lib/sentences.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
@@ -47,10 +47,12 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) && diff(a.now, t) <= 180 })
         .sort((x, y) => diff(y.m.exp ?? y.s.sta!, x.m.exp ?? x.s.sta!))
     }
-    return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
+    // Every train on its way, and every one leaving in the next three hours: people plan ahead (John, December 5th 2026;
+    // Exits and Message home show only the next four to leave).
+    return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= MY_TRAIN_AHEAD).map((s) => ({ s, m: mineOf(s) }))
       .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) : s.rel >= -120))
   }, [a, meet, mineId])
-  const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now, meet])
+  const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only, meet])
   const pick = all.find(({ m }) => m.id === mineId)
   // The chosen train stays in the list until 30 minutes after it gets in; after that, or once it's gone from the boards,
   // it's forgotten (John, December 4th 2026).
@@ -102,7 +104,17 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         }} />}
         {found.length > 0 && <div className="cmines">{found.map(row)}</div>}
         {found.length > 0 && rest.length > 0 && <p className="small muted cor">Or choose another</p>}
-        <div className="cmines">{rest.map(row)}</div>
+        {(() => {
+          // Under hour headings, as Connections, when there's more than one group to tell apart.
+          const groups = meet || only ? [] : byHour(a.now, rest, ({ s }) => s, MY_TRAIN_AHEAD)
+          if (groups.length < 2) return <div className="cmines">{rest.map(row)}</div>
+          return groups.map((g) => (
+            <Fragment key={g.head}>
+              <p className="small muted chour">{g.head}</p>
+              <div className="cmines">{g.items.map(row)}</div>
+            </Fragment>
+          ))
+        })()}
       </section>
     )
     return <>{top}{ask}{meet && <Arrivals a={a} title="Arrivals board" />}<QuoteCard /></>

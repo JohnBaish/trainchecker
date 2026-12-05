@@ -32,6 +32,8 @@ export function closedLine(how: 'buses' | 'none', from: string, to: string): str
 export type Kept = { view: 'train' | 'track'; id: string; chosen: number }
 export const KEEP_HOURS = 4
 export const AFTER_ARRIVAL = 30
+/** How far ahead My train's list goes, in minutes (John, December 5th 2026). */
+export const MY_TRAIN_AHEAD = 180
 const KEY = 'trainchecker.mytrain'
 
 /** Whether a kept train is still wanted: `now` and `chosen` in milliseconds; `inFor` minutes since it got in (null: not in). */

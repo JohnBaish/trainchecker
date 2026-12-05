@@ -65,5 +65,17 @@ eq('a spoilt store is ignored', keptFor('#RDG-PAD', t0), null)
 store.set('trainchecker.mytrain', JSON.stringify({ '#RDG-PAD': { view: 'route', id: 'x', chosen: t0 } }))
 eq('a store with the wrong shape is ignored', keptFor('#RDG-PAD', t0), null)
 
+// The big times and the leaving line (John, December 5th 2026).
+{
+  const { bigTime, leaveLine } = await import('../src/lib/myTrain.ts')
+  eq('big time: "am" dropped under "The 7.52am …"', bigTime('08:48', '07:52'), '8.48')
+  eq('big time: kept across midday', bigTime('12:10', '11:40'), '12.10pm')
+  eq('big time: kept on the hour', bigTime('09:00', '07:52'), '9am')
+  eq('leaving: on time', leaveLine({ std: '07:52', etd: 'On time' }), { exp: '07:52', status: 'On time' })
+  eq('leaving: late', leaveLine({ std: '07:52', etd: '07:58' }), { exp: '07:58', status: 'Six minutes late' })
+  eq('leaving: a minute counts as on time', leaveLine({ std: '07:52', etd: '07:53' }), { exp: '07:53', status: 'On time' })
+  eq('leaving: delayed', leaveLine({ std: '07:52', etd: 'Delayed' }), { exp: null, status: 'Delayed, no new time yet' })
+}
+
 console.log(`check-views: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

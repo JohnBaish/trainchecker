@@ -448,6 +448,9 @@ details.trains-fold { margin-top: var(--space-3); }
 .mt-main.one { grid-template-columns: 1fr; }
 .mt-r { text-align: right; }
 .mt-main .mt-status { grid-column: 1 / -1; }
+.mt-dep { padding-bottom: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--b-rule); }
+.mt-dep .mt-status { color: #c5d6a3; }
+.mt-dep .mt-status.off { color: #f2a573; }
 .mt-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-dim); font-weight: 600; }
 .mt-time { font-family: var(--font-heading); font-size: 64px; line-height: 1; margin-top: 6px; color: var(--b-amber); letter-spacing: -0.01em; }
 .mt-status { margin-top: 8px; font-weight: 700; color: var(--b-tone); font-size: 16px; }

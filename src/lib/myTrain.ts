@@ -1,6 +1,7 @@
 // "My train" and "Tracking someone's train" (John, December 4th 2026; design/my-train/README.md): what they say when
 // there's no train to choose, and remembering the train chosen on this device.
-import type { Analysis } from './analyse.ts'
+import { diff, type Analysis } from './analyse.ts'
+import { num, t12 } from './sentences.ts'
 
 export type View = 'route' | 'train' | 'track'
 
@@ -68,4 +69,23 @@ export function forget(journey: string) {
   if (!(journey in v)) return
   delete v[journey]
   save(v)
+}
+
+/** The big times in the panel drop "am" or "pm" when the train's name above already says it (John, December 5th 2026):
+ *  "8.48" under "The 7.52am from Reading". Kept when it changes ("12.10pm" under "The 11.40am …") and on the hour ("9pm"). */
+export function bigTime(t: string, named: string): string {
+  const said = t12(t), ref = t12(named)
+  const half = (x: string) => x.match(/(am|pm)$/)?.[1]
+  return said.includes('.') && half(said) && half(said) === half(ref) ? said.slice(0, -2) : said
+}
+
+/** Under "Expected to leave Reading", before the train has gone (John, December 5th 2026), as the arrival's line. */
+export function leaveLine(s: { std: string; etd: string | null; cancelled?: boolean }): { exp: string | null; status: string } {
+  if (s.cancelled) return { exp: null, status: 'Cancelled' }
+  if (s.etd === 'Delayed') return { exp: null, status: 'Delayed, no new time yet' }
+  if (s.etd && /^\d\d:\d\d$/.test(s.etd)) {
+    const late = diff(s.std, s.etd)
+    if (late >= 2) return { exp: s.etd, status: `${num(late)} ${late === 1 ? 'minute' : 'minutes'} late`.replace(/^./, (c) => c.toUpperCase()) }
+  }
+  return { exp: s.etd && /^\d\d:\d\d$/.test(s.etd) ? s.etd : s.std, status: 'On time' }
 }

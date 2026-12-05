@@ -7,7 +7,7 @@ import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { diff, type Analysis } from '../lib/analyse.ts'
 import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
-import { AFTER_ARRIVAL, closedLine, noneToChoose } from '../lib/myTrain.ts'
+import { AFTER_ARRIVAL, bigTime, closedLine, leaveLine, noneToChoose } from '../lib/myTrain.ts'
 import { placeName } from '../lib/passesNear.ts'
 import { kindOf, num, t12, verdict } from '../lib/sentences.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
@@ -126,6 +126,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   const factFrom = f.state === 'onway' ? (passed >= 0 ? calls[passed][0] : a.fromCrs) : a.fromCrs
   const factStops = calls.slice(passed + 1).map((c) => c[0])
 
+  const dep = f.state === 'waiting' || f.state === 'delayed' ? leaveLine(s) : null
   const head = (
     <section className={`mt-board tone-${f.tone}`} aria-label="My train">
       <div className="mt-top">
@@ -134,10 +135,19 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       </div>
       <p className="mt-name">The {t12(s.std)} from {a.from}{kind(s) && <span> · {kind(s)}</span>}</p>
       {/* The labels on one line, the time and the platform on the next, lined up (John, December 4th 2026). */}
+      {/* Before it leaves, where and when it leaves too, so the arrival platform isn't mistaken for the one to go to
+          (John, December 5th 2026). */}
+      {dep && <div className="mt-main mt-dep">
+        <span className="mt-label">Expected to leave {a.from}</span>
+        <span className="mt-label mt-r">Platform</span>
+        <span className="mt-time">{dep.exp ? bigTime(dep.exp, s.std) : '?'}</span>
+        <span className={s.platform ? 'mt-platnum' : 'mt-platnum none'}>{s.platform ?? 'not yet'}</span>
+        <span className={`mt-status${dep.status === 'On time' ? '' : ' off'}`}>{dep.status}</span>
+      </div>}
       <div className={`mt-main${l && (l.platform || l.noPlat) ? '' : ' one'}`}>
         <span className="mt-label">{l?.arrived ? 'Got into' : 'Expected into'} {a.to}</span>
         {l && (l.platform || l.noPlat) && <span className="mt-label mt-r">Platform</span>}
-        <span className="mt-time">{l?.exp ? t12(l.exp) : '?'}</span>
+        <span className="mt-time">{l?.exp ? bigTime(l.exp, s.std) : '?'}</span>
         {l && (l.platform || l.noPlat) && <span className={l.platform ? 'mt-platnum' : 'mt-platnum none'}>{l.platform ?? 'not yet'}</span>}
         {status && <span className="mt-status">{status}</span>}
       </div>

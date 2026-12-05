@@ -112,6 +112,11 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     return { heading, line, tone, state: 'arrived', text: `${name} from ${from} got into ${to}${lateArr ? ` ${minutes(late)} late,` : ''} at ${t12(exp!)}${on}.` }
   }
 
+  // National Rail's reason for a delay, when it gives one in its usual wording ("This train has been delayed by …"), and only
+  // while the train is late: "because of …" before it leaves, "The delay is due to …" once it's on its way (John, December
+  // 5th 2026).
+  const delayWhy = (() => { const w = reasonText(src.reason); return w && w !== src.reason ? w : null })()
+
   // How it left A: on time, late (and when), or not known; "Delayed" with no time given yet.
   const etd = (dep ?? arr)!.etd
   const d = etd === 'On time' ? { late: 0, at: l.std } : isTime(etd) ? { late: diff(l.std, etd), at: etd } : null
@@ -123,12 +128,14 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
   if (!left) {
     // Draft: not left yet (John agreed planning messages carry the link too).
     if (etd === 'Delayed' || !exp) {
-      return { heading, line, tone: 'mixed', state: 'delayed', text: `${name} from ${from} to ${to} is delayed, with no new time given yet. It was due to leave ${from} at ${t12(l.std)} and get into ${to} at ${t12(sta)}.` }
+      return { heading, line, tone: 'mixed', state: 'delayed', text: `${name} from ${from} to ${to} is delayed, with no new time given yet${delayWhy ? `, because of ${delayWhy}` : ''}. It was due to leave ${from} at ${t12(l.std)} and get into ${to} at ${t12(sta)}.` }
     }
-    const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)},` : 'leave on time'
-    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm".
-    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `get into ${to} ${minutes(late)} late, at ${t12(exp)}` : `get ${into}`
-    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave} and ${getIn}${on}.` }
+    const why = d && d.late >= ON_TIME && delayWhy ? delayWhy : null
+    const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)}${why ? `, because of ${why}` : ''},` : 'leave on time'
+    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm". With the
+    // reason in between, "getting into" (John, December 5th 2026).
+    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${why ? 'getting' : 'get'} into ${to} ${minutes(late)} late, at ${t12(exp)}` : `${why ? 'getting' : 'get'} ${into}`
+    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave}${why ? '' : ' and'} ${getIn}${on}.` }
   }
 
   // Where it is: between the last stop passed and the next; nothing between A and B with no stop between.
@@ -136,7 +143,8 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
   const next = passed + 1 < calls.length ? placeName(calls[passed + 1][0]) : to
   const where = calls.length ? `, now between ${prev} and ${next}` : ''
   const first = `${name} from ${from} to ${to} is on its way${where}.`
-  if (!exp) return { heading, line, tone, state: 'onway', text: `${first} It’s delayed, with no new time given yet. It was due ${into}.` }
+  const dueTo = delayWhy ? ` The delay is due to ${delayWhy}.` : ''
+  if (!exp) return { heading, line, tone, state: 'onway', text: `${first} It’s delayed, with no new time given yet. It was due ${into}.${dueTo}` }
 
   const cur = `currently expected ${into}${on}`
   let rest: string
@@ -160,7 +168,8 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     else if (late < d.late) rest = `${leftLate} but it’s made up some time, and it’s now running ${minutes(late)} late, ${cur}.` // 5
     else rest = `${leftLate} and it’s now running ${minutes(late)} late, ${cur}.` // 7
   }
-  return { heading, line, tone, state: 'onway', text: `${first} ${rest}` }
+  // Only while it's running late: not once it's made up the time.
+  return { heading, line, tone, state: 'onway', text: `${first} ${rest}${lateArr ? dueTo : ''}` }
 }
 
 /** The time of the check, for the page: "6.24pm". */

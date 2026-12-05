@@ -79,7 +79,7 @@ export const placeName = (code: string) => nameOf(code).replace(/\s*\([^)]*\)/g,
 
 /** "Between Southall and Hayes & Harlington, your train passes…" (John, November 23rd 2026), the
  *  stations in the order the train meets them. Only for a fact that starts "Your train" (the
- *  others already say where they are: "Mortimer station, at one end of this stretch…", "While
+ *  others already say where they are: "Mortimer station, on this stretch…", "While
  *  your train is in Box Tunnel…", the boundaries' own "Between…"), and not when the stretch is the
  *  whole journey, where it would only repeat the journey. */
 export function withPlace(text: string, leg: Leg, journey: { from: string; to: string }): string {

@@ -82,6 +82,8 @@ reads), not the downloads, which take minutes now. Bigger batches risk weaker ch
    `distanceM` and `side` from the candidates (the side is for `a` to `b`: write the item's `a` and `b`
    in the same order as the stretch, or swap the side). `kind` is `near`, `crosses`, `boundary` or
    `station`; `side` is null for the last three, and a boundary has `textReverse` for the other way.
+   A station item says "Mortimer station, on this stretch, …", not "at one end of this stretch" (John,
+   December 5th 2026).
 6. Save the batch's items as a list in `batches/NN/items.json`, then
    `python3 -I design/passes-near/to_network.py design/passes-near/batches/NN/items.json`.
 7. Run `python3 -I design/passes-near/check.py` and fix everything it lists (warnings: look, and fix if

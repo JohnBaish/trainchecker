@@ -91,6 +91,9 @@ given its own branch). Before committing there, run
   by" for 1 and 4; "halfway along platform 3" for the subway; the university exit "at the end of the subway, beyond
   platform 15" (the station map's note); Connections 1 to 4 "which means walking the length of platform 3", 1 and 4 to 3
   "on the same level" (`pairs` in `links-overrides.json`). All drafts. Checks: check-exits 143; `tsc -b`, lint, build.
+- **John (same day):** no names for the two ends (nothing distinctive; he'll check); the subway and the main exit are close
+  together, so "halfway along" and "runs the length" dropped (they were only to describe it to Claude); "the main Station
+  Approach" entrance and exit; Connections' wording ideal. Redrafted to match; checks: check-exits 143.
 
 ### December 5th 2026: the three views, and John's changes from testing them, merged; live (branch `claude/trusting-dirac-uofrml`, merged the same day; Claude Code)
 

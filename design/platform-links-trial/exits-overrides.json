@@ -585,28 +585,28 @@
   }
  },
  "BRI": {
-  "_who": "John, December 5th 2026: two entrances, Station Approach (by platform 3) and the university entrance, which leads straight into the subway, so its way in isn't by a platform. Queen Anne Gate is exit only, at peak times, and very close to Station Approach: not mentioned. The map's north entrance on Station Approach is also exit only, at peak times, and very close: not mentioned either. Platform 3 runs the whole length of the station, with the subway halfway along; platforms 1 and 4 are bays at either end of it (1 at the north end, by the station map).",
+  "_who": "John, December 5th 2026: two entrances, Station Approach (by platform 3) and the university entrance, which leads straight into the subway, so its way in isn't by a platform. Queen Anne Gate is exit only, at peak times, and very close to Station Approach: not mentioned. The map's north entrance on Station Approach is also exit only, at peak times, and very close: not mentioned either. \"The main Station Approach\" entrance and exit (John). Platform 3 runs the whole length of the station, with the subway halfway along, close to the main exit (not worth saying, John); platforms 1 and 4 are bays at either end of it (1 at the north end, by the station map).",
   "reading": {
    "_why": "John, December 5th 2026 (above).",
-   "exits": [{"name": "Station Approach", "by": ["3", "1", "4"]}, {"name": "the university exit", "by": [], "into_subway": 1}],
+   "exits": [{"name": "the main Station Approach exit", "by": ["3", "1", "4"]}, {"name": "the university exit", "by": [], "into_subway": 1}],
    "platforms": {"1": [[0, "l"], [1, "s"]], "3": [[0, "l"], [1, "s"]], "4": [[0, "l"], [1, "s"]], "5": [[0, "s", "3"], [1, "s"]], "6": [[0, "s", "3"], [1, "s"]], "7": [[0, "s", "3"], [1, "s"]], "8": [[0, "s", "3"], [1, "s"]], "9": [[0, "s", "3"], [1, "s"]], "10": [[0, "s", "3"], [1, "s"]], "11": [[0, "s", "3"], [1, "s"]], "12": [[0, "s", "3"], [1, "s"]], "13": [[0, "s", "3"], [1, "s"]], "15": [[0, "s", "3"], [1, "s"]]},
    "kind": "by"
   },
-  "line": "At Bristol Temple Meads, the main exit is on Station Approach, off platform 3, and the university exit is at the end of the subway, beyond platform 15.",
+  "line": "At Bristol Temple Meads, the main Station Approach exit is on platform 3, and the university exit is at the end of the subway, beyond platform 15.",
   "say": {
-   "1": "It’s a bay at one end of platform 3. Walk onto platform 3 and along it to the exit to Station Approach, or to the subway halfway along it for the university exit.",
-   "3": "The exit to Station Approach is along the platform, or you can go down to the subway, halfway along, for the university exit.",
-   "4": "It’s a bay at the other end of platform 3. Walk onto platform 3 and along it to the exit to Station Approach, or to the subway halfway along it for the university exit.",
-   "5": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "6": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "7": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "8": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "9": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "10": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "11": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "12": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "13": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15.",
-   "15": "Go down to the subway, where you can turn either way: to Station Approach, coming up halfway along platform 3, or to the university exit at the end of the subway, beyond platform 15."
+   "1": "It’s a bay at one end of platform 3. Walk onto platform 3 and along it to the main Station Approach exit, or to the subway close by it for the university exit.",
+   "3": "Walk along the platform to the main Station Approach exit, or go down to the subway close by it for the university exit.",
+   "4": "It’s a bay at the other end of platform 3. Walk onto platform 3 and along it to the main Station Approach exit, or to the subway close by it for the university exit.",
+   "5": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "6": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "7": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "8": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "9": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "10": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "11": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "12": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "13": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15.",
+   "15": "Go down to the subway, where you can turn either way: up to platform 3 for the main Station Approach exit, which is close by, or to the university exit at the end of the subway, beyond platform 15."
   }
  }
 }

@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Next: John testing the three views on branch `claude/trusting-dirac-uofrml` (log, December 4th 2026). Before that: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. Next: the three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -76,7 +76,29 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### December 4th 2026: the journey's three views built, for John to test (branch `claude/trusting-dirac-uofrml`, not merged; Claude Code)
+### December 5th 2026: the three views, and John's changes from testing them, merged; live (branch `claude/trusting-dirac-uofrml`, merged the same day; Claude Code)
+
+- **John (iPhone and computer, the preview):** "both platform 7B" for two trains on one platform (`windows.ts`);
+  Connections forgets its answer when the station box is cleared or changed; My train shows "Expected to leave Reading"
+  with A's platform above the arrival until the train goes, and the big times drop "am"/"pm" when the name above says it
+  (`bigTime()`, `leaveLine()` in `myTrain.ts`); "on this stretch" instead of "at one end of this stretch" in 46 station
+  facts (`design/passes-near/`, `to_site.py` run); National Rail's reason for a delay as "The delay is due to …" at the
+  end, "getting into" after a late departure (no comma before "at" there), "but it should make up some time" before it
+  leaves too (`follow.ts`, check-follow 37); My train's list every train on its way and every one leaving in the next
+  three hours, under hour headings (`MY_TRAIN_AHEAD`; Exits and Message home still the next four); "Leaving at Reading"
+  for the way-out section.
+- **Found from his Manchester Airport report:** "Tap a platform" was offered where no platform had a guide (now only when
+  one has); and the map names the halves of a platform "1a", "1b", "8w" or joins them "2/3" at 27 stations (Sheffield,
+  New Street, Leeds, Nottingham, Edinburgh…), so the boards' numbers found nothing. `design/platform-links-trial/
+  merge_halves.py` merges them in `exits.json` and `platform-links.json` (run after any rebuild; check-exits fails if any
+  are left); `platKey()`/`waysAt()` in `exits.ts` find New Street's "5A"/"5B" for a board's "5". 984 answers change, all
+  in `design/platform-directions/halves-merged.md`. John: "sounds sensible"; he doesn't know those stations.
+- **Checked:** all 12 check scripts, `tsc -b`, lint (the one known warning), build; browser checks on saved boards for
+  each change (`design/my-train/leave.mjs`, `list.mjs`, `design/previews/connection/clear-box.mjs`). Not checked: a real
+  phone's keyboard and share sheet, live delays with reasons.
+- **John:** "it looks great … merge the whole branch to Main". Merged.
+
+### December 4th 2026: the journey's three views built, for John to test (branch `claude/trusting-dirac-uofrml`, merged December 5th 2026; Claude Code)
 
 - **John:** after the mock-ups, B (a switch under the journey: "All trains", "My train", "Tracking someone's train"),
   the dark station-display panel, the wording listed and agreed, the three situations (no direct train, the last train

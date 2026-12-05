@@ -81,6 +81,11 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
     if (c !== dest) { setResult({ s: 'idle' }); setChosen(null) }
     setDest(c)
   }
+  // Clearing the box, or typing another station, takes the old answer away (John, December 5th 2026).
+  const change = (v: string) => {
+    setText(v); setError(null)
+    if (dest && resolve(v) !== dest) { setDest(null); setResult({ s: 'idle' }); setChosen(null) }
+  }
   const ans = result.s === 'ok' && mine && dest === result.d.to
     ? answer({ now: clock(result.d.taken), from: a.from, at: a.to, to: result.d.toName, mine, arrPlatform: result.d.arrPlatform, trains: result.d.trains, chosen, links: links?.[a.toCrs] ?? null })
     : null
@@ -156,7 +161,7 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
       <div className="cstep">
         <p className="cq">Where are you going next from {a.to}?</p>
         <div className="cpick">
-          <StationBox label={`From ${a.to} to`} value={text} onChange={(v) => { setText(v); setError(null) }} error={error} go={go} prefer={places} />
+          <StationBox label={`From ${a.to} to`} value={text} onChange={change} error={error} go={go} prefer={places} />
           <button type="button" className="btn btn-primary" onClick={go}>Next</button>
         </div>
       </div>
@@ -171,7 +176,7 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
       <div className="cstep">
         <p className="cq">Where are you going next?</p>
         <div className="cpick">
-          <StationBox label={`From ${a.to} to`} value={text} onChange={(v) => { setText(v); setError(null) }} error={error} go={go} prefer={places} />
+          <StationBox label={`From ${a.to} to`} value={text} onChange={change} error={error} go={go} prefer={places} />
           <button type="button" className="btn btn-primary" onClick={go}>Next</button>
         </div>
       </div>

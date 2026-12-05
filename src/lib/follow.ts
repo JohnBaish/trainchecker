@@ -131,7 +131,8 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     }
     const why = d && d.late >= ON_TIME && delayWhy ? ` The delay is due to ${delayWhy}.` : ''
     const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)},` : 'leave on time'
-    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late at 7.07pm" (no comma: John, December 5th 2026).
+    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm". After "…late, at
+    // 8.05am, getting into", no comma before "at", as there's one already (John, December 5th 2026).
     // After a late departure, "getting into" (as Message home); after "leave on time", "and get into" (John, December 5th 2026).
     const lateLeave = !!d && d.late >= ON_TIME
     const get = lateLeave ? 'getting' : 'get'
@@ -140,7 +141,7 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     const makesUp = lateLeave && late < d!.late - 1
     const getIn = makesUp
       ? (lateArr ? `but it should make up some time, getting into ${to} ${minutes(late)} late at ${t12(exp)}` : `but it should make up the time, getting into ${to} ${early ? 'a little early' : 'as planned'} at ${t12(exp)}`)
-      : lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${get} into ${to} ${minutes(late)} late at ${t12(exp)}` : `${get} ${into}`
+      : lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${get} into ${to} ${minutes(late)} late${lateLeave ? '' : ','} at ${t12(exp)}` : `${get} ${into}`
     return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave}${lateLeave ? '' : ' and'} ${getIn}${on}.${why}` }
   }
 

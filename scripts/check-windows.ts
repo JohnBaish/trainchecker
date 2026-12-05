@@ -73,6 +73,12 @@ eq('later: one kind, trains running', laterPanel(bth).lines[0], 'There are about
 eq('later: a group under one an hour, all totals (John)', laterPanel(eusMkc).lines[0], "There's one fast train and nine slower ones.")
 eq('later: platforms already announced', laterPanel(rdgPad).platLine, 'Platforms have already been announced for 11 of these: from platforms 10, 11 and 13.')
 eq('later: all on one platform', laterPanel(bth).platLine, 'Platforms have already been announced for all of these: platform 1.')
+{ // Two of three announced, both on one platform: "both", not "all" (John, December 5th 2026)
+  const two = A('20261117-1824-BTH-BRI.json'); let n = 0
+  for (const t of two.ahead) if (t.platform && !t.cancelled) { if (n >= 2) t.platform = null; n++ }
+  const pl = firstPanel(two).platLine
+  eq('two of these on one platform: "both"', pl?.endsWith(': both platform 1.') ?? false, true)
+}
 eq('stretched: heading, no opening sentence (John)', [firstPanel(kgxYrk).heading, firstPanel(kgxYrk).lines], ['The next three trains', ["They're all expected to be on time."]])
 eq('stretched: "Later"', laterPanel(kgxYrk).lines[0], 'There are two more trains in the next four hours.')
 eq('stretched, nothing later', [firstPanel(tvp).heading, laterPanel(tvp).lines[0]], ['The next three trains', 'There are no more direct trains from Tiverton Parkway to London Paddington in the next four hours.'])

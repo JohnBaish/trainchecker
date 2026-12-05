@@ -113,7 +113,7 @@ function platformsLine(l: Analysis, already: string): string | null {
   const top = [...counts].sort((x, y) => y[1] - x[1])
   const and = (xs: string[]) => xs.join(', ').replace(/, ([^,]*)$/, ' and $1')
   const which = k === running.length ? (k === 1 ? 'this one' : k === 2 ? 'both of these' : 'all of these') : k === 1 ? 'one of these' : `${num(k)} of these`
-  const where = top.length === 1 ? (k === 1 || k === running.length ? `platform ${top[0][0]}` : `all platform ${top[0][0]}`)
+  const where = top.length === 1 ? (k === 1 || k === running.length ? `platform ${top[0][0]}` : `${k === 2 ? 'both' : 'all'} platform ${top[0][0]}`)
     : k >= 3 && top[0][1] * 2 > k ? `mostly platform ${top[0][0]}`
     : `from platforms ${and(top.slice(0, 3).map((x) => x[0]).sort((x, y) => parseInt(x) - parseInt(y) || x.localeCompare(y)))}`
   return `${Cap(k === 1 ? 'A platform has' : 'Platforms have')}${already} been announced for ${which}: ${where}.`

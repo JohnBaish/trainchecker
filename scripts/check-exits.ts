@@ -133,7 +133,7 @@ eq('Newbury: exits by 1 and 2', stationLine('Newbury', T.NBY), 'At Newbury, ther
 eq('Tonbridge: an exit by 3', stationLine('Tonbridge', T.TON), 'At Tonbridge, there’s an exit by platform 3.')
 eq('Theale: two exits by 3', stationLine('Theale', T.THE), 'At Theale, there are two exits by platform 3.')
 eq('Kings Cross: the rest off the concourse', stationLine('London Kings Cross', T.KGX), 'At London Kings Cross, there’s an exit by platform 9, and others off the concourse.')
-eq('Edinburgh: not "up above" when some are on the level', stationLine('Edinburgh', T.EDB), 'At Edinburgh, there are exits by platforms 8w, 13 and 17.')
+eq('Edinburgh: not "up above" when some are on the level', stationLine('Edinburgh', T.EDB), 'At Edinburgh, there are exits by platforms 8, 13 and 17.')
 const untrue = Object.entries(T).filter(([, e]) => e.x.some((x) => x[1].length)
   && /aren’t on the platforms|isn’t on the platforms|every platform reaches|up above the platforms|down below the platforms/.test(stationLine('X', e))).map(([c]) => c)
 eq('no station with an exit by a platform says a catch-all', untrue, [])
@@ -252,5 +252,17 @@ eq('shared: two platforms', sharedPlatform(['2', '3']), null)
 eq('shared: 10 and 10A are different platforms', sharedPlatform(['10', '10A']), null)
 eq('shared: the way out from Reading 4, without "Your train is due"', platformWayOut(T.RDG, '4'), trainLine(T.RDG, '4', false).replace('Your train is due into platform 4. ', ''))
 eq('shared: every station and platform reads as a sentence', Object.entries(T).flatMap(([c, e]) => Object.keys(e.p).map((p) => [c, p, platformWayOut(e, p)])).filter(([, , w]) => !/^[A-Z“].*[.!]$/.test(w) || /Your train/.test(w)).slice(0, 5), [])
+// The map's halves of a platform merged into the platform the boards name (John, December 5th 2026;
+// design/platform-links-trial/merge_halves.py): no "1a", "8w" or "2/3" left in either table, and a board's "1" finds them.
+{
+  const L = links as unknown as Record<string, { g: string[][][] }>, F = fixes as unknown as Record<string, never>
+  const odd = (p: string) => /\d[a-z]|\/|\band\b/.test(p)
+  eq('halves: none left in the Exits table', Object.entries(T).flatMap(([c, e]) => [...Object.keys(e.p), ...e.x.flatMap((x) => x[1])].filter(odd).map((p) => `${c} ${p}`)).slice(0, 5), [])
+  eq('halves: none left in the platform links', Object.entries(L).flatMap(([c, v]) => v.g.flat(2).filter(odd).map((p) => `${c} ${p}`)).slice(0, 5), [])
+  eq('halves: Sheffield, Manchester Airport and Nottingham have guides for the boards\' numbers', [['SHF', '1'], ['SHF', '8'], ['MIA', '1'], ['MIA', '2'], ['NOT', '6']].map(([c, pl]) => !!toPlatform(T[c], pl, L[c] as never, F[c])), [true, true, true, true, true])
+  eq('halves: Edinburgh says platform 8, not 8w', stationLine('Edinburgh', T.EDB).includes('8w'), false)
+  eq('halves: a board\'s 5 at New Street finds 5A and 5B', trainLine(T.BHM, '5', false) !== trainLine(T.BHM, '99', false), true)
+}
+
 console.log(`check-exits: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

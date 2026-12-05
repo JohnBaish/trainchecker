@@ -21,3 +21,7 @@ either, `r` out of the station by road, `x` level crossing, `u` over or under (n
 John's own corrections (`design/platform-links-trial/links-overrides.json`: Reading's islands and its
 "bridge") are applied after each rebuild with `python3 -I design/platform-links-trial/apply_links_overrides.py
 src/data/platform-links.json`.
+
+After any rebuild, and after the corrections, the map's halves of a platform ("1a", "1b", "8w", "2/3") are merged
+into the platform the boards name (John, December 5th 2026): `cd design/platform-links-trial && python3 -I merge_halves.py
+../../src/data/exits.json ../../src/data/platform-links.json`. `npm run check` fails if any are left.

@@ -2,7 +2,7 @@
 // (data/exits.json, built for "Exits") read the other way round: from each entrance of A to the
 // platform a train leaves from. A line for each entrance (John); entrances with the same way are
 // joined into one line. Every sentence here is Claude's draft.
-import { hasTwin, twinTag, type StationExits, type Way } from './exits.ts'
+import { hasTwin, platKey, twinTag, waysAt, type StationExits, type Way } from './exits.ts'
 import { howToGet } from './platformLinks.ts'
 
 const and = (xs: string[], word = 'and') => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} ${word} ${xs[xs.length - 1]}` : xs[0] ?? '')
@@ -61,7 +61,7 @@ function fromNames(names: string[]): string {
 /** The way from platform P to each exit, as stored (a platform with a letter falls back to its
  *  number, as in Exits), plus an exit opening off P on the level where no route is stored. */
 function waysFor(e: StationExits, platform: string): Way[] {
-  const ws: Way[] = [...(e.p[platform] ?? e.p[platform.replace(/[A-Z]$/, '')] ?? [])]
+  const ws: Way[] = [...waysAt(e, platform)]
   e.x.forEach((x, i) => { if (x[1].includes(platform) && !ws.some((w) => w[0] === i)) ws.push([i, 'l', null]) })
   return ws
 }
@@ -110,7 +110,7 @@ export function toPlatform(e: StationExits, platform: string, links?: Links, fix
   const eo = new Set(e.eo ?? [])
   // Ways in doubt (dq, as in Exits): say only where the entrance is, not that it's "right by" this platform
   // (John, November 27th 2026). Drafts.
-  const doubt = e.dq?.[e.p[platform] ? platform : base(platform)] ?? []
+  const doubt = e.dq?.[platKey(e, platform)] ?? []
   const ways = waysFor(e, platform).filter((w) => !eo.has(w[0]) && !(w[1] === 'l' && doubt.includes(w[0])))
   const groups = new Map<string, number[]>()
   // Not one this answer already reaches another way (Bath Spa's rear entrances, by the subway), nor one with
@@ -197,8 +197,8 @@ export function toPlatform(e: StationExits, platform: string, links?: Links, fix
   if (level.length) {
     // An entrance by another platform more than 60 metres' walk away isn't "right by" this one: "a short walk
     // along", or over 120 metres "a walk along" (John, November 27th 2026; as in Exits).
-    const farM = e.far?.[e.p[platform] ? platform : platform.replace(/[A-Z]$/, '')]
-    const farI = farM ? (e.p[platform] ?? e.p[platform.replace(/[A-Z]$/, '')])?.[0]?.[0] : undefined
+    const farM = e.far?.[platKey(e, platform)]
+    const farI = farM ? waysAt(e, platform)[0]?.[0] : undefined
     const near = farI !== undefined && by.includes(farI) ? by.filter((i) => i !== farI) : by
     let farLine = ''
     if (farI !== undefined && near !== by) {
@@ -237,7 +237,7 @@ function fillWords(h: string, p: string, bridge: string): string | null {
  *  way that can't be worked out. */
 function how(w: Way, platform: string, bridge: string, e: StationExits, links?: Links, fix?: Fix): string | null {
   const [i, via, stored] = w
-  const added = !(e.p[platform] ?? e.p[base(platform)] ?? []).some((x) => x[0] === i)
+  const added = !waysAt(e, platform).some((x) => x[0] === i)
   if (via === 'b' || via === 's') {
     // "down": the platform the bridge or subway comes down by on the way out, so the first one
     // reached on the way in; left out where the entrance's own name already says it.

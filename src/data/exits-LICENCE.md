@@ -12,3 +12,7 @@ from download.openstreetmap.fr dated November 21st 2026) and
 `design/platform-links-trial/build_exits_table.py`, which joins it with the maps' readings
 (`design/platform-links-trial/exits-2026-11-22/maps-strict-*.json`). The format is described at
 the top of `build_exits_table.py`.
+
+After any rebuild, and after the corrections, the map's halves of a platform ("1a", "1b", "8w", "2/3") are merged
+into the platform the boards name (John, December 5th 2026): `cd design/platform-links-trial && python3 -I merge_halves.py
+../../src/data/exits.json ../../src/data/platform-links.json`. `npm run check` fails if any are left.

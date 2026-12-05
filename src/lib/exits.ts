@@ -41,6 +41,27 @@ export type ExitsTable = Record<string, StationExits>
 
 const numOf = (s: string) => parseInt(s.replace(/\D/g, ''), 10) || 999
 const byNum = (a: string, b: string) => numOf(a) - numOf(b) || a.localeCompare(b)
+/** The key a board's platform has in the table: itself, its number without a letter ("9B" as 9), or, where the table
+ *  only has the platform's halves ("5A" and "5B" at Birmingham New Street, for a board's "5"), the first of them
+ *  (John, December 5th 2026; the map's lower-case halves are merged in the data, design/platform-links-trial/merge_halves.py). */
+export function platKey(e: StationExits, label: string): string {
+  if (e.p[label]) return label
+  const b = label.replace(/[A-Z]$/, '')
+  if (e.p[b]) return b
+  return Object.keys(e.p).find((k) => k !== b && k.replace(/[A-Z]$/, '') === b) ?? label
+}
+/** The ways from a board's platform: as platKey, all the halves' ways together, one per exit, on the level first. */
+export function waysAt(e: StationExits, label: string): Way[] {
+  const b = label.replace(/[A-Z]$/, '')
+  if (e.p[label] || e.p[b]) return e.p[label] ?? e.p[b]
+  const best = new Map<number, Way>()
+  for (const k of Object.keys(e.p)) if (k !== b && k.replace(/[A-Z]$/, '') === b) for (const w of e.p[k]) {
+    const had = best.get(w[0])
+    if (!had || (w[1] === 'l' && had[1] !== 'l')) best.set(w[0], w)
+  }
+  return [...best.values()]
+}
+
 const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '')
 const plats = (ps: string[]) => (ps.length === 1 ? `platform ${ps[0]}` : `platforms ${and(ps)}`)
 
@@ -143,7 +164,7 @@ export const hasTwin = (e: StationExits, i: number, shown?: Set<number>) =>
 const target = (e: StationExits, i: number, shown?: Set<number>, asked?: string) => {
   const n = targetName(e, i, shown)
   if (!asked || n !== `the exit by platform ${asked}` && n !== `the exit nearest platform ${asked}`) return n
-  const ws = e.p[asked] ?? e.p[asked.replace(/[A-Z]$/, '')] ?? []
+  const ws = waysAt(e, asked)
   if (ws.some((w) => w[0] === i && (w[1] === 'b' || w[1] === 's'))) return 'the exit across the line'
   const k = shown?.size ?? 1
   return k === 1 ? 'the exit' : k === 2 ? 'the other exit' : 'another exit'
@@ -185,7 +206,7 @@ export function trainLine(e: StationExits, platform: string | null, ends: boolea
     const own = e.say[plain].replace(new RegExp(`(platform) ${plain}\\b`, 'gi'), `$1 ${platform}`)
     return own.startsWith('Your train') ? own : `${start} ${own}`
   }
-  let ways = (e.p[platform] ?? e.p[platform.replace(/[A-Z]$/, '')] ?? [])
+  let ways = waysAt(e, platform)
   // An exit that opens off this platform is right there, even where no route is stored (Southend
   // Airport: John, "the exit is by platform 1").
   if (!ways.length) {
@@ -193,7 +214,7 @@ export function trainLine(e: StationExits, platform: string | null, ends: boolea
     if (i >= 0) ways = [[i, 'l', null]]
   }
   // Ways in doubt (dq): only where the exit is, not the way to it (John, November 27th 2026). Drafts.
-  const doubt = e.dq?.[e.p[platform] ? platform : platform.replace(/[A-Z]$/, '')] ?? []
+  const doubt = e.dq?.[platKey(e, platform)] ?? []
   const trimmed = ways.length > 0 && doubt.length > 0
   if (doubt.length) ways = ways.filter((w) => !(w[1] === 'l' && doubt.includes(w[0])))
   // Not one with the same name as an exit this platform still reaches: the same road on the other side of
@@ -245,7 +266,7 @@ function trainLineFrom(e: StationExits, platform: string, ways: Way[], start: st
     const here = e.here?.[String(i)]
     // An exit by another platform more than 60 metres' walk away isn't "right there": "a short walk along", or
     // over 120 metres "a walk along" (John, November 27th 2026; the metres from the map data's paths).
-    const far = trimmed ? undefined : e.far?.[e.p[platform] ? platform : platform.replace(/[A-Z]$/, '')]
+    const far = trimmed ? undefined : e.far?.[platKey(e, platform)]
     // With a way in doubt taken out, the next exit's walk wasn't measured: where it is, not "right there"
     // (Inverness's 1: the city centre exit, by platform 2). Draft.
     if (trimmed && x[1].length && !x[1].includes(platform)) {

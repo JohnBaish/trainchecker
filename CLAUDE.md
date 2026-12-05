@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### December 5th 2026: Bristol Temple Meads in John's words (branch `claude/nifty-mccarthy-wovqzf`, not merged; Claude Code)
+### December 5th 2026: Bristol Temple Meads in John's words; live (branch `claude/nifty-mccarthy-wovqzf`, merged the same day; Claude Code)
 
 - **John:** Queen Anne Gate is exit only, at peak times, very close to Station Approach: don't mention it; the other
   entrance is "the university entrance", which leads straight into the subway, not by a platform.
@@ -94,6 +94,9 @@ given its own branch). Before committing there, run
 - **John (same day):** no names for the two ends (nothing distinctive; he'll check); the subway and the main exit are close
   together, so "halfway along" and "runs the length" dropped (they were only to describe it to Claude); "the main Station
   Approach" entrance and exit; Connections' wording ideal. Redrafted to match; checks: check-exits 143.
+- **John:** platform 4 also "at one end of platform 3" (not "the other end", which says nothing on its own); the
+  guide for 5 to 15 "From the main Station Approach entrance, go down from platform 3 to the subway and come up on
+  platform N." All the wording agreed; merged into `main` at his word. Checks, `tsc -b`, lint and build clean first.
 
 ### December 5th 2026: the three views, and John's changes from testing them, merged; live (branch `claude/trusting-dirac-uofrml`, merged the same day; Claude Code)
 

@@ -71,7 +71,7 @@ def from_osm(r, labels=None):
     return out
 
 
-def downs(hand, osm, groups):
+def downs(hand, osm, groups, straight=()):
     """A footbridge or subway's way down from the map data, for a station read from its map: the
     OpenStreetMap walk from the same platform, the same way, that comes down on the level with the
     exit's platforms (Reading: the bridge comes down by platform 7, level with 1 for Station Hill);
@@ -89,6 +89,8 @@ def downs(hand, osm, groups):
     for pl, rs in hand['p'].items():
         for r in rs:
             if r[1] not in 'bs' or r[2]:      # John's own reading says where already
+                continue
+            if r[0] in straight:              # an exit leading straight into the subway (Bristol's university exit)
                 continue
             by = hand['x'][r[0]][1]
             for i, d, how, down in osm['platforms'].get(pl, []):
@@ -207,7 +209,8 @@ def main():
                  'k': h['kind'], 'm': 1}
             if h.get('hours'):
                 e['h'] = h['hours']
-            downs(e, osm.get(crs), links.get(crs, {}).get('g', []))
+            downs(e, osm.get(crs), links.get(crs, {}).get('g', []),
+                  {k for k, x in enumerate(h['exits']) if x.get('into_subway')})
         else:
             e = from_osm(osm[crs], near.get(crs))
             if not e:

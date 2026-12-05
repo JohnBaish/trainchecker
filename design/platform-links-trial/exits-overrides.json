@@ -583,5 +583,15 @@
    "1": "Your train is due into platform 1. Walk along to the concourse for the main exit on Blackfriars Road, or go just round from the concourse for the parking on the park side. For the car park on the Morrisons side, go through the concourse and a little way along platform 2 to its side exit, through the ticket barriers.",
    "2": "Your train is due into platform 2. There’s a side exit to the car park on the Morrisons side, near the concourse end of the train. Or walk along to the concourse for the main exit on Blackfriars Road; the way out to the parking on the park side is just round from there."
   }
+ },
+ "BRI": {
+  "_who": "John, December 5th 2026: two entrances, Station Approach (by platform 3) and the university entrance, which leads straight into the subway, so its way in isn't by a platform. Queen Anne Gate is exit only, at peak times, and very close to Station Approach: not mentioned. The map's north entrance on Station Approach is taken as part of Station Approach (Claude's reading, to check with John).",
+  "reading": {
+   "_why": "John, December 5th 2026 (above).",
+   "exits": [{"name": "Station Approach", "by": ["3", "1", "4"]}, {"name": "the university exit", "by": [], "into_subway": 1}],
+   "platforms": {"1": [[0, "l"], [1, "s"]], "3": [[0, "l"], [1, "s"]], "4": [[0, "l"], [1, "s"]], "5": [[0, "s", "3"], [1, "s"]], "6": [[0, "s", "3"], [1, "s"]], "7": [[0, "s", "3"], [1, "s"]], "8": [[0, "s", "3"], [1, "s"]], "9": [[0, "s", "3"], [1, "s"]], "10": [[0, "s", "3"], [1, "s"]], "11": [[0, "s", "3"], [1, "s"]], "12": [[0, "s", "3"], [1, "s"]], "13": [[0, "s", "3"], [1, "s"]], "15": [[0, "s", "3"], [1, "s"]]},
+   "kind": "by"
+  },
+  "line": "At Bristol Temple Meads, the main exit is on Station Approach, by platform 3, and the university exit is off the subway."
  }
 }

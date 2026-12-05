@@ -76,6 +76,17 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 5th 2026: Bristol Temple Meads in John's words (branch `claude/nifty-mccarthy-wovqzf`, not merged; Claude Code)
+
+- **John:** Queen Anne Gate is exit only, at peak times, very close to Station Approach: don't mention it; the other
+  entrance is "the university entrance", which leads straight into the subway, not by a platform.
+- **Built:** `BRI` in `exits-overrides.json` (a `reading`: Station Approach by 3, 1 and 4; "the university exit" by no
+  platform, `into_subway`, new, so `build_exits_table.py` doesn't add "coming up by platform 13"; `line`) and in
+  `to-platform.json` (`say` for every platform). The map's "north entrance on Station Approach" taken as part of
+  Station Approach (Claude's reading, to check with John). Drafts: the station's line, "go through the subway" from
+  the university entrance. The table rebuilt: only Bristol changes; Connections unchanged.
+- **Checked:** `npm run check` (check-exits 141), `tsc -b`, lint, build. Not checked in a browser (text only).
+
 ### December 5th 2026: the three views, and John's changes from testing them, merged; live (branch `claude/trusting-dirac-uofrml`, merged the same day; Claude Code)
 
 - **John (iPhone and computer, the preview):** "both platform 7B" for two trains on one platform (`windows.ts`);

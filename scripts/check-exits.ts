@@ -4,7 +4,7 @@ import { toPlatform } from '../src/lib/toPlatform.ts'
 import t from '../src/data/exits.json' with { type: 'json' }
 import links from '../src/data/platform-links.json' with { type: 'json' }
 import fixes from '../src/data/to-platform.json' with { type: 'json' }
-import { heading, platformWayOut, sharedPlatform, stationLine, trainLine, type ExitsTable } from '../src/lib/exits.ts'
+import { heading, platformWayOut, sharedPlatform, stationLine, toName, trainLine, type ExitsTable } from '../src/lib/exits.ts'
 import { whichTrain } from '../src/lib/connection.ts'
 
 let passed = 0, failed = 0
@@ -66,7 +66,11 @@ eq('Ealing Broadway: which way not known, so only where it leads', trainLine(T.E
 eq('Newton Abbot: by the station building', stationLine('Newton Abbot', T.NTA), 'At Newton Abbot, the exit is by the station building on platform 3.')
 eq('Newton Abbot: platform 1, over the bridge', trainLine(T.NTA, '1', false), 'Your train is due into platform 1, so you’ll want the footbridge to the exit, coming down from the bridge by platform 3.')
 eq('Twyford: platform 1 on Hurst Road', trainLine(T.TWY, '1', false).startsWith('Your train is due into platform 1. The exit on Hurst Road is right there'), true)
-eq('Bristol: platform 3', trainLine(T.BRI, '3', false), 'Your train is due into platform 3. The exit on Station Approach is right there, or you can go through the subway for the University of Bristol exit.')
+eq('Bristol: platform 3', trainLine(T.BRI, '3', false), 'Your train is due into platform 3. The exit on Station Approach is right there, or you can go through the subway for the university exit.')
+eq('Bristol: the station (John, December 5th 2026)', stationLine('Bristol Temple Meads', T.BRI), 'At Bristol Temple Meads, the main exit is on Station Approach, by platform 3, and the university exit is off the subway.')
+eq('Bristol: the university exit straight off the subway, not by a platform', trainLine(T.BRI, '9', false), 'Your train is due into platform 9. Go down to the subway, where you can turn either way: to Station Approach, coming up from the subway by platform 3, or to the university exit.')
+eq('Bristol: no Queen Anne Gate (exit only, John)', JSON.stringify(T.BRI).includes('Queen Anne'), false)
+eq('Bristol 9: the guide', toPlatform(T.BRI, '9', (links as never as Record<string, never>).BRI, (fixes as never as Record<string, never>).BRI)!.join(' '), 'From the Station Approach entrance, go down to the subway by platform 3 and come up on platform 9. From the university entrance, go through the subway and come up on platform 9.')
 eq('Bristol: the subway from platform 9', trainLine(T.BRI, '9', false).startsWith('Your train is due into platform 9. Go down to the subway, where you can turn either way: to Station Approach, coming up from the subway by platform 3'), true)
 eq('Clapham Junction: Grant Road by platform 1', trainLine(T.CLJ, '1', false), 'Your train is due into platform 1. The exit on Grant Road is right there, or you can go through the subway for St John\'s Hill.')
 eq('Southend Airport: by platform 1 only (John)', [stationLine('Southend Airport', T.SIA), Object.keys(T.SIA.p).length], ['At Southend Airport, the exit is by platform 1.', 0])
@@ -113,7 +117,7 @@ eq('Ivybridge: platform 1 (John\'s informant)', trainLine(T.IVY, '1', false),
   'Your train is due into platform 1. There are two exits there, one via the platform gate to the car park and buses, and one via the footbridge exit, which is quicker on foot to the town.')
 eq('Ivybridge: platform 2', trainLine(T.IVY, '2', false).startsWith('Your train is due into platform 2. Go up to the footbridge'), true)
 // Names that read oddly after "for" or before "is right there" (John: trap as many as we can).
-eq('a place takes "the … exit"', trainLine(T.BRI, '3', false).endsWith('or you can go through the subway for the University of Bristol exit.'), true)
+eq('a place takes "the … exit"', toName('University of Bristol'), 'the University of Bristol exit')
 eq('"the car park" after "The exit to"', /The exit on the (?!city side)/.test(Object.values(T).flatMap((e) => Object.keys(e.p).map((p) => trainLine(e, p, false))).join(' ')), false)
 eq('map data street names untouched ("The Ridgeway")', Object.values(T).flatMap((e) => Object.keys(e.p).map((p) => trainLine(e, p, false))).some((s) => /the The /.test(s)), false)
 eq('the other exit everywhere, even with only a street name (John)', trainLine(T.WOF, '1', false),

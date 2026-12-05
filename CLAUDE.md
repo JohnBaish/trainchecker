@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Next: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. Next: John testing the three views on branch `claude/trusting-dirac-uofrml` (log, December 4th 2026). Before that: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -75,6 +75,30 @@ given its own branch). Before committing there, run
   copies.
 
 ## Log
+
+### December 4th 2026: the journey's three views built, for John to test (branch `claude/trusting-dirac-uofrml`, not merged; Claude Code)
+
+- **John:** after the mock-ups, B (a switch under the journey: "All trains", "My train", "Tracking someone's train"),
+  the dark station-display panel, the wording listed and agreed, the three situations (no direct train, the last train
+  gone, the line closed) and the chosen train remembered for 30 minutes after it gets in or four hours, whichever first,
+  reopening its view. He'll test it over a couple of days before merging.
+- **Built:** `MyTrain.tsx`, `lib/myTrain.ts`, the views in `JourneyView.tsx` (the address names them: `/mytrain`,
+  `/tracking`), `fixed` modes in Connection, Exits and Message home; `scripts/check-views.ts` (30) in `npm run check`.
+  Notes: `design/my-train/README.md`; pictures: `design/my-train/shoot.mjs`.
+- **Checked:** all 12 check scripts, `tsc -b`, build, lint (one warning, React's fast refresh, development only); 44 views
+  of three saved journeys at 390px light and dark, 1200px and 844×390: no errors, no sideways scroll; a chosen train
+  reopens its view; "Not this train?" forgets it; "here" opens All trains at The days ahead. Not checked: a real phone,
+  live trains (only saved boards here).
+- **Not done:** the follow page isn't yet a Tracking view.
+
+### December 4th 2026: "My train" mock-ups for John (branch `claude/trusting-dirac-uofrml`, not merged; Claude Code)
+
+- **John:** look again at what goes where, now there are two kinds of visitor (travelling later today, on a train
+  now; Claude added a third, meeting a train). He leant to B (two views switched under the journey), liked C (an
+  "I'm on a train" page of its own), ruled out A (one page in halves) and D (the page guessing).
+- **Built behind switches:** `?mock=B`, `?mock=C`, `&look=card`; notes in `design/my-train/README.md`, pictures from
+  `design/my-train/shoot.mjs`. Checks, `tsc -b`, lint, build clean; no errors or sideways scroll at 390px and 1200px,
+  light and dark. Waiting for John's choice (B or C, board or cards, the switch's words, anything in the wrong view).
 
 ### November 29th 2026: a late planned connection, and a train that gets there sooner; live (branch `claude/late-plan-better`, merged the same day; Claude Code)
 

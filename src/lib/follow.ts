@@ -132,8 +132,11 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     const why = d && d.late >= ON_TIME && delayWhy ? ` The delay is due to ${delayWhy}.` : ''
     const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)},` : 'leave on time'
     // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm".
-    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `get into ${to} ${minutes(late)} late, at ${t12(exp)}` : `get ${into}`
-    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave} and ${getIn}${on}.${why}` }
+    // After a late departure, "getting into" (as Message home); after "leave on time", "and get into" (John, December 5th 2026).
+    const lateLeave = !!d && d.late >= ON_TIME
+    const get = lateLeave ? 'getting' : 'get'
+    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${get} into ${to} ${minutes(late)} late, at ${t12(exp)}` : `${get} ${into}`
+    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave}${lateLeave ? '' : ' and'} ${getIn}${on}.${why}` }
   }
 
   // Where it is: between the last stop passed and the next; nothing between A and B with no stop between.

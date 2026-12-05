@@ -113,8 +113,7 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
   }
 
   // National Rail's reason for a delay, when it gives one in its usual wording ("This train has been delayed by …"), and only
-  // while the train is late: "because of …" before it leaves, "The delay is due to …" once it's on its way (John, December
-  // 5th 2026).
+  // while the train is late, as a sentence of its own at the end: "The delay is due to …" (John, December 5th 2026).
   const delayWhy = (() => { const w = reasonText(src.reason); return w && w !== src.reason ? w : null })()
 
   // How it left A: on time, late (and when), or not known; "Delayed" with no time given yet.
@@ -128,14 +127,13 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
   if (!left) {
     // Draft: not left yet (John agreed planning messages carry the link too).
     if (etd === 'Delayed' || !exp) {
-      return { heading, line, tone: 'mixed', state: 'delayed', text: `${name} from ${from} to ${to} is delayed, with no new time given yet${delayWhy ? `, because of ${delayWhy}` : ''}. It was due to leave ${from} at ${t12(l.std)} and get into ${to} at ${t12(sta)}.` }
+      return { heading, line, tone: 'mixed', state: 'delayed', text: `${name} from ${from} to ${to} is delayed, with no new time given yet. It was due to leave ${from} at ${t12(l.std)} and get into ${to} at ${t12(sta)}.${delayWhy ? ` The delay is due to ${delayWhy}.` : ''}` }
     }
-    const why = d && d.late >= ON_TIME && delayWhy ? delayWhy : null
-    const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)}${why ? `, because of ${why}` : ''},` : 'leave on time'
-    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm". With the
-    // reason in between, "getting into" (John, December 5th 2026).
-    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `${why ? 'getting' : 'get'} into ${to} ${minutes(late)} late, at ${t12(exp)}` : `${why ? 'getting' : 'get'} ${into}`
-    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave}${why ? '' : ' and'} ${getIn}${on}.` }
+    const why = d && d.late >= ON_TIME && delayWhy ? ` The delay is due to ${delayWhy}.` : ''
+    const leave = d && d.late >= ON_TIME ? `leave ${minutes(d.late)} late, at ${t12(d.at)},` : 'leave on time'
+    // Arriving later (or less late) than it leaves: "get into London Paddington 13 minutes late, at 7.07pm".
+    const getIn = lateArr && !(d && Math.abs(late - d.late) <= 1) ? `get into ${to} ${minutes(late)} late, at ${t12(exp)}` : `get ${into}`
+    return { heading, line, tone, state: 'waiting', text: `${name} from ${from} to ${to} hasn’t left yet. It’s expected to ${leave} and ${getIn}${on}.${why}` }
   }
 
   // Where it is: between the last stop passed and the next; nothing between A and B with no stop between.

@@ -125,6 +125,7 @@ eq('the kinds', [
 eq('in doubt: nothing said', [howToGet(links.MAI, '1', '5'), howToGet(links.MAI, '1', '4')], ['', ''])
 // Bath Spa, no longer in doubt once John described it (November 28th 2026): platform 1 only by the subway.
 eq('Bath Spa: 1 to 2 through the subway', [howToGet(links.BTH, '1', '2'), howToGet(links.BTH, '2', '1')], ['through the subway', 'through the subway'])
+eq('Stoke-on-Trent: 1 to 3 through the subway, 2 to 3 on the same level (John)', [howToGet(links.SOT, '1', '3'), howToGet(links.SOT, '3', '2')], ['through the subway', 'on the same level'])
 eq('in doubt only between those groups: Maidenhead 4 to 5 still said', howToGet(links.MAI, '4', '5') !== '', true)
 // Hersham: John's words for going round (November 27th 2026).
 eq('Hersham: round under the bridge', howToGet(links.HER, '1', '2'), 'which means taking the steps down and going round by the road under the railway bridge')

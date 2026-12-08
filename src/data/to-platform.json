@@ -112,5 +112,13 @@
    "13": "From the main Station Approach entrance, go down from platform 3 to the subway and come up on platform 13. From the university entrance, go through the subway and come up on platform 13.",
    "15": "From the main Station Approach entrance, go down from platform 3 to the subway and come up on platform 15. From the university entrance, go through the subway and come up on platform 15."
   }
+ },
+ "SOT": {
+  "_who": "John, December 8th 2026: from National Rail's station map, which the earlier runs never read (Stoke wasn't in the 44 big stations or the 85 with no way out): exits on both sides, platform 1 on the university side, platforms 2 and 3 on the canal side; refer to them just as exits on either side. Crossing by the subway; the footbridge left out (lifts). Sentences Claude's drafts, agreed by John.",
+  "say": {
+   "1": "Platform 1 is right by the university side entrances. From the canal side, go down to the subway and come up on platform 1.",
+   "2": "Platform 2 is right by the canal side entrances. From the university side, go down to the subway by platform 1 and come up on platform 2.",
+   "3": "Platform 3 is right by the canal side entrances. From the university side, go down to the subway by platform 1 and come up on platform 3."
+  }
  }
 }

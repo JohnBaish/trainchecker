@@ -76,6 +76,17 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 8th 2026: Stoke-on-Trent from its station map; live (`main`; Claude Code)
+
+- **John (National Rail's station map):** Stoke-on-Trent had both exits on Station Road by platform 1, so platforms 2 and 3
+  were sent through the subway. Its map was never read: it wasn't in the 44 big stations, and the second run's rule changes
+  gave it ways out from the map data, so it left the 85 with none. John: exits on both sides, platform 1 the university side,
+  2 and 3 the canal side; just "exits" on either side; the footbridge left out.
+- **Built:** `SOT` in `exits-overrides.json` (a `reading`, `line`, `say`), `to-platform.json` (`say`) and
+  `links-overrides.json` (`pairs`: 1 to 2 or 3 "through the subway", 2 to 3 "on the same level"). Drafts agreed by John.
+  The tables rebuilt; only Stoke changes.
+- **Checked:** `npm run check` (check-exits 148, check-connection 73), `tsc -b`, lint, build. Not checked in a browser (text only).
+
 ### December 5th 2026: Bristol Temple Meads in John's words; live (branch `claude/nifty-mccarthy-wovqzf`, merged the same day; Claude Code)
 
 - **John:** Queen Anne Gate is exit only, at peak times, very close to Station Approach: don't mention it; the other

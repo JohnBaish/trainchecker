@@ -12,3 +12,27 @@ of station usage, April 2025 to March 2026, downloaded from dataportal.orr.gov.u
 
 About usage (John, December 9th 2026): one five-hour usage limit read about 176 stations; agreed: 125 stations a
 limit, keeping the rest for comparing and discussing.
+
+## Where the work paused (December 9th 2026)
+
+- **Done and live:** Stoke-on-Trent from its map (December 8th), its exits renamed by John (December 9th); the
+  automatic "the university exit" names taken off (below).
+- **"The university exit" names (John, December 9th 2026):** `name_exits.py` (November 22nd) named an exit after the
+  nearest university at 36 stations, many plainly wrong (Farringdon, Blackfriars, Fenchurch Street, Marylebone, Liverpool
+  Central). All taken out of `../exits-2026-11-22/exit-names.json`, kept in `university-names-removed.json`; 28 stations
+  change on the page (they go back to street names; the other eight were already overridden by map readings). Bristol
+  Temple Meads keeps John's own "university exit" and Salford Crescent its street, University Road West. Possibly right,
+  for John to say whether to put back: Moulsecoomb, Strawberry Hill, Portsmouth & Southsea, Lincoln, Sunderland,
+  Northampton, Wolverhampton, Southend Central, Bolton, Maryland, Ashley Down, Hackney Wick, Jewellery Quarter.
+- **Next, in order (each about one usage limit or less; 125 stations a limit agreed):**
+  1. John: which of the "possibly right" university names above to put back (a `names` entry in
+     `exits-overrides.json`, as at Guildford).
+  2. Group A of `design/platform-directions/mid-maps-2026-12-09.md` (32 stations, an exit the page doesn't know about):
+     draft corrections about ten at a time, as Stoke was (a `reading`, `line`, `say` in the three corrections files),
+     for John to check, then rebuild and merge.
+  3. Groups B (88) and C (49) in the same list.
+  4. Read `batch-11.json` and `batch-12.json` (58 stations) with `maps-brief.md`, saving after every station, then
+     `compare.py` again.
+- **Rebuilding the tables** (from `design/platform-links-trial`): `build_exits_table.py`, `apply_links_overrides.py`,
+  `merge_halves.py` (commands in the trainchecker notes, `CLAUDE.md` log of November 24th to December 9th), then
+  `npm run check`, `tsc -b`, lint, build.

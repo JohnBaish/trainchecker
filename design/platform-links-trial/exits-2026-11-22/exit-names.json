@@ -43,9 +43,6 @@
  "APB": {
   "0": "the car park exit"
  },
- "ASD": {
-  "0": "the university exit"
- },
  "AUD": {
   "0": "the car park exit"
  },
@@ -60,9 +57,6 @@
  },
  "AYR": {
   "0": "the town centre exit"
- },
- "AYS": {
-  "0": "the university exit"
  },
  "BAB": {
   "0": "the car park exit"
@@ -99,9 +93,6 @@
  },
  "BEY": {
   "0": "the car park exit"
- },
- "BFR": {
-  "2": "the university exit"
  },
  "BGD": {
   "1": "the town centre exit"
@@ -152,9 +143,6 @@
  },
  "BNY": {
   "1": "the town centre exit"
- },
- "BON": {
-  "1": "the university exit"
  },
  "BOT": {
   "0": "the car park exit"
@@ -212,8 +200,7 @@
  },
  "CDF": {
   "0": "the shopping centre exit",
-  "2": "the bus station exit",
-  "4": "the university exit"
+  "2": "the bus station exit"
  },
  "CDN": {
   "1": "the town centre exit"
@@ -302,7 +289,6 @@
   "2": "the shopping centre exit"
  },
  "CTR": {
-  "0": "the university exit",
   "1": "the car park exit"
  },
  "CTT": {
@@ -409,8 +395,7 @@
   "0": "the bus station exit"
  },
  "EDB": {
-  "1": "the car park exit",
-  "6": "the university exit"
+  "1": "the car park exit"
  },
  "EDR": {
   "1": "the bus station exit"
@@ -496,12 +481,8 @@
  "FPK": {
   "3": "the bus station exit"
  },
- "FST": {
-  "3": "the university exit"
- },
  "FTW": {
-  "0": "the hospital exit",
-  "1": "the university exit"
+  "0": "the hospital exit"
  },
  "GBS": {
   "0": "the car park exit"
@@ -553,9 +534,6 @@
  "GTN": {
   "1": "the car park exit"
  },
- "GUN": {
-  "2": "the university exit"
- },
  "GYM": {
   "0": "the car park exit"
  },
@@ -594,9 +572,6 @@
  },
  "HIG": {
   "1": "the town centre exit"
- },
- "HKW": {
-  "1": "the university exit"
  },
  "HMN": {
   "2": "the hospital exit"
@@ -695,9 +670,6 @@
  "IVA": {
   "0": "the car park exit"
  },
- "JEQ": {
-  "2": "the university exit"
- },
  "JHN": {
   "0": "the town centre exit",
   "1": "the car park exit"
@@ -756,12 +728,6 @@
  "LBG": {
   "1": "the hospital exit"
  },
- "LCN": {
-  "0": "the university exit"
- },
- "LDS": {
-  "7": "the university exit"
- },
  "LEI": {
   "0": "the car park exit"
  },
@@ -783,7 +749,6 @@
  },
  "LIV": {
   "0": "the car park exit",
-  "2": "the university exit",
   "7": "the city centre exit"
  },
  "LNK": {
@@ -817,8 +782,7 @@
   "2": "the town centre exit"
  },
  "LVC": {
-  "0": "the city centre exit",
-  "1": "the university exit"
+  "0": "the city centre exit"
  },
  "LVG": {
   "0": "the car park exit"
@@ -845,9 +809,6 @@
  },
  "MBR": {
   "2": "the bus station exit"
- },
- "MCB": {
-  "0": "the university exit"
  },
  "MCE": {
   "1": "the shopping centre exit"
@@ -898,9 +859,6 @@
  "MNE": {
   "1": "the car park exit"
  },
- "MOG": {
-  "0": "the university exit"
- },
  "MPL": {
   "1": "the car park exit"
  },
@@ -928,12 +886,6 @@
  "MVL": {
   "1": "the hospital exit"
  },
- "MYB": {
-  "3": "the university exit"
- },
- "MYL": {
-  "0": "the university exit"
- },
  "NBT": {
   "1": "the hospital exit"
  },
@@ -949,9 +901,6 @@
  },
  "NMN": {
   "0": "the car park exit"
- },
- "NMP": {
-  "2": "the university exit"
  },
  "NOT": {
   "5": "the car park exit"
@@ -972,8 +921,7 @@
   "1": "the town centre exit"
  },
  "NXG": {
-  "0": "the car park exit",
-  "1": "the university exit"
+  "0": "the car park exit"
  },
  "OKM": {
   "0": "the town centre exit"
@@ -1017,7 +965,6 @@
   "1": "the bus station exit"
  },
  "PMS": {
-  "0": "the university exit",
   "3": "the city centre exit"
  },
  "PNR": {
@@ -1156,7 +1103,6 @@
   "0": "the car park exit"
  },
  "SOC": {
-  "0": "the university exit",
   "1": "the bus station exit"
  },
  "SOM": {
@@ -1164,9 +1110,6 @@
  },
  "SOO": {
   "2": "the town centre exit"
- },
- "SOT": {
-  "1": "the university exit"
  },
  "SOU": {
   "0": "the car park exit",
@@ -1212,23 +1155,11 @@
  "STL": {
   "0": "the town centre exit"
  },
- "STM": {
-  "1": "the university exit"
- },
- "STP": {
-  "2": "the university exit"
- },
  "STR": {
   "0": "the car park exit"
  },
  "STS": {
   "1": "the town centre exit"
- },
- "STW": {
-  "0": "the university exit"
- },
- "SUN": {
-  "0": "the university exit"
  },
  "SUR": {
   "2": "the car park exit"
@@ -1333,8 +1264,7 @@
   "2": "the car park exit"
  },
  "WHC": {
-  "0": "the bus station exit",
-  "1": "the university exit"
+  "0": "the bus station exit"
  },
  "WHI": {
   "2": "the town centre exit"
@@ -1415,7 +1345,6 @@
   "1": "the stadium exit"
  },
  "WVH": {
-  "0": "the university exit",
   "3": "the bus station exit",
   "4": "the car park exit"
  },
@@ -1428,18 +1357,6 @@
  "ZBP": {
   "2": "the hospital exit"
  },
- "ZBS": {
-  "4": "the university exit"
- },
- "ZEK": {
-  "4": "the university exit"
- },
- "ZFD": {
-  "0": "the university exit"
- },
- "ZHS": {
-  "2": "the university exit"
- },
  "ZLW": {
   "2": "the car park exit"
  },
@@ -1451,8 +1368,5 @@
  },
  "ZTL": {
   "0": "the bus station exit"
- },
- "ZTM": {
-  "0": "the university exit"
  }
 }

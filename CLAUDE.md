@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Next: the three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. Next: the station-map exits work, paused December 9th 2026: `design/platform-links-trial/exits-2026-12-09/README.md` ("Where the work paused"). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -75,6 +75,16 @@ given its own branch). Before committing there, run
   copies.
 
 ## Log
+
+### December 9th 2026: "the university exit" names taken off; work paused; live (`main`; Claude Code)
+
+- **John:** the automatic "the university exit" names (from `name_exits.py`, November 22nd) were often wrong (Farringdon,
+  Blackfriars, Fenchurch Street, Marylebone, Liverpool Central); take them all off, then pause and save everything.
+- **Done:** removed from `exit-names.json` (kept in `exits-2026-12-09/university-names-removed.json`); the table rebuilt:
+  28 stations change, all back to street names; Bristol (John's own) and Salford Crescent's University Road West kept.
+  `check-exits.ts`'s Maryland checks now expect Francis Street. Checks (12 scripts), `tsc -b`, lint, build clean.
+- **Paused here.** Where it stands and the next steps, in order: `design/platform-links-trial/exits-2026-12-09/README.md`
+  ("Where the work paused"). First: John says which "possibly right" university names to put back; then Group A.
 
 ### December 9th 2026: the mid-sized stations' maps read (notes only, straight to `main`; Claude Code)
 

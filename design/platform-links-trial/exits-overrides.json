@@ -610,18 +610,18 @@
   }
  },
  "SOT": {
-  "_who": "John, December 8th 2026: from National Rail's station map, which the earlier runs never read (Stoke wasn't in the 44 big stations or the 85 with no way out): exits on both sides, platform 1 on the university side, platforms 2 and 3 on the canal side; refer to them just as exits on either side. Crossing by the subway; the footbridge left out (lifts). Sentences Claude's drafts, agreed by John.",
+  "_who": "John, December 8th 2026: from National Rail's station map, which the earlier runs never read (Stoke wasn't in the 44 big stations or the 85 with no way out): exits on both sides, platform 1 on the university side, platforms 2 and 3 on the canal side; refer to them just as exits on either side. Crossing by the subway; the footbridge left out (lifts). Sentences Claude's drafts, agreed by John. John, December 9th 2026 (from users): the names are “the Josiah Wedgwood” entrance or exit (platform 1 side) and “the car park” entrance or exit (platforms 2 and 3).",
   "reading": {
    "_why": "John, December 8th 2026 (above).",
-   "exits": [{"name": "the university side", "by": ["1"]}, {"name": "the canal side", "by": ["2", "3"]}],
+   "exits": [{"name": "the Josiah Wedgwood exit", "by": ["1"]}, {"name": "the car park exit", "by": ["2", "3"]}],
    "platforms": {"1": [[0, "l"], [1, "s", "2"]], "2": [[1, "l"], [0, "s", "1"]], "3": [[1, "l"], [0, "s", "1"]]},
    "kind": "by"
   },
-  "line": "At Stoke-on-Trent, there are exits on both sides of the station: on the university side by platform 1, and on the canal side by platforms 2 and 3.",
+  "line": "At Stoke-on-Trent, there are exits on both sides of the station: the Josiah Wedgwood exit by platform 1, and the car park exit by platforms 2 and 3.",
   "say": {
-   "1": "The exits on the university side are right there, or you can go down to the subway for the canal side.",
-   "2": "The exits on the canal side are right there, or you can go down to the subway for the university side.",
-   "3": "The exits on the canal side are right there, or you can go down to the subway for the university side."
+   "1": "The Josiah Wedgwood exit is right there, or you can go down to the subway for the car park exit.",
+   "2": "The car park exit is right there, or you can go down to the subway for the Josiah Wedgwood exit.",
+   "3": "The car park exit is right there, or you can go down to the subway for the Josiah Wedgwood exit."
   }
  }
 }

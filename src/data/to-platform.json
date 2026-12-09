@@ -114,11 +114,11 @@
   }
  },
  "SOT": {
-  "_who": "John, December 8th 2026: from National Rail's station map, which the earlier runs never read (Stoke wasn't in the 44 big stations or the 85 with no way out): exits on both sides, platform 1 on the university side, platforms 2 and 3 on the canal side; refer to them just as exits on either side. Crossing by the subway; the footbridge left out (lifts). Sentences Claude's drafts, agreed by John.",
+  "_who": "John, December 8th 2026: from National Rail's station map, which the earlier runs never read (Stoke wasn't in the 44 big stations or the 85 with no way out): exits on both sides, platform 1 on the university side, platforms 2 and 3 on the canal side; refer to them just as exits on either side. Crossing by the subway; the footbridge left out (lifts). Sentences Claude's drafts, agreed by John. John, December 9th 2026 (from users): the names are “the Josiah Wedgwood” entrance or exit (platform 1 side) and “the car park” entrance or exit (platforms 2 and 3).",
   "say": {
-   "1": "Platform 1 is right by the university side entrances. From the canal side, go down to the subway and come up on platform 1.",
-   "2": "Platform 2 is right by the canal side entrances. From the university side, go down to the subway by platform 1 and come up on platform 2.",
-   "3": "Platform 3 is right by the canal side entrances. From the university side, go down to the subway by platform 1 and come up on platform 3."
+   "1": "Platform 1 is right by the Josiah Wedgwood entrance. From the car park entrance, go down to the subway and come up on platform 1.",
+   "2": "Platform 2 is right by the car park entrance. From the Josiah Wedgwood entrance, go down to the subway by platform 1 and come up on platform 2.",
+   "3": "Platform 3 is right by the car park entrance. From the Josiah Wedgwood entrance, go down to the subway by platform 1 and come up on platform 3."
   }
  }
 }

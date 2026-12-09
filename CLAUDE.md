@@ -76,6 +76,13 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 9th 2026: Stoke-on-Trent's exits renamed; live (`main`; Claude Code)
+
+- **John (from users):** "the Josiah Wedgwood" entrance or exit (platform 1 side, was "the university side") and "the car
+  park" entrance or exit (platforms 2 and 3, was "the canal side"). `SOT` in `exits-overrides.json` and `to-platform.json`
+  reworded to match; Connections unchanged. Only Stoke changes in the table.
+- **Checked:** `npm run check` (check-exits 148), `tsc -b`, lint, build.
+
 ### December 8th 2026: Stoke-on-Trent from its station map; live (`main`; Claude Code)
 
 - **John (National Rail's station map):** Stoke-on-Trent had both exits on Station Road by platform 1, so platforms 2 and 3

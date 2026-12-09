@@ -1,0 +1,185 @@
+{
+"AON": {
+"platforms_in_map_data": 3,
+"files": [
+"AON-1.png"
+]
+},
+"BDM": {
+"platforms_in_map_data": 5,
+"files": [
+"BDM-1-1.png",
+"BDM-3-1.png"
+]
+},
+"BMO": {
+"platforms_in_map_data": 5,
+"files": [
+"BMO-1.png"
+]
+},
+"BRR": {
+"platforms_in_map_data": 3,
+"files": [
+"BRR-1.png",
+"BRR-2.png"
+]
+},
+"CHI": {
+"platforms_in_map_data": 3,
+"files": [
+"CHI-1.png"
+]
+},
+"CPH": {
+"platforms_in_map_data": 3,
+"files": [
+"CPH-1.png"
+]
+},
+"DKG": {
+"platforms_in_map_data": 3,
+"files": [
+"DKG-1.png",
+"DKG-3-1.png"
+]
+},
+"EGR": {
+"platforms_in_map_data": 3,
+"files": [
+"EGR-1.png",
+"EGR-3-1.png"
+]
+},
+"FAV": {
+"platforms_in_map_data": 4,
+"files": [
+"FAV-1-1.png",
+"FAV-1-2.png"
+]
+},
+"GLM": {
+"platforms_in_map_data": 3,
+"files": [
+"GLM-1-1.png",
+"GLM-1-2.png"
+]
+},
+"HAT": {
+"platforms_in_map_data": 3,
+"files": [
+"HAT-1.png",
+"HAT-3-1.png"
+]
+},
+"HLN": {
+"platforms_in_map_data": 4,
+"files": [
+"HLN-1.png",
+"HLN-3-1.png"
+]
+},
+"HTN": {
+"platforms_in_map_data": 3,
+"files": [
+"HTN-1.png"
+]
+},
+"KDG": {
+"platforms_in_map_data": 4,
+"files": [
+"KDG-1.png"
+]
+},
+"LBZ": {
+"platforms_in_map_data": 4,
+"files": [
+"LBZ-1.png"
+]
+},
+"LTV": {
+"platforms_in_map_data": 3,
+"files": [
+"LTV-1.png"
+]
+},
+"MHS": {
+"platforms_in_map_data": 4,
+"files": [
+"MHS-1.png"
+]
+},
+"MYB": {
+"platforms_in_map_data": 6,
+"files": [
+"MYB-1.png"
+]
+},
+"NWD": {
+"platforms_in_map_data": 7,
+"files": [
+"NWD-1.png"
+]
+},
+"PLY": {
+"platforms_in_map_data": 7,
+"files": [
+"PLY-1.png"
+]
+},
+"QPW": {
+"platforms_in_map_data": 4,
+"files": [
+"QPW-1.png"
+]
+},
+"RTR": {
+"platforms_in_map_data": 3,
+"files": [
+"RTR-1-1.png",
+"RTR-3-1.png"
+]
+},
+"SDN": {
+"platforms_in_map_data": 4,
+"files": [
+"SDN-1.png"
+]
+},
+"SMG": {
+"platforms_in_map_data": 3,
+"files": [
+"SMG-1.png"
+]
+},
+"SRY": {
+"platforms_in_map_data": 3,
+"files": [
+"SRY-1.png"
+]
+},
+"TAP": {
+"platforms_in_map_data": 4,
+"files": [
+"TAP-1.png"
+]
+},
+"UPM": {
+"platforms_in_map_data": 3,
+"files": [
+"UPM-1.png"
+]
+},
+"WGN": {
+"platforms_in_map_data": 6,
+"files": [
+"WGN-1.png"
+]
+},
+"WOS": {
+"platforms_in_map_data": 3,
+"files": [
+"WOS-1.png"
+]
+}
+}

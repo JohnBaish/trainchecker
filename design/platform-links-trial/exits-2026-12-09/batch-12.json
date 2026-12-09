@@ -1,0 +1,187 @@
+{
+"APS": {
+"platforms_in_map_data": 4,
+"files": [
+"APS-1.png"
+]
+},
+"BDQ": {
+"platforms_in_map_data": 4,
+"files": [
+"BDQ-1.png"
+]
+},
+"BMS": {
+"platforms_in_map_data": 4,
+"files": [
+"BMS-1-1.png"
+]
+},
+"BRY": {
+"platforms_in_map_data": 3,
+"files": [
+"BRY-1.png"
+]
+},
+"CHN": {
+"platforms_in_map_data": 3,
+"files": [
+"CHN-1.png",
+"CHN-3-1.png"
+]
+},
+"CRI": {
+"platforms_in_map_data": 4,
+"files": [
+"CRI-1.png",
+"CRI-3-1.png"
+]
+},
+"DLJ": {
+"platforms_in_map_data": 4,
+"files": [
+"DLJ-1.png",
+"DLJ-2.png"
+]
+},
+"ELS": {
+"platforms_in_map_data": 4,
+"files": [
+"ELS-1.png",
+"ELS-3-1.png"
+]
+},
+"FIT": {
+"platforms_in_map_data": 4,
+"files": [
+"FIT-1.png"
+]
+},
+"GMB": {
+"platforms_in_map_data": 3,
+"files": [
+"GMB-1-1.png"
+]
+},
+"HAY": {
+"platforms_in_map_data": 5,
+"files": [
+"HAY-1.png"
+]
+},
+"HML": {
+"platforms_in_map_data": 4,
+"files": [
+"HML-1.png"
+]
+},
+"HUD": {
+"platforms_in_map_data": 3,
+"files": [
+"HUD-1-1.png"
+]
+},
+"KEI": {
+"platforms_in_map_data": 4,
+"files": [
+"KEI-1.png"
+]
+},
+"LCN": {
+"platforms_in_map_data": 5,
+"files": [
+"LCN-1.png"
+]
+},
+"LUT": {
+"platforms_in_map_data": 5,
+"files": [
+"LUT-1-1.png",
+"LUT-1-2.png",
+"LUT-3-1.png"
+]
+},
+"MIA": {
+"platforms_in_map_data": 4,
+"files": [
+"MIA-1-1.png"
+]
+},
+"MYL": {
+"platforms_in_map_data": 4,
+"files": [
+"MYL-1.png",
+"MYL-2-1.png"
+]
+},
+"NWP": {
+"platforms_in_map_data": 4,
+"files": [
+"NWP-1.png"
+]
+},
+"PMR": {
+"platforms_in_map_data": 4,
+"files": [
+"PMR-1-1.png",
+"PMR-1-2.png",
+"PMR-3-1.png"
+]
+},
+"RAI": {
+"platforms_in_map_data": 3,
+"files": [
+"RAI-1-1.png"
+]
+},
+"RUG": {
+"platforms_in_map_data": 6,
+"files": [
+"RUG-1.png",
+"RUG-3.png"
+]
+},
+"SER": {
+"platforms_in_map_data": 3,
+"files": [
+"SER-1.png"
+]
+},
+"SMY": {
+"platforms_in_map_data": 4,
+"files": [
+"SMY-1-1.png"
+]
+},
+"SSD": {
+"platforms_in_map_data": 3,
+"files": [
+"SSD-1.png"
+]
+},
+"TAT": {
+"platforms_in_map_data": 3,
+"files": [
+"TAT-1-1.png",
+"TAT-3-1.png"
+]
+},
+"VIR": {
+"platforms_in_map_data": 4,
+"files": [
+"VIR-1.png"
+]
+},
+"WGW": {
+"platforms_in_map_data": 3,
+"files": [
+"WGW-1.png"
+]
+},
+"WRX": {
+"platforms_in_map_data": 4,
+"files": [
+"WRX-1.png"
+]
+}
+}

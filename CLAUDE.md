@@ -76,6 +76,18 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 9th 2026: the mid-sized stations' maps read (notes only, straight to `main`; Claude Code)
+
+- **John:** Stoke-on-Trent's map was never read (not in the 44 big stations or the 85 with no way out); read the
+  maps of the others with three to seven platforms. 360 such stations; National Rail has maps for 357.
+- **Done:** 299 read by eye (batches 1 to 10; 11 and 12, 58 stations, still to do), saved in
+  `design/platform-links-trial/exits-2026-12-09/` with a README. Compared with the page, busiest first:
+  `design/platform-directions/mid-maps-2026-12-09.md` (126 the same; 32 with an exit the page doesn't know, like
+  Stoke; 88 where the page says "right by" but the map shows stairs, a bridge or a subway; 49 other). Nothing changed
+  on the page yet: for John.
+- **Usage (John):** one five-hour limit read about 176 stations; plan on about 125 a limit, keeping the rest for
+  comparing and discussing. Two runs were cut off by the limit; readers now save after every station.
+
 ### December 9th 2026: Stoke-on-Trent's exits renamed; live (`main`; Claude Code)
 
 - **John (from users):** "the Josiah Wedgwood" entrance or exit (platform 1 side, was "the university side") and "the car

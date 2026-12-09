@@ -1,0 +1,1801 @@
+{
+ "AAP": {
+  "map_files": [
+   "AAP-1-1.png"
+  ],
+  "ignored": [
+   "AAP-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Buckingham Road",
+    "by": [],
+    "note": "Entrance/exit from the ticket office/forecourt on Buckingham Road, beside the foot of the station footbridge ramp. A track runs between platform 1 and the forecourt, so no platform opens onto it on the level. A separate public footbridge (not connected to the platforms) links Bedford Road and Buckingham Road."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Buckingham Road",
+     "via": "footbridge, steps or ramp"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Buckingham Road",
+     "via": "footbridge, steps or ramp"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Buckingham Road",
+     "via": "footbridge, steps or ramp"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Buckingham Road",
+     "via": "footbridge, steps or ramp"
+    }
+   ]
+  },
+  "unsure": "Only one entrance/exit arrow shown (Buckingham Road). No exit on the Bedford Road side from the platforms; the Public Foot Bridge there is separate from the station footbridge."
+ },
+ "AVM": {
+  "map_files": [
+   "AVM-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": null,
+    "by": [
+     "1"
+    ],
+    "note": "Exit through the station building (doors with the ticket office) onto the path on the platform 1 side, near the council car park and taxi rank."
+   },
+   {
+    "name": null,
+    "by": [
+     "1"
+    ],
+    "note": "Second exit at the bridge end of platform 1, onto the path beside the station building (cycle racks there)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "station building exit",
+     "via": "level"
+    },
+    {
+     "exit": "bridge-end exit",
+     "via": "level"
+    }
+   ],
+   "2": [
+    {
+     "exit": "station building exit",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "bridge-end exit",
+     "via": "footbridge, steps"
+    }
+   ]
+  },
+  "unsure": "Both exits are unnamed; no street names shown, only 'Path', 'Council Car Park'. No exit shown on the platform 2 side (the Strathspey Railway lies beyond platform 2; its platform isn't numbered on the map). No compass."
+ },
+ "BFR": {
+  "map_files": [
+   "BFR-1-1.png",
+   "BFR-1-2.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Main entrance (north side)",
+    "by": [],
+    "note": "From the north ground-floor ticket hall, below the platforms at the north end (north bank). Reached by escalators, stairs or lifts down from the platforms."
+   },
+   {
+    "name": "Queen Victoria Street",
+    "by": [],
+    "note": "Access to Queen Victoria Street from the north ground floor, beside the ticket office (arrow on the map)."
+   },
+   {
+    "name": "To Blackfriars Underground station",
+    "by": [],
+    "note": "Through the north ground-floor ticket hall; interchange rather than street exit, listed because the map marks it."
+   },
+   {
+    "name": "South side ticket hall (Thames Path / Hopton Street)",
+    "by": [],
+    "note": "At the south end of the platforms, over the river: each platform has stairs/escalator and a lift 'to mezzanine & south side ticket hall'; the exit arrow is on the Thames Path side."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Main entrance (north side)",
+     "via": "escalator, lift (own bank at north end of platform 1)"
+    },
+    {
+     "exit": "South side ticket hall (Thames Path / Hopton Street)",
+     "via": "steps, lift down to mezzanine"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Main entrance (north side)",
+     "via": "escalator, lift"
+    },
+    {
+     "exit": "South side ticket hall (Thames Path / Hopton Street)",
+     "via": "steps, lift down to mezzanine"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Main entrance (north side)",
+     "via": "escalator, lift"
+    },
+    {
+     "exit": "South side ticket hall (Thames Path / Hopton Street)",
+     "via": "steps, lift down to mezzanine"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Main entrance (north side)",
+     "via": "escalator, lift"
+    },
+    {
+     "exit": "South side ticket hall (Thames Path / Hopton Street)",
+     "via": "steps, lift down to mezzanine"
+    }
+   ]
+  },
+  "unsure": "3D drawings; the north ground floor shows exits 'To main entrance', 'Access to Queen Victoria Street' and 'To Blackfriars Underground station'. The south side ticket hall itself isn't drawn in detail (only 'to mezzanine & south side ticket hall'). Platforms 2/3 share an island; 1 and 4 are side platforms. Compass: north bank is the north side."
+ },
+ "BMT": {
+  "map_files": [
+   "BMT-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Windmill Hill / Fraser Street side",
+    "by": [],
+    "note": "The only entrance shown, from the forecourt on the platform 1 (south) side, at the foot of the subway; the forecourt opens onto Windmill Hill, with Fraser Street and an unnamed access road beyond. Platform 1 is reached by a ramp from the subway, platforms 2/3 by a ramp on the other side."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Windmill Hill / Fraser Street side",
+     "via": "ramp down to the subway entrance"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Windmill Hill / Fraser Street side",
+     "via": "subway, ramp"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Windmill Hill / Fraser Street side",
+     "via": "subway, ramp"
+    }
+   ]
+  },
+  "unsure": "Only one entrance symbol. Unclear whether platform 1 counts as 'right there': it is beside the forecourt but the map shows it reached by a ramp ('To Platform 1') from the subway. No exit on the north (commercial area) side. Platforms 2 and 3 are one island."
+ },
+ "BSH": {
+  "map_files": [
+   "BSH-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Eastbury Road / Oxhey Road side",
+    "by": [],
+    "note": "Exit at the north end of the subway, beyond platform 1: opens by the car park with access from Eastbury Road and the footpath leading to Oxhey Road."
+   },
+   {
+    "name": "Pinner Road (ticket hall)",
+    "by": [],
+    "note": "Exit from the ticket hall at the south end of the subway, beyond platform 6, down a ramp to the short stay car park and Pinner Road (taxi rank, long stay car park)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Eastbury Road / Oxhey Road side",
+     "via": "steps down to the subway end, next to platform 1"
+    },
+    {
+     "exit": "Pinner Road (ticket hall)",
+     "via": "subway, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Eastbury Road / Oxhey Road side",
+     "via": "subway, steps"
+    },
+    {
+     "exit": "Pinner Road (ticket hall)",
+     "via": "subway, steps"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Eastbury Road / Oxhey Road side",
+     "via": "subway, steps"
+    },
+    {
+     "exit": "Pinner Road (ticket hall)",
+     "via": "subway, steps"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Eastbury Road / Oxhey Road side",
+     "via": "subway, steps"
+    },
+    {
+     "exit": "Pinner Road (ticket hall)",
+     "via": "subway, steps"
+    }
+   ],
+   "6": [
+    {
+     "exit": "Pinner Road (ticket hall)",
+     "via": "steps down to the subway end, next to platform 6"
+    },
+    {
+     "exit": "Eastbury Road / Oxhey Road side",
+     "via": "subway, steps"
+    }
+   ]
+  },
+  "unsure": "Every platform has steps down into the subway; no lifts shown. The two exits are at the two ends of the subway, so each is next to platform 1 or platform 6 but not on the level with it. No platform 3 on the map (map data says 6 platforms). No compass."
+ },
+ "CHO": {
+  "map_files": [
+   "CHO-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Main entrance (Westfield Road / Main Entrance Car Park)",
+    "by": [
+     "4"
+    ],
+    "note": "Entrance through the ticket office building on the platform 4 (south) side, onto the main entrance car park and Westfield Road."
+   }
+  ],
+  "routes": {
+   "4": [
+    {
+     "exit": "Main entrance (Westfield Road / Main Entrance Car Park)",
+     "via": "level"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Main entrance (Westfield Road / Main Entrance Car Park)",
+     "via": "level (bay platform beside platform 4 and the station building)"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Main entrance (Westfield Road / Main Entrance Car Park)",
+     "via": "subway, steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Main entrance (Westfield Road / Main Entrance Car Park)",
+     "via": "subway, steps"
+    }
+   ],
+   "1": [
+    {
+     "exit": "Main entrance (Westfield Road / Main Entrance Car Park)",
+     "via": "subway, steps"
+    }
+   ]
+  },
+  "unsure": "Only one entrance symbol (south side). No exit shown on the platform 1 (north) side: the subway's north end only has steps up to platform 1. Platform 5 is a bay at the eastern end of the platform 4 side; assumed level with it, not certain. The subway appears to have steps only."
+ },
+ "CST": {
+  "map_files": [
+   "CST-2-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Cannon Street",
+    "by": [],
+    "note": "Main frontage: wide steps down from the concourse to Cannon Street on both sides of the central building, with lifts at each side. London Underground entrance at the Dowgate Hill / Cannon Street corner."
+   },
+   {
+    "name": "Dowgate Hill",
+    "by": [],
+    "note": "Side staircases from the west side of the concourse (near the ticket office and toilets) lead out towards Dowgate Hill."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "6": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ],
+   "7": [
+    {
+     "exit": "Cannon Street",
+     "via": "concourse, steps or lift"
+    },
+    {
+     "exit": "Dowgate Hill",
+     "via": "concourse, steps"
+    }
+   ]
+  },
+  "unsure": "Terminus: all platforms (1 to 7) end at the concourse. The map has no Entrance/Exit symbols; exits inferred from the stairs and lifts leading off the concourse to Cannon Street (north) and the stairs on the Dowgate Hill (west) side. The down arrow at the bottom right (east side, by platform 1) marks Station Reception and Lost Property, not an exit."
+ },
+ "DMK": {
+  "map_files": [
+   "DMK-1-1.png"
+  ],
+  "ignored": [
+   "DMK-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Champion Park (main building, ticket office)",
+    "by": [],
+    "note": "Station building on the road bridge at the west end of the platforms, on Champion Park (south side; Kings College Hospital that way). Platforms are in a cutting below."
+   },
+   {
+    "name": "Windsor Walk",
+    "by": [],
+    "note": "Second entrance on the north side by Windsor Walk (ticket machines, cycle hub, ramp). Connected to the newer footbridge with lifts, and has steps down to platform 4."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Champion Park (main building)",
+     "via": "steps up to the main building at the west end; or footbridge lift and path along Champion Park"
+    },
+    {
+     "exit": "Windsor Walk",
+     "via": "footbridge with lifts, or steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Champion Park (main building)",
+     "via": "steps up to the road bridge at the west end; or footbridge with lifts"
+    },
+    {
+     "exit": "Windsor Walk",
+     "via": "footbridge with lifts, or steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Champion Park (main building)",
+     "via": "steps up to the road bridge at the west end; or footbridge with lifts"
+    },
+    {
+     "exit": "Windsor Walk",
+     "via": "footbridge with lifts, or steps"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Champion Park (main building)",
+     "via": "steps up to the road bridge at the west end; or footbridge with lifts"
+    },
+    {
+     "exit": "Windsor Walk",
+     "via": "steps up from platform 4, or footbridge lift"
+    }
+   ]
+  },
+  "unsure": "3D drawing; no Entrance/Exit arrows except small ones at the main building. Both exits are above platform level (cutting), so none is on the level. The newer footbridge (lifts to platform 1, platforms 2/3 and platform 4) links Windsor Walk to a long ramped path along the Champion Park side back to the main building. Compass: south to the left, north to the right as drawn."
+ },
+ "ELY": {
+  "map_files": [
+   "ELY-2.png",
+   "ELY-3.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Main entrance (car park, taxis, rail replacement buses)",
+    "by": [
+     "1"
+    ],
+    "note": "'ENTRANCE' through the ticket gates beside the ticket office on platform 1, onto the forecourt and car park."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Main entrance (car park, taxis, rail replacement buses)",
+     "via": "level"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Main entrance (car park, taxis, rail replacement buses)",
+     "via": "subway, ramps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Main entrance (car park, taxis, rail replacement buses)",
+     "via": "subway, ramps"
+    }
+   ]
+  },
+  "unsure": "Two 3D views of the same station. Only one labelled entrance. Platforms 2 and 3 are an island reached by ramps down to a subway and up to platform 1. No exit on the far (platform 3, field) side. The south end of platform 1 also runs alongside the car park and bicycle shelters (accessible parking bays), but no exit is labelled there."
+ },
+ "FLT": {
+  "map_files": [
+   "FLT-1.png"
+  ],
+  "ignored": [
+   "FLT-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Forecourt (ticket office, car park, taxis)",
+    "by": [
+     "4"
+    ],
+    "note": "Two Entrance/Exit arrows on the platform 4 side: one straight off platform 4 to the forecourt, one through the ticket office building; both onto the forecourt with car park, taxi rank and drop-off."
+   },
+   {
+    "name": "The Avenue",
+    "by": [],
+    "note": "Steps down from the east end of the footbridge to The Avenue (the road over the line), on the platform 4 side of the footbridge."
+   }
+  ],
+  "routes": {
+   "4": [
+    {
+     "exit": "Forecourt (ticket office, car park, taxis)",
+     "via": "level"
+    },
+    {
+     "exit": "The Avenue",
+     "via": "footbridge, steps"
+    }
+   ],
+   "1": [
+    {
+     "exit": "Forecourt (ticket office, car park, taxis)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "The Avenue",
+     "via": "footbridge, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Forecourt (ticket office, car park, taxis)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "The Avenue",
+     "via": "footbridge, steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Forecourt (ticket office, car park, taxis)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "The Avenue",
+     "via": "footbridge, steps"
+    }
+   ]
+  },
+  "unsure": "No exit shown on the platform 1 side. Footbridge has steps only (no lifts shown). The Avenue exit: the steps at the footbridge's end with an arrow onto The Avenue; whether they go from the footbridge or from platform 4 level isn't fully clear, but they sit beside the footbridge, not the platform."
+ },
+ "GMT": {
+  "map_files": [
+   "GMT-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Car park",
+    "by": [
+     "1"
+    ],
+    "note": "Exit at the end of platform 1, down a ramp onto the car park beside the platform."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Car park",
+     "via": "level, ramp"
+    }
+   ]
+  },
+  "unsure": "The map has no station name and shows only one platform (Platform 1) with a single track, but the map data says 4 platforms: this may not be the right map for GMT, or shows only part of the station. Check before using."
+ },
+ "HDW": {
+  "map_files": [
+   "HDW-1.png"
+  ],
+  "ignored": [
+   "HDW-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Crescent West (ticket office)",
+    "by": [
+     "4"
+    ],
+    "note": "Entrance/exit arrows by the ticket office at the south-west end of platform 4, onto Crescent West (bus stop there)."
+   },
+   {
+    "name": "Bartrams Lane (ramp)",
+    "by": [
+     "4"
+    ],
+    "note": "Entrance/exit from platform 4 up a ramp to Bartrams Lane and the footpath."
+   }
+  ],
+  "routes": {
+   "4": [
+    {
+     "exit": "Crescent West (ticket office)",
+     "via": "level"
+    },
+    {
+     "exit": "Bartrams Lane (ramp)",
+     "via": "level, ramp"
+    }
+   ],
+   "1": [
+    {
+     "exit": "Crescent West (ticket office)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "Bartrams Lane (ramp)",
+     "via": "footbridge, steps"
+    }
+   ]
+  },
+  "unsure": "Platforms 2 and 3 are an island where no trains are scheduled to stop (footbridge has steps to it). No exit on the platform 1 side. Footbridge has steps only; it lands by the ticket office at the platform 4 end."
+ },
+ "HNH": {
+  "map_files": [
+   "HNH-1-1.png",
+   "HNH-1-2.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Railton Road (main entrance)",
+    "by": [],
+    "note": "Ground-level entrance hall beneath the platforms (ticket office, ticket machines), main entrance/exit arrow onto Railton Road. Two more entrance/exit arrows on the west side of the hall (by the photo booth and retail unit) lead out towards Railton Road as well."
+   },
+   {
+    "name": "Milkwood Road (via underpass)",
+    "by": [],
+    "note": "The underpass beneath the platforms runs from the entrance hall to the Milkwood Road side (cycle rack at that end)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Railton Road (main entrance)",
+     "via": "steps or lift down to the entrance hall"
+    },
+    {
+     "exit": "Milkwood Road (via underpass)",
+     "via": "steps or lift down, then underpass"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Railton Road (main entrance)",
+     "via": "steps or lift down to the entrance hall"
+    },
+    {
+     "exit": "Milkwood Road (via underpass)",
+     "via": "steps or lift down, then underpass"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Railton Road (main entrance)",
+     "via": "steps or lift down to the entrance hall"
+    },
+    {
+     "exit": "Milkwood Road (via underpass)",
+     "via": "steps or lift down, then underpass"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Railton Road (main entrance)",
+     "via": "steps or lift down to the entrance hall"
+    },
+    {
+     "exit": "Milkwood Road (via underpass)",
+     "via": "steps or lift down, then underpass"
+    }
+   ]
+  },
+  "unsure": "3D drawings. Platforms are raised: two island platforms (1/2 and 3/4), each with stairs and a lift down to the entrance hall. The Milkwood Road end of the underpass has no explicit Entrance/Exit arrow (only a cycle rack and the road), so that exit is inferred. The two smaller arrows on the west side may be separate doors onto the Railton Road pavement."
+ },
+ "HUL": {
+  "map_files": [
+   "HUL-1-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Anlaby Road",
+    "by": [],
+    "note": "Entrance/exit from the south end of the east concourse onto Anlaby Road (drop-off point there)."
+   },
+   {
+    "name": "Ferensway",
+    "by": [],
+    "note": "Entrance/exit on the east side by the Visit Hull Hub, towards Ferensway (taxi rank)."
+   },
+   {
+    "name": "Margaret Moxon Way (bus station side)",
+    "by": [],
+    "note": "Entrance/exit at the north-east corner (ticket office area), towards the bus station and Margaret Moxon Way."
+   },
+   {
+    "name": "West end of north corridor",
+    "by": [],
+    "note": "Entrance/exit at the west end of the corridor along the north side (past the British Transport Police), near a cycle rack."
+   }
+  ],
+  "routes": {
+   "2": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ],
+   "6": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ],
+   "7": [
+    {
+     "exit": "Anlaby Road",
+     "via": "concourse"
+    },
+    {
+     "exit": "Ferensway",
+     "via": "concourse"
+    },
+    {
+     "exit": "Margaret Moxon Way (bus station side)",
+     "via": "concourse"
+    },
+    {
+     "exit": "West end of north corridor",
+     "via": "concourse"
+    }
+   ]
+  },
+  "unsure": "Terminus: platforms 2 to 7 end at the east concourse. Platform 1 is not shown on the map (map data says 7 platforms). Exit names are not given on the map; named here from the nearest road. North is up."
+ },
+ "KET": {
+  "map_files": [
+   "KET-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Station Road",
+    "by": [
+     "1"
+    ],
+    "note": "Two Entrance/Exit arrows onto Station Road on the platform 1 side: one through the ticket office building, one straight off platform 1 beside the toilets (west of the building). Taxi rank and drop-off point on Station Road."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Station Road",
+     "via": "level"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Station Road",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Station Road",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Station Road",
+     "via": "footbridge, steps or lift"
+    }
+   ]
+  },
+  "unsure": "No exit on the platform 4 side. A separate arrow with steps at the south-east corner leads to the car park off Station Road (left out as car-park access). Platforms 2/3 are one island."
+ },
+ "LEA": {
+  "map_files": [
+   "LEA-1.png"
+  ],
+  "ignored": [
+   "LEA-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Station Road (ticket office)",
+    "by": [
+     "4"
+    ],
+    "note": "Two Entrance/Exit arrows on the platform 4 side onto Station Road: one through the ticket office building, one beside it (by the accessible toilet)."
+   },
+   {
+    "name": "Platform 1 side (ramp to car park)",
+    "by": [
+     "1"
+    ],
+    "note": "Entrance/exit off platform 1 via a ramp and steps to the car park on the far side of the line (ticket machine, cycle racks there); no road named."
+   }
+  ],
+  "routes": {
+   "4": [
+    {
+     "exit": "Station Road (ticket office)",
+     "via": "level"
+    },
+    {
+     "exit": "Platform 1 side (ramp to car park)",
+     "via": "footbridge, steps"
+    }
+   ],
+   "1": [
+    {
+     "exit": "Platform 1 side (ramp to car park)",
+     "via": "level, ramp"
+    },
+    {
+     "exit": "Station Road (ticket office)",
+     "via": "footbridge, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Station Road (ticket office)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "Platform 1 side (ramp to car park)",
+     "via": "footbridge, steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Station Road (ticket office)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "Platform 1 side (ramp to car park)",
+     "via": "footbridge, steps"
+    }
+   ]
+  },
+  "unsure": "Footbridge appears to have steps only. The platform 1 side exit opens onto a car park area; the road beyond it isn't named on the map. Platforms 2/3 are one island."
+ },
+ "LVC": {
+  "map_files": [
+   "LVC-1.png",
+   "LVC-2.png",
+   "LVC-3.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Shopping centre (Ranelagh Street)",
+    "by": [],
+    "note": "Main exit from the ticket hall (concourse level) into the shopping centre, which gives step-free access through to Ranelagh Street."
+   },
+   {
+    "name": "Fairclough Street (passageway)",
+    "by": [],
+    "note": "Exit from the concourse down steps into a passageway onto Fairclough Street (west side)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Shopping centre (Ranelagh Street)",
+     "via": "escalator, steps or lift up to the concourse"
+    },
+    {
+     "exit": "Fairclough Street (passageway)",
+     "via": "escalator, steps or lift up to the concourse, then steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Shopping centre (Ranelagh Street)",
+     "via": "escalator, steps or lift up to the concourse"
+    },
+    {
+     "exit": "Fairclough Street (passageway)",
+     "via": "escalator, steps or lift up to the concourse, then steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Shopping centre (Ranelagh Street)",
+     "via": "escalator or lift up to the concourse"
+    },
+    {
+     "exit": "Fairclough Street (passageway)",
+     "via": "escalator or lift up to the concourse, then steps"
+    }
+   ]
+  },
+  "unsure": "Underground station: three plans (concourse; Northern Line platforms 1 and 2, an island; Wirral Line platform 3, deeper). All exits are at concourse level, none on any platform. The Fairclough Street exit is reached by steps down into the passageway (not step-free)."
+ },
+ "MIL": {
+  "map_files": [
+   "MIL-1.png"
+  ],
+  "ignored": [
+   "MIL-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Ticket office (bus station, car park, taxis)",
+    "by": [
+     "1"
+    ],
+    "note": "Ticket office building beside platform 1 (west side); Entrance/Exit arrow down steps to the bus stops, car park and taxi rank. The subway also comes up into this building."
+   },
+   {
+    "name": "Platform 4 side",
+    "by": [
+     "4"
+    ],
+    "note": "Entrance/exit arrow through a gate (ticket machine) off platform 4 onto the road on the east side; platform 4 is marked 'Platform not in use' but the exit is reached from the subway via platform 4."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Ticket office (bus station, car park, taxis)",
+     "via": "level, then steps"
+    },
+    {
+     "exit": "Platform 4 side",
+     "via": "subway, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Ticket office (bus station, car park, taxis)",
+     "via": "subway, steps"
+    },
+    {
+     "exit": "Platform 4 side",
+     "via": "subway, steps"
+    }
+   ]
+  },
+  "unsure": "Platforms 3 and 4 are 'not in use'; platform 2 is an island with platform 3. The east (platform 4) exit's street isn't named. Steps shown throughout; no lifts. The ticket office exit has steps down to the street side (another set of steps at the top of the map, by the bus area)."
+ },
+ "NBY": {
+  "map_files": [
+   "NBY-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Station Road",
+    "by": [
+     "1"
+    ],
+    "note": "Entrance on the platform 1 (south) side through ticket gates at the west end of the station building, onto Station Road (taxis, Car Park 1)."
+   },
+   {
+    "name": "North side (ticket office, car parks)",
+    "by": [
+     "2",
+     "3"
+    ],
+    "note": "Entrance through the north-side station building with the ticket office, off platform 2 via ticket gates; leads to the car parks on that side (multi-storey under construction, temporary car park via steps)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Station Road",
+     "via": "level"
+    },
+    {
+     "exit": "North side (ticket office, car parks)",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "2": [
+    {
+     "exit": "North side (ticket office, car parks)",
+     "via": "level"
+    },
+    {
+     "exit": "Station Road",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "3": [
+    {
+     "exit": "North side (ticket office, car parks)",
+     "via": "level"
+    },
+    {
+     "exit": "Station Road",
+     "via": "footbridge, steps or lift"
+    }
+   ]
+  },
+  "unsure": "Platform 3 is a bay at the east end on the north side, beside platform 2's building; assumed on the level with the north exit. No road named on the north side. Bridge at the west end has steps and lifts on both sides."
+ },
+ "NWX": {
+  "map_files": [
+   "NWX-1-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Amersham Vale (ticket hall)",
+    "by": [
+     "C",
+     "D"
+    ],
+    "note": "Main entrance/exit through the ticket hall and gates at the west end, onto Amersham Vale; the ticket hall is at the end of the C/D island platform."
+   },
+   {
+    "name": "Amersham Vale (side path)",
+    "by": [
+     "D"
+    ],
+    "note": "Second Entrance/Exit arrow onto Amersham Vale further south, reached by a path/steps from the platform D end beside the ticket hall."
+   }
+  ],
+  "routes": {
+   "C": [
+    {
+     "exit": "Amersham Vale (ticket hall)",
+     "via": "level"
+    },
+    {
+     "exit": "Amersham Vale (side path)",
+     "via": "level, steps"
+    }
+   ],
+   "D": [
+    {
+     "exit": "Amersham Vale (ticket hall)",
+     "via": "level"
+    },
+    {
+     "exit": "Amersham Vale (side path)",
+     "via": "level, steps"
+    }
+   ],
+   "A": [
+    {
+     "exit": "Amersham Vale (ticket hall)",
+     "via": "footbridge, steps or lift; or subway"
+    }
+   ],
+   "B": [
+    {
+     "exit": "Amersham Vale (ticket hall)",
+     "via": "footbridge, steps or lift; or subway"
+    }
+   ]
+  },
+  "unsure": "Platforms are lettered A to D on the map (A/B and C/D are islands). All exits are on the Amersham Vale (west) end; nothing on the New Cross Road or far side. Whether the second arrow is a separate street door or part of the same forecourt isn't clear. A subway (with steps) also links the islands."
+ },
+ "PMS": {
+  "map_files": [
+   "PMS-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Station Entrance (forecourt, Commercial Road)",
+    "by": [],
+    "note": "Main 'Station Entrance' from the concourse onto the forecourt (taxis, drop-off point) and Commercial Road."
+   },
+   {
+    "name": "Entrance/Exit (Station Street)",
+    "by": [],
+    "note": "Second 'Entrance/Exit' at the south-west corner of the concourse onto the Station Street side (rail replacement buses and bus stop there)."
+   }
+  ],
+  "routes": {
+   "3": [
+    {
+     "exit": "Station Entrance (forecourt, Commercial Road)",
+     "via": "concourse"
+    },
+    {
+     "exit": "Entrance/Exit (Station Street)",
+     "via": "concourse"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Station Entrance (forecourt, Commercial Road)",
+     "via": "concourse"
+    },
+    {
+     "exit": "Entrance/Exit (Station Street)",
+     "via": "concourse"
+    }
+   ],
+   "1": [
+    {
+     "exit": "Station Entrance (forecourt, Commercial Road)",
+     "via": "steps or lift down to the concourse"
+    },
+    {
+     "exit": "Entrance/Exit (Station Street)",
+     "via": "steps or lift down to the concourse"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Station Entrance (forecourt, Commercial Road)",
+     "via": "steps or lift down to the concourse"
+    },
+    {
+     "exit": "Entrance/Exit (Station Street)",
+     "via": "steps or lift down to the concourse"
+    }
+   ]
+  },
+  "unsure": "Platforms 3 and 4 are low-level terminal platforms ending at the concourse; platforms 1 and 2 are a high-level island (through line to Portsmouth Harbour) reached by stairs and lifts from the concourse. Small isometric map; read from an enlargement."
+ },
+ "RAV": {
+  "map_files": [
+   "RAV-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Sloped pathway (Main Street / Access Road)",
+    "by": [
+     "2"
+    ],
+    "note": "Exit at the west end of platform 2 up a sloped pathway to Main Street and the access road (Car Park 2)."
+   },
+   {
+    "name": "Ramp to the Ravenglass and Eskdale Railway side",
+    "by": [
+     "2"
+    ],
+    "note": "Exit down a ramp at the east end of platform 2, towards the miniature railway, its ticket shop and Car Park 2."
+   },
+   {
+    "name": "Car Park 1 / Station Hill",
+    "by": [
+     "1"
+    ],
+    "note": "Exit at the west end of platform 1 onto Car Park 1 and Station Hill."
+   },
+   {
+    "name": "Pathway to the National Park car park",
+    "by": [
+     "1"
+    ],
+    "note": "Exit at the east end of platform 1 down a pathway to the National Park car park."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Car Park 1 / Station Hill",
+     "via": "level"
+    },
+    {
+     "exit": "Pathway to the National Park car park",
+     "via": "level, pathway"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Sloped pathway (Main Street / Access Road)",
+     "via": "level, sloped path"
+    },
+    {
+     "exit": "Ramp to the Ravenglass and Eskdale Railway side",
+     "via": "level, ramp"
+    }
+   ]
+  },
+  "unsure": "No footbridge or crossing between platforms 1 and 2 is drawn; an 'Over bridge for Eskdale Miniature Railway' is shown at the east end (likely a way across, but not certain it's a public footbridge). Map data says 3 platforms; only 1 and 2 are numbered (the miniature railway's platform isn't)."
+ },
+ "RYR": {
+  "map_files": [
+   "RYR-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Station entrance (pay and display car park, Station Close)",
+    "by": [
+     "1"
+    ],
+    "note": "'Station entrance' at the south end of the station building on platform 1, onto the pay and display car park and Station Close (rail replacement buses for planned work stop here)."
+   },
+   {
+    "name": "Steps up to St John's Hill",
+    "by": [
+     "1"
+    ],
+    "note": "Steps at the north end of platform 1 (by the bridge) up to St John's Hill / Station Close junction."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Station entrance (pay and display car park, Station Close)",
+     "via": "level"
+    },
+    {
+     "exit": "Steps up to St John's Hill",
+     "via": "level, steps"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Station entrance (pay and display car park, Station Close)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "Steps up to St John's Hill",
+     "via": "footbridge, steps"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Station entrance (pay and display car park, Station Close)",
+     "via": "footbridge, steps"
+    },
+    {
+     "exit": "Steps up to St John's Hill",
+     "via": "footbridge, steps"
+    }
+   ]
+  },
+  "unsure": "Platforms 2 and 3 are an island ('limited use' on platform 3) reached by a footbridge with steps at the south end. The steps at the north end may be a public path up to St John's Hill rather than a station exit as such; no exit arrows on the map. No exits on the far (island) side."
+ },
+ "SEV": {
+  "map_files": [
+   "SEV-1-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "London Road",
+    "by": [],
+    "note": "From the booking hall on the road-level overbridge, a walkway at its west end leads out to London Road."
+   },
+   {
+    "name": "Station forecourt (car parks, taxi rank)",
+    "by": [],
+    "note": "Entrance/exit arrow beside the ticket office on the overbridge, onto the forecourt with blue badge parking, short stay car park and taxi rank."
+   },
+   {
+    "name": "Oakhill Road side (season ticket car park)",
+    "by": [],
+    "note": "Entrance/exit at the east end of the overbridge (ticket machine there), towards the season ticket holders car park and Oakhill Road."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "London Road",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Station forecourt (car parks, taxi rank)",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Oakhill Road side (season ticket car park)",
+     "via": "steps or lift up to the overbridge"
+    }
+   ],
+   "2": [
+    {
+     "exit": "London Road",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Station forecourt (car parks, taxi rank)",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Oakhill Road side (season ticket car park)",
+     "via": "steps or lift up to the overbridge"
+    }
+   ],
+   "3": [
+    {
+     "exit": "London Road",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Station forecourt (car parks, taxi rank)",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Oakhill Road side (season ticket car park)",
+     "via": "steps or lift up to the overbridge"
+    }
+   ],
+   "4": [
+    {
+     "exit": "London Road",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Station forecourt (car parks, taxi rank)",
+     "via": "steps or lift up to the overbridge"
+    },
+    {
+     "exit": "Oakhill Road side (season ticket car park)",
+     "via": "steps or lift up to the overbridge"
+    }
+   ]
+  },
+  "unsure": "3D drawing. The platforms are in a cutting below the overbridge: two islands (1/2 and 3/4, each with A sections at the south end: 1A, 2A, 3A, 4A). Stairs and lifts from both islands up to the overbridge; which lift serves which island isn't fully clear. Map data says 6 platforms; the map shows 1 to 4 (plus A sections)."
+ },
+ "SNF": {
+  "map_files": [
+   "SNF-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Hutton Road (entrance, ticket office)",
+    "by": [],
+    "note": "The only labelled ENTRANCE: the ticket office and shop at street level on Hutton Road (buses, taxis), at the west end below the platforms. A subway behind the ticket gates has stairs and a lift up to each island platform."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "6": [
+    {
+     "exit": "Hutton Road (entrance, ticket office)",
+     "via": "subway, steps or lift"
+    }
+   ]
+  },
+  "unsure": "3D drawing. Island platforms 1/2, 3/4 and 5/6, each with stairs and a lift from the subway (platform 6 is on the far side of the 5/6 island; its lift/stairs appear shared with 5). No exit drawn to Mount Road or the car park on the north side (fenced). Platform 6 labelling (PL 6 beside PL 5 on the south-east) read from the drawing; not certain which island it belongs to."
+ },
+ "STA": {
+  "map_files": [
+   "STA-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Station Road (ticket hall)",
+    "by": [
+     "1"
+    ],
+    "note": "The only exit: through the ticket hall off platform 1 onto the forecourt and Station Road (taxis, drop-off, multi-storey car park; Railway Street and Victoria Road beyond)."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "level"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "5": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "6a": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "footbridge, steps or lift"
+    }
+   ],
+   "6b": [
+    {
+     "exit": "Station Road (ticket hall)",
+     "via": "footbridge, steps or lift"
+    }
+   ]
+  },
+  "unsure": "No station name on the map, but the layout matches Stafford (platforms 1, 3, 4, 5, 6a, 6b). Platform 2 isn't shown. Footbridges have steps and lifts. No exit on the far (platform 5/6) side."
+ },
+ "TAU": {
+  "map_files": [
+   "TAU-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "North entrance (Station Road)",
+    "by": [
+     "5",
+     "6"
+    ],
+    "note": "Entrance/exit through ticket gates and the north-side building (cafe, ticket office, toilets) off the platform 5/6 side, onto the road signed 'Taunton Station' leading to Station Road (buses, taxis)."
+   },
+   {
+    "name": "South entrance (station building, station parking)",
+    "by": [
+     "1",
+     "2"
+    ],
+    "note": "Entrance/exit through ticket gates and the south-side ticket office/station building off the platform 2 side, onto the station parking (bus stop there)."
+   }
+  ],
+  "routes": {
+   "5": [
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "level"
+    },
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "6": [
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "level"
+    },
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "2": [
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "level"
+    },
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "1": [
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "level"
+    },
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "3": [
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "subway, steps or lift"
+    },
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "subway, steps or lift"
+    }
+   ],
+   "4": [
+    {
+     "exit": "North entrance (Station Road)",
+     "via": "subway, steps or lift"
+    },
+    {
+     "exit": "South entrance (station building, station parking)",
+     "via": "subway, steps or lift"
+    }
+   ]
+  },
+  "unsure": "Platform 1 appears to be a bay at the west end of the south platform (same platform as 2), and 6 shares the north platform with 5; read from the number positions, not labelled explicitly. Platforms 3/4 are an island. North is up."
+ },
+ "WAE": {
+  "map_files": [
+   "WAE-1-1.png",
+   "WAE-1-2.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "To London Waterloo station (walkway)",
+    "by": [],
+    "note": "Elevated walkway from the west end of the platforms across Waterloo Road to London Waterloo station (Entrance/Exit arrow at its far end)."
+   },
+   {
+    "name": "Sandell Street",
+    "by": [],
+    "note": "Spiral staircase down from the walkway (by the ticket gates) to Sandell Street (Entrance/Exit arrow)."
+   },
+   {
+    "name": "To Southwark Underground station",
+    "by": [],
+    "note": "Stairs down from the east end of the platforms \"to Southwark Underground station\" (one stair from the A/B island, others from C/D); interchange route, street exit there not shown."
+   }
+  ],
+  "routes": {
+   "A": [
+    {
+     "exit": "To London Waterloo station (walkway)",
+     "via": "walkway at the west end"
+    },
+    {
+     "exit": "Sandell Street",
+     "via": "walkway, then steps down"
+    },
+    {
+     "exit": "To Southwark Underground station",
+     "via": "steps down at the east end"
+    }
+   ],
+   "B": [
+    {
+     "exit": "To London Waterloo station (walkway)",
+     "via": "walkway at the west end"
+    },
+    {
+     "exit": "Sandell Street",
+     "via": "walkway, then steps down"
+    },
+    {
+     "exit": "To Southwark Underground station",
+     "via": "steps down at the east end"
+    }
+   ],
+   "C": [
+    {
+     "exit": "To London Waterloo station (walkway)",
+     "via": "walkway at the west end"
+    },
+    {
+     "exit": "Sandell Street",
+     "via": "walkway, then steps down"
+    },
+    {
+     "exit": "To Southwark Underground station",
+     "via": "steps down at the east end"
+    }
+   ],
+   "D": [
+    {
+     "exit": "To London Waterloo station (walkway)",
+     "via": "walkway at the west end"
+    },
+    {
+     "exit": "Sandell Street",
+     "via": "walkway, then steps down"
+    },
+    {
+     "exit": "To Southwark Underground station",
+     "via": "steps down at the east end"
+    }
+   ]
+  },
+  "unsure": "Platforms are lettered A to D (elevated; A/B and C/D islands as drawn, walkways \"to platform A\" and \"to platforms B-D\"). The Southwark Underground stairs are a link to the Tube station, which also has street exits, but the map doesn't show them. No lifts shown."
+ },
+ "WHP": {
+  "map_files": [
+   "WHP-1-1.png"
+  ],
+  "ignored": [
+   "WHP-3-1.png (rail replacement bus leaflet)"
+  ],
+  "exits": [
+   {
+    "name": "Iverson Road (ticket office)",
+    "by": [],
+    "note": "Main entrance building with the ticket office and gates on Iverson Road (south side, several Entrance/Exit arrows), at footbridge level above the platforms."
+   },
+   {
+    "name": "Black Path (north side, gateline)",
+    "by": [],
+    "note": "Gateline with ticket machine at the north-east end of the east footbridge, onto Black Path (the footpath along the north side; arrows at both ends of the path). The west footbridge also reaches Black Path."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Iverson Road (ticket office)",
+     "via": "footbridge, steps or lift"
+    },
+    {
+     "exit": "Black Path (north side, gateline)",
+     "via": "footbridge, steps (east footbridge); or west footbridge with lifts to Black Path"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Iverson Road (ticket office)",
+     "via": "footbridge, steps or lift"
+    },
+    {
+     "exit": "Black Path (north side, gateline)",
+     "via": "footbridge, steps (east footbridge); or west footbridge with lifts to Black Path"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Iverson Road (ticket office)",
+     "via": "footbridge, steps or lift"
+    },
+    {
+     "exit": "Black Path (north side, gateline)",
+     "via": "footbridge, steps (east footbridge); or west footbridge with lifts to Black Path"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Iverson Road (ticket office)",
+     "via": "footbridge, steps or lift"
+    },
+    {
+     "exit": "Black Path (north side, gateline)",
+     "via": "footbridge, steps (east footbridge); or west footbridge with lifts to Black Path"
+    }
+   ]
+  },
+  "unsure": "3D drawing. Platforms are in a cutting: 1 (north side), 2/3 island, 4 (south side). Two footbridges: the west one has lifts to each platform and steps, linking Iverson Road and Black Path; the east one has steps only and leads to the Black Path gateline. Whether the west footbridge has its own gateline onto Black Path isn't clear."
+ },
+ "WSA": {
+  "map_files": [
+   "WSA-1.png"
+  ],
+  "ignored": [],
+  "exits": [
+   {
+    "name": "Booker Avenue (ticket hall)",
+    "by": [],
+    "note": "The only exit: through the ticket hall onto Booker Avenue, at the west end. The ticket hall opens off the bridge (door between them), which every platform reaches by steps."
+   }
+  ],
+  "routes": {
+   "1": [
+    {
+     "exit": "Booker Avenue (ticket hall)",
+     "via": "steps to the bridge, then the ticket hall"
+    }
+   ],
+   "2": [
+    {
+     "exit": "Booker Avenue (ticket hall)",
+     "via": "steps to the bridge, then the ticket hall"
+    }
+   ],
+   "3": [
+    {
+     "exit": "Booker Avenue (ticket hall)",
+     "via": "steps to the bridge, then the ticket hall"
+    }
+   ],
+   "4": [
+    {
+     "exit": "Booker Avenue (ticket hall)",
+     "via": "steps to the bridge, then the ticket hall"
+    }
+   ]
+  },
+  "unsure": "No station name on the map (layout read as West Allerton: platforms 1 to 4, Booker Ave). Not clear whether the bridge is above or below platform level (no up/down shown); \"steps\" from each platform to it. The ticket hall sits beside platform 4's end but is reached through the bridge, not straight off platform 4. Platforms 2/3 an island; no lifts shown."
+ }
+}

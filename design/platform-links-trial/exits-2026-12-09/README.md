@@ -10,5 +10,5 @@ aren't kept, as agreed in November: only the information about public exits is u
 of station usage, April 2025 to March 2026, downloaded from dataportal.orr.gov.uk), busiest first. The list for John:
 `design/platform-directions/mid-maps-2026-12-09.md`. Nothing from these readings is on the page yet.
 
-About usage (John, December 9th 2026): one five-hour usage limit read about 176 stations; plan on about 125 a
+About usage (John, December 9th 2026): one five-hour usage limit read about 176 stations; agreed: 125 stations a
 limit, keeping the rest for comparing and discussing.

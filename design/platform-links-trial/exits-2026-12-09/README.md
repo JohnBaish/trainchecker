@@ -31,8 +31,9 @@ limit, keeping the rest for comparing and discussing.
      draft corrections about ten at a time, as Stoke was (a `reading`, `line`, `say` in the three corrections files),
      for John to check, then rebuild and merge.
   3. Groups B (88) and C (49) in the same list.
-  4. Read `batch-11.json` and `batch-12.json` (58 stations) with `maps-brief.md`, saving after every station, then
-     `compare.py` again.
+  4. Done December 13th 2026: `batch-11.json` and `batch-12.json` (58 stations) read into `maps-read-mid-11.json` and
+     `-12.json`; compared in `design/platform-directions/mid-maps-2026-12-13.md` (25 the same, Group A 6, Group B 27).
+     All 357 maps now read.
 - **Rebuilding the tables** (from `design/platform-links-trial`): `build_exits_table.py`, `apply_links_overrides.py`,
   `merge_halves.py` (commands in the trainchecker notes, `CLAUDE.md` log of November 24th to December 9th), then
   `npm run check`, `tsc -b`, lint, build.

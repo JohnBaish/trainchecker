@@ -76,6 +76,15 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 13th 2026: the last 58 mid-sized maps read (notes only, straight to `main`; Claude Code)
+
+- **John:** read the remaining 58 while he travels. Four helpers, about 15 each (well under the 125 a limit), saved in
+  `exits-2026-12-09/maps-read-mid-11.json` and `-12.json`; all 357 maps with three to seven platforms now read. Compared
+  with the page in `design/platform-directions/mid-maps-2026-12-13.md`, busiest first: 25 the same, Group A 6 (an exit the
+  page doesn't know: Birmingham Moor Street, Upminster, Bradford Forster Square, Rainham (Kent), Keighley, Filton Abbey
+  Wood), Group B 27 (Marylebone first). Nothing changed on the page. Next: these with John, one at a time, then the rest of
+  the December 9th list's Group A (from number 3, Twickenham).
+
 ### December 13th 2026: Basingstoke from its station map; live (`main`; Claude Code)
 
 - **John:** Group A, number 2 (Manchester Victoria, number 1, left: its map looks older than the 2015 rebuild). Basingstoke's

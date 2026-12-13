@@ -623,5 +623,94 @@
    "2": "The car park exit is right there, or you can go down to the subway for the Josiah Wedgwood exit.",
    "3": "The car park exit is right there, or you can go down to the subway for the Josiah Wedgwood exit."
   }
+ },
+ "BSK": {
+  "_who": "John, December 13th 2026: from National Rail's station map (read December 9th): the main exit on the town centre side by platform 1; a rear exit on Vyne Road by platforms 4 and 5 (5 a bay by 4, John); 2 and 3 an island; front and rear joined by the subway. Sentences Claude's drafts, agreed by John.",
+  "reading": {
+   "_why": "John, December 13th 2026 (above).",
+   "exits": [
+    {
+     "name": "the main exit",
+     "by": [
+      "1"
+     ]
+    },
+    {
+     "name": "the rear exit on Vyne Road",
+     "by": [
+      "4",
+      "5"
+     ]
+    }
+   ],
+   "platforms": {
+    "1": [
+     [
+      0,
+      "l"
+     ],
+     [
+      1,
+      "s",
+      "4"
+     ]
+    ],
+    "2": [
+     [
+      0,
+      "s",
+      "1"
+     ],
+     [
+      1,
+      "s",
+      "4"
+     ]
+    ],
+    "3": [
+     [
+      0,
+      "s",
+      "1"
+     ],
+     [
+      1,
+      "s",
+      "4"
+     ]
+    ],
+    "4": [
+     [
+      1,
+      "l"
+     ],
+     [
+      0,
+      "s",
+      "1"
+     ]
+    ],
+    "5": [
+     [
+      1,
+      "l"
+     ],
+     [
+      0,
+      "s",
+      "1"
+     ]
+    ]
+   },
+   "kind": "by"
+  },
+  "line": "At Basingstoke, the main exit is by platform 1, on the town centre side, and there’s a rear exit on Vyne Road by platforms 4 and 5.",
+  "say": {
+   "1": "The main exit is right there, or you can go down to the subway for the rear exit on Vyne Road.",
+   "2": "Go down to the subway and come up by platform 1 for the main exit, or by platform 4 for the rear exit on Vyne Road.",
+   "3": "Go down to the subway and come up by platform 1 for the main exit, or by platform 4 for the rear exit on Vyne Road.",
+   "4": "The rear exit on Vyne Road is right there, or you can go down to the subway for the main exit on the town centre side.",
+   "5": "The rear exit on Vyne Road is right there, or you can go down to the subway for the main exit on the town centre side."
+  }
  }
 }

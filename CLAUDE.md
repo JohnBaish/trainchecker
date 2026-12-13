@@ -76,6 +76,15 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 13th 2026: Basingstoke from its station map; live (`main`; Claude Code)
+
+- **John:** Group A, number 2 (Manchester Victoria, number 1, left: its map looks older than the 2015 rebuild). Basingstoke's
+  map shows a rear exit on Vyne Road by platforms 4 and 5 (5 a bay by 4, John); Claude's drafts agreed. `BSK` in
+  `exits-overrides.json` (a `reading`, `line`, `say`), `to-platform.json` (`say`; platform 5's guide adapted from 4's:
+  "…come up on platform 4, then walk to platform 5") and `links-overrides.json` (`pairs`: 4 and 5, 2 and 3 on the same
+  level, the rest through the subway). The tables rebuilt; only Basingstoke changes.
+- **Checked:** `npm run check` (check-exits 152, check-connection 74), `tsc -b`, lint, build.
+
 ### December 13th 2026: four "university exit" names put back; live (`main`; Claude Code)
 
 - **John:** put back 1 to 4 of the possibly right ones (Moulsecoomb, Strawberry Hill, Portsmouth & Southsea, Lincoln);

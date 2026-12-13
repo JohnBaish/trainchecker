@@ -76,6 +76,16 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 13th 2026: Birmingham Moor Street from its station map; live (`main`; Claude Code)
+
+- **John:** Group A of the last 58, number 1; he doesn't know the station, so Claude's drafts. The map data had four
+  exits all by platform 1 and a platform 5. Now: four platforms (Wikipedia: five, four in use); the main exits in the station
+  building at the end of 2, 3 and 4 (onto Moor Street Queensway and Moor Street); a side exit by platform 1 onto Moor Street
+  Queensway (the map's "Moor Street Ring Way"; the road's name checked by web search); the footbridge from 1. `BMO` in
+  `exits-overrides.json`, `to-platform.json` and `links-overrides.json` (2 to 4 on the same level, 1 over the footbridge).
+  The tables rebuilt; only Moor Street changes.
+- **Checked:** `npm run check` (check-exits 157, check-connection 75), `tsc -b`, lint, build.
+
 ### December 13th 2026: the last 58 mid-sized maps read (notes only, straight to `main`; Claude Code)
 
 - **John:** read the remaining 58 while he travels. Four helpers, about 15 each (well under the 125 a limit), saved in

@@ -130,5 +130,14 @@
    "4": "Platform 4 is right by the rear entrance on Vyne Road. From the main entrance, go down to the subway and come up on platform 4.",
    "5": "Platform 5 is right by the rear entrance on Vyne Road. From the main entrance, go down to the subway and come up on platform 4, then walk to platform 5."
   }
+ },
+ "BMO": {
+  "_who": "John, December 13th 2026: from National Rail's station map (read December 13th): four platforms in use (platform 5 out of use, Wikipedia); the main exits in the station building at the end of platforms 2, 3 and 4, onto Moor Street Queensway and down steps to Moor Street; a side exit by platform 1 onto Moor Street Queensway; the footbridge from platform 1 to the 2 and 3 island. Road name checked by web search. Sentences Claude's drafts, agreed by John (he doesn't know the station well).",
+  "say": {
+   "1": "Platform 1 is right by its own entrance on Moor Street Queensway. From the main entrance, go over the footbridge to platform 1.",
+   "2": "From the main entrance, walk through the station building to platform 2.",
+   "3": "From the main entrance, walk through the station building to platform 3.",
+   "4": "From the main entrance, walk through the station building to platform 4."
+  }
  }
 }

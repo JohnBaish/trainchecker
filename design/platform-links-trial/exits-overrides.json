@@ -712,5 +712,81 @@
    "4": "The rear exit on Vyne Road is right there, or you can go down to the subway for the main exit on the town centre side.",
    "5": "The rear exit on Vyne Road is right there, or you can go down to the subway for the main exit on the town centre side."
   }
+ },
+ "BMO": {
+  "_who": "John, December 13th 2026: from National Rail's station map (read December 13th): four platforms in use (platform 5 out of use, Wikipedia); the main exits in the station building at the end of platforms 2, 3 and 4, onto Moor Street Queensway and down steps to Moor Street; a side exit by platform 1 onto Moor Street Queensway; the footbridge from platform 1 to the 2 and 3 island. Road name checked by web search. Sentences Claude's drafts, agreed by John (he doesn't know the station well).",
+  "reading": {
+   "_why": "John, December 13th 2026 (above).",
+   "exits": [
+    {
+     "name": "the main exits",
+     "by": [
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "name": "the platform 1 exit on Moor Street Queensway",
+     "by": [
+      "1"
+     ]
+    }
+   ],
+   "platforms": {
+    "1": [
+     [
+      1,
+      "l"
+     ],
+     [
+      0,
+      "b",
+      "2"
+     ]
+    ],
+    "2": [
+     [
+      0,
+      "l"
+     ],
+     [
+      1,
+      "b",
+      "1"
+     ]
+    ],
+    "3": [
+     [
+      0,
+      "l"
+     ],
+     [
+      1,
+      "b",
+      "1"
+     ]
+    ],
+    "4": [
+     [
+      0,
+      "l"
+     ],
+     [
+      1,
+      "b",
+      "1"
+     ]
+    ]
+   },
+   "kind": "by"
+  },
+  "line": "At Birmingham Moor Street, the main exits are in the station building at the end of platforms 2, 3 and 4, onto Moor Street Queensway and Moor Street, and there’s another exit by platform 1.",
+  "say": {
+   "1": "There’s an exit right there, onto Moor Street Queensway, or you can go over the footbridge to the station building for the main exits.",
+   "2": "Walk to the end of the platform for the main exits in the station building.",
+   "3": "Walk to the end of the platform for the main exits in the station building.",
+   "4": "Walk to the end of the platform for the main exits in the station building."
+  }
  }
 }

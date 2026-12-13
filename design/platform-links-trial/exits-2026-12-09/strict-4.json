@@ -1,0 +1,2758 @@
+{
+ "ACT": {
+  "exits": [
+   {
+    "name": "Station Hill",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": "the footpath to Ascot Racecourse",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s",
+     "1"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "s",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s",
+     "1"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "s",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "2/3 an island; subway (steps) or lifted footbridge to platform 1. The South Ascot Village path isn't shown as a way out from the station."
+ },
+ "BAL": {
+  "exits": [
+   {
+    "name": "Balham Station Road",
+    "by": []
+   },
+   {
+    "name": "Oakmead Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ]
+  },
+  "kind": "below",
+  "hours": {
+   "1": "Monday to Friday, peak times only"
+  },
+  "note": "Islands 1/2 and 3/4, steps down to the subway. Platform 4 used only during engineering works."
+ },
+ "BDQ": {
+  "exits": [
+   {
+    "name": "School Road",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "1",
+     "2"
+    ]
+   },
+   {
+    "name": "the town centre footpath",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "c"
+    ],
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "c"
+    ],
+    [
+     0,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "c"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "up",
+   "2": "up",
+   "3": "up"
+  },
+  "note": "Terminus; stairs and lift up from the concourse end of platform 3 to School Road. Car park and footpath both off the forecourt."
+ },
+ "BKM": {
+  "exits": [
+   {
+    "name": "Lower Kings Road",
+    "by": []
+   },
+   {
+    "name": "the access road",
+    "by": []
+   },
+   {
+    "name": "the long stay car park",
+    "by": [
+     "4"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "4": [
+    [
+     2,
+     "l"
+    ],
+    [
+     1,
+     "s"
+    ],
+    [
+     0,
+     "s"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Ticket hall at subway level at the south end of the subway, onto the short stay car park and Lower Kings Road. Map labels the north road only 'Access Road'."
+ },
+ "BNS": {
+  "exits": [
+   {
+    "name": "Station Road",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": "Rocks Lane",
+    "by": [
+     "4"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "2/3 an island. Linked by the lifted footbridge east of Rocks Lane, or the walkway beside the Rocks Lane bridge; unsure whether that walkway also reaches the road."
+ },
+ "BPN": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "6": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "7": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "8": [
+    [
+     0,
+     "c"
+    ]
+   ]
+  },
+  "kind": "concourse",
+  "note": "Terminus; the only exit marked is from the concourse to the car park and road. No exit shown to High Street."
+ },
+ "BTG": {
+  "exits": [
+   {
+    "name": "Fiery Hill Road",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "4"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "4"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "2/3 an island. Footbridge with steps only."
+ },
+ "CHN": {
+  "exits": [
+   {
+    "name": null,
+    "by": []
+   },
+   {
+    "name": "the access ramp",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Main exit by the ticket office, taxis and bus stop, reached by the footbridge. 2/3 an island. Unsure: 3D picture; which platform the access ramp joins isn't certain."
+ },
+ "CMB": {
+  "exits": [
+   {
+    "name": "the square",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Station building on the car park and bus side, reached from every platform by the footbridge (steps or lifts). 2/3 an island."
+ },
+ "CPH": {
+  "exits": [
+   {
+    "name": "King Edward Avenue",
+    "by": [
+     "2"
+    ]
+   },
+   {
+    "name": "the bus station",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b",
+     "2"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "King Edward Avenue: a gate on platform 2 and a ramp at its east end, taken as one exit. Steps up to the bridge at the east end link the platforms; unsure whether it's a footbridge or the road bridge. Platform 1 side also has the car parks and taxis."
+ },
+ "DAR": {
+  "exits": [
+   {
+    "name": "Victoria Road",
+    "by": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "name": "Neasham Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "5": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ],
+   "6": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Main entrance by the clock tower; 2 and 3 are bays on the main island with 1 and 4. 5/6 an island. Neasham Road is the new east building, reached by the footbridge (steps, escalators, lifts)."
+ },
+ "DLJ": {
+  "exits": [
+   {
+    "name": "Dalston Lane",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ]
+   ]
+  },
+  "kind": "above",
+  "updown": {
+   "1": "up",
+   "2": "up",
+   "3": "up",
+   "4": "up"
+  },
+  "note": "Islands 1/2 and 3/4 open off a lower concourse; stairs, escalator or lift up to the street-level entrance."
+ },
+ "EAL": {
+  "exits": [
+   {
+    "name": "The Broadway",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Ticket hall leads straight onto the footbridge (steps or lift). Platforms 1 and 2 used only during disruption and engineering works. Underground platforms left out."
+ },
+ "EPH": {
+  "exits": [
+   {
+    "name": "Elephant Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ]
+   ]
+  },
+  "kind": "below",
+  "updown": {
+   "1": "down",
+   "2": "down",
+   "3": "down",
+   "4": "down"
+  },
+  "note": "Steps down from each platform (2/3 an island) to the concourse under the viaduct. No lifts shown."
+ },
+ "FLT": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": [
+     "4"
+    ]
+   },
+   {
+    "name": "The Avenue",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b",
+     "4"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "4"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "4"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Forecourt with ticket office, car park and taxis off platform 4. Steps down from the footbridge's end to The Avenue. Footbridge steps only."
+ },
+ "GFD": {
+  "exits": [
+   {
+    "name": "Oldfield Lane North",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "2": [
+    [
+     0,
+     "s"
+    ]
+   ]
+  },
+  "kind": "below",
+  "note": "Platform 2 is a bay in the middle of the Central line island; steps or escalator down to the subway and concourse. Central line platforms 1 and 3 left out."
+ },
+ "GOR": {
+  "exits": [
+   {
+    "name": "Gatehampton Road",
+    "by": [
+     "4"
+    ]
+   },
+   {
+    "name": null,
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b",
+     "4"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "4"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "4"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "2/3 an island; footbridge with steps or lifts. Platform 1's exit is a path at its north end, street not named."
+ },
+ "HAC": {
+  "exits": [
+   {
+    "name": "Dalston Lane",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "s"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "s"
+    ]
+   ]
+  },
+  "kind": "below",
+  "note": "2/3 an island. Subway and steps to the concourse on the platform 4 side. No lifts shown."
+ },
+ "HHD": {
+  "exits": [
+   {
+    "name": "the ferry terminal",
+    "by": [
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "the car park",
+    "by": []
+   },
+   {
+    "name": "Access Road",
+    "by": [
+     "1",
+     "2"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     2,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     2,
+     "l"
+    ],
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "c"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Terminus. 2 and 3 meet at the ferry terminal end; the car park exit is through the terminal. Platform 1 out through the access concourse to Access Road; unsure whether the bridge over the harbour is a passenger route."
+ },
+ "HNH": {
+  "exits": [
+   {
+    "name": "Railton Road",
+    "by": []
+   },
+   {
+    "name": "Milkwood Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "s"
+    ]
+   ]
+  },
+  "kind": "below",
+  "updown": {
+   "1": "down",
+   "2": "down",
+   "3": "down",
+   "4": "down"
+  },
+  "note": "Islands 1/2 and 3/4, stairs and lift down to the entrance hall; underpass on to Milkwood Road (inferred, no exit arrow there)."
+ },
+ "HRH": {
+  "exits": [
+   {
+    "name": "North Street",
+    "by": []
+   },
+   {
+    "name": "Station Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Islands 1/2 and 3/4. Main building on North Street (south); Station Road (north) at the top of the footbridge's north steps, no lift that side."
+ },
+ "HYM": {
+  "exits": [
+   {
+    "name": "A8",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "0": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "1": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Concourse spans over all the platforms (stairs, escalators, lifts), then down to the ticket hall on the south side by the A8. No north exit shown."
+ },
+ "IVR": {
+  "exits": [
+   {
+    "name": null,
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Exit by the ticket office below the south end of the footbridge; street not named. Platforms 1 and 2 used only during disruption. Unsure whether platform 1 reaches it on the level."
+ },
+ "LAN": {
+  "exits": [
+   {
+    "name": "the short stay car park",
+    "by": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "3"
+    ]
+   },
+   {
+    "name": null,
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     2,
+     "s"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "l"
+    ],
+    [
+     2,
+     "s"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "l"
+    ],
+    [
+     2,
+     "s"
+    ]
+   ],
+   "4": [
+    [
+     2,
+     "s"
+    ],
+    [
+     0,
+     "s",
+     "3"
+    ]
+   ],
+   "5": [
+    [
+     2,
+     "s"
+    ],
+    [
+     0,
+     "s",
+     "3"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Unsure: the cross-track passage isn't labelled; footbridge or subway can't be told from the map (taken as subway). 1 and 2 are bays beside 3; 4/5 an island. South exit by the ticket office, street not named."
+ },
+ "LTN": {
+  "exits": [
+   {
+    "name": "Parkway Road",
+    "by": []
+   },
+   {
+    "name": "the Luton DART",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "4": "down"
+  },
+  "note": "Forecourt (ticket office, taxis, buses) below platform 4's level: escalators, stairs and lift down from 4 and from the footbridge. The DART side may not be a street exit. 2/3 an island."
+ },
+ "LWS": {
+  "exits": [
+   {
+    "name": "Station Road",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "up",
+   "2": "up",
+   "3": "up",
+   "4": "up",
+   "5": "up"
+  },
+  "note": "Station building on the upper level over the platforms' west end, onto Station Road; steps, ramps or lifts up. 2/3 and 4/5 islands."
+ },
+ "MIA": {
+  "exits": [
+   {
+    "name": "Malaga Avenue",
+    "by": []
+   },
+   {
+    "name": "the taxi rank and bus stop",
+    "by": []
+   },
+   {
+    "name": "the airport",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ]
+  },
+  "kind": "concourse",
+  "updown": {
+   "1": "up",
+   "2": "up",
+   "3": "up",
+   "4": "up"
+  },
+  "note": "Terminus; all platforms reach the ground-floor concourse through the gates. The airport is up by escalator or lift to the upper concourse. Map splits platforms into a and b halves."
+ },
+ "MRW": {
+  "exits": [
+   {
+    "name": "Meridian Way",
+    "by": []
+   },
+   {
+    "name": null,
+    "by": []
+   }
+  ],
+  "platforms": {
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "No platform 1; 2/3 an island. Both exits down steps or lift from the footbridge: east to Meridian Way, west towards the new development (street not named)."
+ },
+ "NFD": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": "Station Road",
+    "by": [
+     "4"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "s",
+     "4"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "s",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Middle platforms disused. Subway between 1 and 4; steps only on platform 4's side."
+ },
+ "NWP": {
+  "exits": [
+   {
+    "name": "Queensway Road",
+    "by": []
+   },
+   {
+    "name": null,
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Station buildings at each end of the bridge (stairs and lifts): south onto Queensway Road, north by the long term car park (street not named). Unsure whether platforms 1 and 4 also reach their buildings on the level. 2/3 an island."
+ },
+ "OXF": {
+  "exits": [
+   {
+    "name": "Botley Road",
+    "by": [
+     "1",
+     "2"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "l"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Main building by platforms 1/2 onto the forecourt (buses, taxis, car parks) by Botley Road; 1 looks like a bay. No exit shown on the platform 4 side. Unsure which side platform 3 is on (taken as over the footbridge)."
+ },
+ "PMR": {
+  "exits": [
+   {
+    "name": "Station Way",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "u"
+    ]
+   ]
+  },
+  "kind": "below",
+  "updown": {
+   "1": "down",
+   "2": "down",
+   "3": "down",
+   "4": "down"
+  },
+  "note": "Platforms on viaducts; stairs down from each to a corridor, then down to the ground-floor concourse. No lifts shown."
+ },
+ "PTH": {
+  "exits": [
+   {
+    "name": "Kings Place",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "4",
+     "5",
+     "6",
+     "7"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "s"
+    ]
+   ],
+   "5": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "s"
+    ]
+   ],
+   "6": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "s"
+    ]
+   ],
+   "7": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "s"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Main concourse (ticket office, forecourt, car park 1, Kings Place) reached by ramps to a passageway under the bridge. The car park exit is car park 2, at the west end where 4 to 7 meet."
+ },
+ "RAY": {
+  "exits": [
+   {
+    "name": "Coombe Lane",
+    "by": []
+   },
+   {
+    "name": "Approach Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "down",
+   "2": "down"
+  },
+  "note": "Islands 1/2 and 3/4. Ramp or steps down from 1/2 to the Coombe Lane entrance; Approach Road at the north end of the footbridge. No lifts drawn."
+ },
+ "RET": {
+  "exits": [
+   {
+    "name": null,
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "One exit, by the main building on platform 1 (taxis, drop-off). 2 via the subway (lifts). Unsure how the low-level platforms 3 and 4 reach it: a footbridge and a path up to the main level."
+ },
+ "RTR": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": []
+   },
+   {
+    "name": "Corporation Street",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ],
+    [
+     1,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "updown": {
+   "1": "down"
+  },
+  "note": "Raised platforms; stairs and lift down into the ground-level building, which has doors to the car park and taxis and to Corporation Street. Unsure whether platform 1's stairs come straight down or via the bridge."
+ },
+ "SCA": {
+  "exits": [
+   {
+    "name": "Westborough",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "c"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "c"
+    ]
+   ]
+  },
+  "kind": "concourse",
+  "note": "Terminus, all on one level. Main building onto the forecourt and Westborough (taxis, buses); a gate by platform 1's end to the car park. 4/5 an island reached round its west end; exact walk not certain."
+ },
+ "SHW": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": []
+   },
+   {
+    "name": "Shawford Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "u"
+    ]
+   ],
+   "2": [
+    [
+     1,
+     "u"
+    ]
+   ],
+   "3": [
+    [
+     1,
+     "u"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "up",
+   "2": "down",
+   "3": "down"
+  },
+  "note": "Steps up from platform 1 to the car park, onto Shawford Road. Stairs down from the 2/3 island to Shawford Road under the bridge. No link between the two sides inside the station shown; no step-free routes."
+ },
+ "SOO": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": "the night entrance",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "l"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "s",
+     "1"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "s",
+     "1"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Main entrance by the ticket office on platform 1, onto the forecourt (buses, taxis, car park); a night entrance at the west end of the building. 2/3 an island; subway (steps) or footbridge (lifts). No exit onto Station Road shown."
+ },
+ "SRC": {
+  "exits": [
+   {
+    "name": "Estreham Road",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": null,
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Second exit at the north end of the footbridge (ticket machine, steps and ramp down), towards Buckingham Road (street not labelled as the exit's). No trains scheduled to stop at 3 and 4. 2/3 an island."
+ },
+ "SUO": {
+  "exits": [
+   {
+    "name": "High Street",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "b"
+    ],
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "above",
+  "note": "Ticket hall at the east end of the footbridge onto High Street; at its north end, gates onto a ramp to the car park, drop-off and High Street. Steps or lifts. 2/3 an island."
+ },
+ "SWA": {
+  "exits": [
+   {
+    "name": "High Street",
+    "by": []
+   },
+   {
+    "name": "Ebenezer Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "c"
+    ]
+   ]
+  },
+  "kind": "concourse",
+  "note": "Terminus; ticket gates to the concourse, main entrance onto High Street, a corner exit onto Ebenezer Road (taxis)."
+ },
+ "THE": {
+  "exits": [
+   {
+    "name": "Station Road (north)",
+    "by": []
+   },
+   {
+    "name": "Station Road (south)",
+    "by": []
+   },
+   {
+    "name": "the car park",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "u"
+    ],
+    [
+     2,
+     "b"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "up",
+   "2": "up"
+  },
+  "note": "Steps up from each platform's east end to Station Road on its bridge over the line. Footbridge (steps or lift) to the ticket office and car park on the south side."
+ },
+ "WAE": {
+  "exits": [
+   {
+    "name": "the walkway to Waterloo",
+    "by": []
+   },
+   {
+    "name": "Sandell Street",
+    "by": []
+   },
+   {
+    "name": "Southwark station",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "A": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "B": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "C": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ],
+   "D": [
+    [
+     0,
+     "c"
+    ],
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "u"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "A": "down",
+   "B": "down",
+   "C": "down",
+   "D": "down"
+  },
+  "note": "Elevated platforms (A/B and C/D islands). Walkway from the west end across Waterloo Road to Waterloo station; spiral stairs down from it to Sandell Street; stairs down at the east end to Southwark Underground (its street exits not shown). No lifts shown."
+ },
+ "WEA": {
+  "exits": [
+   {
+    "name": "Manor Road",
+    "by": [
+     "5"
+    ]
+   }
+  ],
+  "platforms": {
+   "5": [
+    [
+     0,
+     "l"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Platform 5 a bay on the building side (taken as level; not certain). 3/4 an island, footbridge with steps or lift. The east footbridge to Drayton Green Road is emergency exit only, left out."
+ },
+ "WIJ": {
+  "exits": [
+   {
+    "name": "the station approach",
+    "by": []
+   },
+   {
+    "name": "the footpath to Hythe Road",
+    "by": []
+   },
+   {
+    "name": "the footpath to Harrow Road",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b"
+    ]
+   ],
+   "4": [
+    [
+     1,
+     "s"
+    ],
+    [
+     2,
+     "s"
+    ]
+   ],
+   "5": [
+    [
+     1,
+     "s"
+    ],
+    [
+     2,
+     "s"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "note": "Low level 1 to 3: bridges (steps; lift on the west bridge) to the two ticket halls on the station approach off Hythe Road. High level 4/5 island: subways to the footpaths; which subway leads where is not certain (cramped map)."
+ },
+ "WOK": {
+  "exits": [
+   {
+    "name": "Station Approach",
+    "by": [
+     "5",
+     "6"
+    ]
+   },
+   {
+    "name": "High Street",
+    "by": [
+     "1"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     1,
+     "l"
+    ],
+    [
+     0,
+     "b",
+     "5"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b",
+     "5"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "b",
+     "5"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "b",
+     "5"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ],
+   "6": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "b",
+     "1"
+    ]
+   ]
+  },
+  "kind": "by",
+  "note": "Main building on platform 5 (south) onto Station Approach; north entrance on platform 1 onto High Street and The Broadway. 2/4 an island; 3 an east-end bay, 6 a west-end bay; unsure how 3 reaches the footbridge. West footbridge has lifts."
+ },
+ "WSL": {
+  "exits": [
+   {
+    "name": "the car park",
+    "by": [
+     "1"
+    ]
+   },
+   {
+    "name": null,
+    "by": []
+   },
+   {
+    "name": "the shopping centre",
+    "by": []
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "l"
+    ],
+    [
+     1,
+     "u"
+    ],
+    [
+     2,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     2,
+     "u"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     2,
+     "u"
+    ],
+    [
+     0,
+     "b",
+     "1"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "updown": {
+   "1": "up",
+   "2": "up",
+   "3": "up"
+  },
+  "note": "Ticket hall at the east end of the bridge, opening into the shopping centre (whether it also opens onto a street isn't shown). West end of the bridge onto a road with drop-off (not named). 2/3 an island; steps or ramps throughout."
+ },
+ "WYB": {
+  "exits": [
+   {
+    "name": "Station Approach",
+    "by": []
+   },
+   {
+    "name": "the long stay car park",
+    "by": []
+   },
+   {
+    "name": "the long stay car park (ramp)",
+    "by": [
+     "3"
+    ]
+   }
+  ],
+  "platforms": {
+   "1": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ],
+   "3": [
+    [
+     2,
+     "l"
+    ],
+    [
+     0,
+     "b"
+    ],
+    [
+     1,
+     "b"
+    ]
+   ]
+  },
+  "kind": "mixed",
+  "hours": {
+   "2": "10am to 3pm, Monday to Friday"
+  },
+  "note": "Station building at the north-west end of the footbridge; the footbridge also comes down into the long stay car park. 3D drawing: platform order and which lifts serve which platforms aren't certain."
+ }
+}

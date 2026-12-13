@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Next: the station-map exits work, paused December 9th 2026: `design/platform-links-trial/exits-2026-12-09/README.md` ("Where the work paused"). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -75,6 +75,24 @@ given its own branch). Before committing there, run
   copies.
 
 ## Log
+
+### December 13th 2026: 106 more stations from their station maps, by Claude's judgement; live (`main`; Claude Code)
+
+- **John:** after Moor Street, Claude to use its own best judgement on all the remaining stations where the station map
+  and the page disagreed (198 in the two lists). Four helpers wrote each map reading in the strict shape
+  (`exits-2026-12-09/strict-*.json`, their notes in each `note`); `exits-2026-12-09/to_strict.py` writes
+  `exits-2026-11-22/maps-strict-mid.json` (read by the build) and the readings' up or down into `u-directions.json`.
+- **Claude's rule:** use a map reading only where it loses nothing the page already said well: a friendly name ("the town
+  centre exit") is carried to the map's exit on the same street; a station is held back (page unchanged) if one would
+  still be lost or an exit would be unnamed. Also held: Oxford (John confirmed it; the map looks older than Roger Dudman
+  Way), Maidenhead (the reading misses King Street), Ealing Broadway, Theale. A few names tidied (Colchester's north and
+  south exits, Blackfriars' north and Bankside exits, a leading "The" lower case). Grantham (wrong map) and Southport (no
+  numbers) skipped. Result: 106 stations changed, 90 held back.
+- **Review list:** `design/platform-directions/mid-maps-applied-2026-12-13.md` (numbered, busiest first: each changed
+  station's line before and after, and each held station's reason). Nothing checked at a station.
+- **Checked:** all 12 check scripts (check-exits: Twickenham and Maryland now follow their maps; every changed sentence
+  scanned for odd wording; no platform loses its answer except ones the maps mark out of use or without a platform),
+  `tsc -b`, lint, build. Not checked in a browser (text only).
 
 ### December 13th 2026: Birmingham Moor Street from its station map; live (`main`; Claude Code)
 

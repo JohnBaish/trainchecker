@@ -32,7 +32,8 @@ eq('Oxford: the city centre exit', trainLine(T.OXF, '1', false), 'Your train is 
 eq('Warminster: both exits named', trainLine(T.WMN, '2', false), 'Your train is due into platform 2. The car park exit is right there, or you can go over the footbridge for the town centre exit.')
 eq('Ivybridge: Hazel Lane is the town centre exit (John)', T.IVY.x[0][0], 'the town centre exit')
 eq('Tooting, Claygate and Northumberland Park keep their street names (John)', [T.TOO.x, T.CLG.x, T.NUM.x].flat().some((x) => /centre exit/.test(x[0] ?? '')), false)
-eq('Twickenham: the town centre exit', T.TWI.x.map((x) => x[0]), ['the town centre exit', 'Bradshaw Close'])
+// From its station map since December 13th 2026: the town centre exit (London Road) and the night gate.
+eq('Twickenham: the town centre exit', T.TWI.x.map((x) => x[0]), ['the town centre exit', 'the night gate'])
 eq('Twyford: the long-term car park from platform 3 (John)', trainLine(T.TWY, '3', false).startsWith('Your train is due into platform 3. The exit to the long-term car park is right there'), true)
 eq('Twyford: the station (John)', stationLine('Twyford', T.TWY), 'At Twyford, the exits are by platforms 1, 3 and 4.')
 // Paddington in John's words (November 28th 2026).
@@ -235,8 +236,9 @@ eq('in doubt: Bloxwich 1', trainLine(T.BLX, '1', false), 'Your train is due into
 eq('in doubt: Bloxwich 1, the platform guide', toPlatform(T.BLX, '1')!.join(' '), 'The Croxdene Avenue entrance is by platform 2.')
 eq('in doubt: Maidenhead 5, the other ways kept', trainLine(T.MAI, '5', false), 'Your train is due into platform 5. The exit on King Street is right there, or you can go through the subway for Courtlands. There’s also an exit on Braywick Road by platform 1.')
 eq('in doubt: Maidenhead, the station', stationLine('Maidenhead', T.MAI), 'At Maidenhead, there are exits by platforms 1 and 5.')
-eq('in doubt: Maryland 2, two exits by one platform', trainLine(T.MYL, '2', false), 'Your train is due into platform 2. There’s an exit on Manbey Park Road by platform 1. Francis Street and Forest Lane are by platform 4.')
-eq('in doubt: Maryland 2, the platform guide', toPlatform(T.MYL, '2')!.join(' '), 'The Manbey Park Road entrance is by platform 1. The Francis Street and Forest Lane entrances are by platform 4.')
+// Maryland from its station map since December 13th 2026: one entrance, up from the platforms.
+eq('Maryland 2, from its station map', trainLine(T.MYL, '2', false), 'Your train is due into platform 2. The way out is up from the platform to Leytonstone High Road.')
+eq('Maryland 2, the platform guide', toPlatform(T.MYL, '2')!.join(' '), 'From the Leytonstone High Road entrance, go down to platform 2.')
 eq('in doubt: Inverness 1, an unmeasured walk is not "right there"', trainLine(T.INV, '1', false), 'Your train is due into platform 1. The city centre exit is by platform 2, on the same level. The car park exit is by platform 6.')
 {
   const bad: string[] = []

@@ -76,6 +76,12 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 13th 2026: four "university exit" names put back; live (`main`; Claude Code)
+
+- **John:** put back 1 to 4 of the possibly right ones (Moulsecoomb, Strawberry Hill, Portsmouth & Southsea, Lincoln);
+  leave the rest as street names. Restored in `exit-names.json` (taken out of `university-names-removed.json`); the table
+  rebuilt, only those four change. Checks (12 scripts), `tsc -b`, lint, build clean. Next: Group A (README, step 2).
+
 ### December 9th 2026: "the university exit" names taken off; work paused; live (`main`; Claude Code)
 
 - **John:** the automatic "the university exit" names (from `name_exits.py`, November 22nd) were often wrong (Farringdon,

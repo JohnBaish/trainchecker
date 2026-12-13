@@ -25,8 +25,8 @@ limit, keeping the rest for comparing and discussing.
   for John to say whether to put back: Moulsecoomb, Strawberry Hill, Portsmouth & Southsea, Lincoln, Sunderland,
   Northampton, Wolverhampton, Southend Central, Bolton, Maryland, Ashley Down, Hackney Wick, Jewellery Quarter.
 - **Next, in order (each about one usage limit or less; 125 stations a limit agreed):**
-  1. John: which of the "possibly right" university names above to put back (a `names` entry in
-     `exits-overrides.json`, as at Guildford).
+  1. Done December 13th 2026: John put back Moulsecoomb, Strawberry Hill, Portsmouth & Southsea and Lincoln; the
+     rest stay street names (Bolton's exit by platform 5 has no name).
   2. Group A of `design/platform-directions/mid-maps-2026-12-09.md` (32 stations, an exit the page doesn't know about):
      draft corrections about ten at a time, as Stoke was (a `reading`, `line`, `say` in the three corrections files),
      for John to check, then rebuild and merge.

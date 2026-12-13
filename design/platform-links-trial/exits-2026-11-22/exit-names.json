@@ -965,7 +965,8 @@
   "1": "the bus station exit"
  },
  "PMS": {
-  "3": "the city centre exit"
+  "3": "the city centre exit",
+  "0": "the university exit"
  },
  "PNR": {
   "1": "the town centre exit"
@@ -1368,5 +1369,14 @@
  },
  "ZTL": {
   "0": "the bus station exit"
+ },
+ "MCB": {
+  "0": "the university exit"
+ },
+ "STW": {
+  "0": "the university exit"
+ },
+ "LCN": {
+  "0": "the university exit"
  }
 }

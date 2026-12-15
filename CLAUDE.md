@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### December 15th 2026: "Share this train" on the tracking panel (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+### December 15th 2026: "Share this train" on the tracking panel; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 
 - **John (iPhone, Tracking someone's train):** a Share for the panel's picture. Built: `boardImage()` in `share.ts` draws
   the panel as on the page (kicker, train, leaving and arriving times, platform, status, the line with its stops, the
@@ -92,6 +92,7 @@ given its own branch). Before committing there, run
 - **John:** the words sent repeated the picture's; now "Here’s the progress of the 7.48pm train from London Paddington
   to Reading. Follow it on Trainchecker:" (his words), and once it's in (Claude's draft) "Here’s how the 5.50pm train
   from Reading to London Paddington got on. See how the trains are doing on Trainchecker:".
+- **John:** "ran" instead of "got on"; then merge. All agreed; merged into `main` the same day.
 
 ### December 13th 2026: 106 more stations from their station maps, by Claude's judgement; live (`main`; Claude Code)
 

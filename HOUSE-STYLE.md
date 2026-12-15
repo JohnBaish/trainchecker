@@ -271,6 +271,17 @@ cards, headings with what follows them, and any self-contained section whole
 across pages (`break-inside: avoid`, `break-after: avoid`); a long table may
 still split between rows.
 
+**Folds:** anything that opens and closes with a tap (an HTML `<details>`)
+has an arrow that says so: pointing down means "there's a fold here you can
+open", pointing up means "it's open; tap here to close it". Agree the arrow
+with John for each site; a good starting point is the chevron (two strokes
+meeting at a point, like "⌄") used by Trainchecker and Riverwatcher, in place
+of the browser's own triangle, in the fold's own text colour and at about
+the size of its text. Where it sits can vary: after the label in
+Trainchecker, before it in Riverwatcher. Folds inside folds use the same
+arrow. Pattern: `details > summary::before` in Riverwatcher's
+`src/styles/global.css`. (John, November 30th 2026.)
+
 ## 6. Phones (≤720px)
 
 Every screen must work on a 390px-wide phone with no sideways scrolling.
@@ -354,13 +365,22 @@ iPhones don't use an SVG favicon for "Add to Home Screen": without more,
 they draw the first letter on a dark square and offer the whole search
 `<title>` as the name. So every tool also has, in each HTML entry point:
 `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />` (a 180×180
-PNG in `public/`) and `<meta name="apple-mobile-web-app-title"
+PNG in `public/`), `<meta name="apple-mobile-web-app-title"
 content="Name" />` (the tool's short name; the `<title>` stays as it is for
-search). The icon is a full square with no transparency, as the iPhone
+search) and `<link rel="manifest" href="/manifest.webmanifest" />`, a small
+file with `name` and `short_name`, `start_url` and `scope` "/", and the icon.
+The manifest is what actually works: on John's iPhone (iOS 26) the name line
+alone still gave the long title, and without a manifest the Home Screen
+opened whatever page was on screen (Trainchecker's `#RDG-PAD`) rather than
+the front page. A site behind Cloudflare Access (Storykeeper, Motoracer,
+Tenniserver, the tracker) adds `crossorigin="use-credentials"` to the
+manifest link, so it's fetched with the sign-in cookie. Where one folder
+serves several sites (Clockmaker, Backtimer and baish.net), each gets its own
+`apple-touch-icon-<name>.png` and `manifest-<name>.webmanifest`. The icon is a full square with no transparency, as the iPhone
 rounds the corners itself: for Trainchecker, John chose the favicon's
 drawing large on the cream page colour, with no disc or ring, as it reads
 best among other apps at that size. Draw it from the favicon with a small
-script (Trainchecker's `design/home-icon/icons.mjs`), show the options
+script (`design/home-icons/icons.cjs` here makes every tool's), show the options
 pasted onto a screenshot of John's own Home Screen if he sends one, and
 remember an icon already added keeps its old picture until it's deleted and
 added again.
@@ -832,3 +852,9 @@ WhatsApp its own preview card from the link-preview tags (§7). Android's
 Gmail leaves the subject empty whatever is sent. An iPhone can report a
 share as cancelled when it went, so a cancelled share shows nothing rather
 than an error.
+
+**Found later (John, 2026-12-15, Trainchecker):** on an iPhone, the
+WhatsApp contacts suggested along the top of the share sheet send only the
+picture and the link, dropping the sentence; the WhatsApp app icon in the
+row below keeps the sentence as the caption. Nothing a page can change, so
+not a bug to chase.

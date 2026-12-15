@@ -139,7 +139,11 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   const factFrom = f.state === 'onway' ? (passed >= 0 ? calls[passed][0] : a.fromCrs) : a.fromCrs
   const factStops = calls.slice(passed + 1).map((c) => c[0])
 
-  const dep = f.state === 'waiting' || f.state === 'delayed' ? leaveLine(s) : null
+  // Where and when it leaves A, from A's departure board: in Tracking the train comes from B's arrival board, whose
+  // platform is B's (John, December 15th 2026: platform 9 at Reading shown for Paddington's platform 1).
+  const atA = meet ? [...a.past, ...a.ahead].find((d) => d.id.slice(0, 8) === s.id.slice(0, 8)) ?? null : s
+  const depPlat = atA?.platform ?? null
+  const dep = f.state === 'waiting' || f.state === 'delayed' ? leaveLine(atA ?? s) : null
   const head = (
     <section className={`mt-board tone-${f.tone}`} aria-label="My train">
       <div className="mt-top">
@@ -154,7 +158,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         <span className="mt-label">Expected to leave {a.from}</span>
         <span className="mt-label mt-r">Platform</span>
         <span className="mt-time">{dep.exp ? bigTime(dep.exp, s.std) : '?'}</span>
-        <span className={s.platform ? 'mt-platnum' : 'mt-platnum none'}>{s.platform ?? 'not yet'}</span>
+        <span className={depPlat ? 'mt-platnum' : 'mt-platnum none'}>{depPlat ?? 'not yet'}</span>
         <span className={`mt-status${dep.status === 'On time' ? '' : ' off'}`}>{dep.status}</span>
       </div>}
       <div className={`mt-main${l && (l.platform || l.noPlat) ? '' : ' one'}`}>
@@ -173,7 +177,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       <p className="mt-say">{f.text}</p>
       <div className="mt-again"><CheckAgain {...again} />{meet && <BoardShare make={() => boardImage({
         kicker: 'The train you’re tracking', name: `The ${t12(s.std)} from ${a.from}`, kind: kind(s),
-        dep: dep ? { label: `Expected to leave ${a.from}`, time: dep.exp ? bigTime(dep.exp, s.std) : '?', platform: s.platform ?? null, status: dep.status, off: dep.status !== 'On time' } : undefined,
+        dep: dep ? { label: `Expected to leave ${a.from}`, time: dep.exp ? bigTime(dep.exp, s.std) : '?', platform: depPlat, status: dep.status, off: dep.status !== 'On time' } : undefined,
         label: `${l?.arrived ? 'Got into' : 'Expected into'} ${a.to}`, time: l?.exp ? bigTime(l.exp, s.std) : '?',
         platform: l?.platform ?? null, noPlat: !!l?.noPlat, status, tone: f.tone,
         stops, pct, from: a.from, to: a.to, where, text: f.text,

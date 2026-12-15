@@ -76,6 +76,19 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 15th 2026: Tracking showed the arrival platform as the leaving one (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (iPhone, Paddington to Reading, the 9.31pm):** "Expected to leave London Paddington" showed platform 9, Reading's;
+  All trains showed platform 1, rightly. Cause: Tracking's trains come from Reading's arrival board, whose platform is
+  Reading's, and the leaving line used it too. Now the train is found on Paddington's departure board (the id's first
+  eight characters) for the leaving platform and time (`atA`, `depPlat` in `MyTrain.tsx`; the Share picture too); "not
+  yet" if it isn't there. My train was never affected (its trains come from the departure board).
+- **Also:** WhatsApp's contact shortcuts at the top of an iPhone's share sheet drop the sentence; the WhatsApp icon keeps
+  it (John). Added to house style §17 in clockwheel; re-copied here.
+- **Checked:** `npm run check` (12), `tsc -b`, lint, build; `design/previews/track-share/dep-platform.mjs` (Reading to
+  Paddington at 6.24pm, the arrival board given another platform, illustration only): the 6.32pm shows 11A leaving (the
+  departure board's) and the arrival board's own at Paddington; no errors.
+
 ### December 15th 2026: "Share this train" on the tracking panel; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 
 - **John (iPhone, Tracking someone's train):** a Share for the panel's picture. Built: `boardImage()` in `share.ts` draws

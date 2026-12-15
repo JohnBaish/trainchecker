@@ -180,8 +180,11 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         foot: `Checked at ${t12(clock(a.taken))} on ${dateShort(new Date(a.taken))}`,
       })} file={`trainchecker-tracking-${a.fromCrs}-${a.toCrs}.png`} words={{
         title: `Trainchecker: the ${t12(s.std)} from ${a.from}`,
-        // Once it's in, no "follow": the journey's link instead (as Message home).
-        text: f.state === 'arrived' ? `${f.text} See how the trains are doing on Trainchecker:` : `${f.text} Follow its progress on Trainchecker:`,
+        // A short line, as the picture already says it all (John, December 15th 2026). Once it's in, no "follow": the
+        // journey's link instead (as Message home).
+        text: f.state === 'arrived'
+          ? `Here’s how the ${t12(s.std)} train from ${a.from} to ${a.to} got on. See how the trains are doing on Trainchecker:`
+          : `Here’s the progress of the ${t12(s.std)} train from ${a.from} to ${a.to}. Follow it on Trainchecker:`,
         url: f.state === 'arrived' ? `${location.origin}/#${a.fromCrs}-${a.toCrs}` : `${location.origin}/${followHash({ from: a.fromCrs, to: a.toCrs, std: s.std, id: s.id.slice(0, 8), date: ukDay(new Date(a.taken)) })}`,
       }} />}</div>
     </section>

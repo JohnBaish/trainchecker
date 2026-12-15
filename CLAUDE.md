@@ -89,6 +89,9 @@ given its own branch). Before committing there, run
   to Paddington at 6.24pm, arrivals made up, illustration only): arrived and on its way, 390px dark with touch (share
   sheet caught) and 1200px light (picture read back from the clipboard): button 44px, fonts loaded, no errors, no
   sideways scroll. Not checked: a real phone's share sheet.
+- **John:** the words sent repeated the picture's; now "Here’s the progress of the 7.48pm train from London Paddington
+  to Reading. Follow it on Trainchecker:" (his words), and once it's in (Claude's draft) "Here’s how the 5.50pm train
+  from Reading to London Paddington got on. See how the trains are doing on Trainchecker:".
 
 ### December 13th 2026: 106 more stations from their station maps, by Claude's judgement; live (`main`; Claude Code)
 

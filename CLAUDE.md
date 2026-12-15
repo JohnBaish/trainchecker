@@ -76,6 +76,20 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 15th 2026: "Share this train" on the tracking panel (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (iPhone, Tracking someone's train):** a Share for the panel's picture. Built: `boardImage()` in `share.ts` draws
+  the panel as on the page (kicker, train, leaving and arriving times, platform, status, the line with its stops, the
+  sentence), in its own dark colours, with "Checked at …" and the usual footer; `BoardShare` in `MyTrain.tsx`, beside
+  Check again, Tracking view only. Drafts (Claude's, for John): the button "Share this train" ("Copy this train" on a
+  computer); sent with the panel's sentence and "Follow its progress on Trainchecker:" and the train's own page, or,
+  once it's in, "See how the trains are doing on Trainchecker:" and the journey's link; title "Trainchecker: the 7.48pm
+  from London Paddington". Not added to My train (Tell someone already shares there), for John.
+- **Checked:** `npm run check` (all 12 scripts), `tsc -b`, lint, build; `design/previews/track-share/shoot.mjs` (Reading
+  to Paddington at 6.24pm, arrivals made up, illustration only): arrived and on its way, 390px dark with touch (share
+  sheet caught) and 1200px light (picture read back from the clipboard): button 44px, fonts loaded, no errors, no
+  sideways scroll. Not checked: a real phone's share sheet.
+
 ### December 13th 2026: 106 more stations from their station maps, by Claude's judgement; live (`main`; Claude Code)
 
 - **John:** after Moor Street, Claude to use its own best judgement on all the remaining stations where the station map

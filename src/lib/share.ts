@@ -605,3 +605,167 @@ export async function deliverImage(canvas: HTMLCanvasElement, filename: string, 
 /** "trainchecker-quote-2026-11-17.png" */
 export const factFileName = (d: Date) => `trainchecker-fact-${new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(d)}.png`
 export const quoteFileName = (d: Date) => `trainchecker-quote-${new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(d)}.png`
+
+/** "Tracking someone's train" (John, December 15th 2026): a picture of the panel as on the page, a station display in
+ *  its own dark colours (global.css .mt-board), with the train's sentence under it. */
+export type BoardPicture = {
+  kicker: string // "THE TRAIN YOU’RE TRACKING"
+  name: string; kind: string // "The 7.48pm from London Paddington", "Great Western Railway"
+  dep?: { label: string; time: string; platform: string | null; status: string; off: boolean }
+  label: string; time: string; platform: string | null; noPlat: boolean; status: string; tone: string
+  stops: { done: boolean }[]; pct: number
+  from: string; to: string; where: string
+  text: string; foot: string
+}
+const B = { page: '#24211e', bg: '#1c1a17', ink: '#f5ead8', dim: '#b9ad99', rule: '#3a352f', amber: '#f2b65a' }
+const TONE: Record<string, string> = { good: '#c5d6a3', mixed: '#f2a573', prepared: '#f08a7e', none: '#b9ad99' }
+
+export function boardImage(p: BoardPicture): HTMLCanvasElement {
+  const scale = 2
+  const canvas = document.createElement('canvas')
+  const probe = canvas.getContext('2d')!
+  const x0 = 40, x1 = W - 40, ix = 100, iw = W - 2 * ix
+  probe.font = `30px ${FIG}`
+  const say = wrap(probe, p.text, iw)
+  probe.font = `600 34px ${FIG}`
+  const nameLines = wrap(probe, p.kind ? `${p.name} · ${p.kind}` : p.name, iw)
+  // Heights of the panel's parts, top to bottom.
+  const top = 70, nameH = nameLines.length * 46 + 4, block = 210, depH = p.dep ? block + 40 : 0
+  const lineH = 150, sayH = 70 + say.length * 44
+  const bandTop = 110, bandH = top + 60 + nameH + depH + block + lineH + sayH + 30
+  const H = bandTop + bandH + 160
+  canvas.width = W * scale
+  canvas.height = H * scale
+  const ctx = canvas.getContext('2d')!
+  ctx.scale(scale, scale)
+  ctx.fillStyle = B.page
+  ctx.fillRect(0, 0, W, H)
+  ctx.fillStyle = D.kicker
+  ctx.font = `600 18px ${FIG}`
+  ctx.fillText('TRAINCHECKER', 60, 72)
+  ctx.fillStyle = D.muted
+  ctx.font = `20px ${FIG}`
+  ctx.textAlign = 'right'
+  ctx.fillText(p.foot, W - 60, 72)
+  ctx.textAlign = 'left'
+  ctx.fillStyle = B.bg
+  ctx.beginPath(); ctx.roundRect(x0, bandTop, x1 - x0, bandH, 40); ctx.fill()
+
+  let y = bandTop + top
+  // The kicker, with a small train.
+  trainIcon(ctx, ix, y - 22, 28, B.amber)
+  ctx.fillStyle = B.amber
+  ctx.font = `700 22px ${FIG}`
+  spaced(ctx, '2px'); ctx.fillText(p.kicker.toUpperCase(), ix + 42, y); spaced(ctx, '0px')
+  y += 70
+  ctx.font = `600 34px ${FIG}`
+  nameLines.forEach((l, i) => {
+    // The kind of train in the dimmer colour, as on the page.
+    const cut = l.indexOf(' · ')
+    if (p.kind && cut >= 0) {
+      ctx.fillStyle = B.ink; ctx.font = `600 34px ${FIG}`; ctx.fillText(l.slice(0, cut), ix, y + i * 46)
+      const w = ctx.measureText(l.slice(0, cut)).width
+      ctx.fillStyle = B.dim; ctx.font = `34px ${FIG}`; ctx.fillText(l.slice(cut), ix + w, y + i * 46)
+    } else {
+      ctx.fillStyle = i && p.kind ? B.dim : B.ink; ctx.font = `${i && p.kind ? '' : '600 '}34px ${FIG}`; ctx.fillText(l, ix, y + i * 46)
+    }
+  })
+  y += nameH
+  const part = (label: string, time: string, platform: string | null, noPlat: boolean, status: string, colour: string) => {
+    ctx.fillStyle = B.dim
+    ctx.font = `600 22px ${FIG}`
+    spaced(ctx, '2px'); ctx.fillText(label.toUpperCase(), ix, y)
+    if (platform || noPlat) { ctx.textAlign = 'right'; ctx.fillText('PLATFORM', ix + iw, y); ctx.textAlign = 'left' }
+    spaced(ctx, '0px')
+    ctx.fillStyle = B.amber
+    ctx.font = `120px ${CAP}`
+    ctx.fillText(time, ix - 4, y + 128)
+    if (platform) {
+      ctx.font = `92px ${CAP}`
+      const w = Math.max(ctx.measureText(platform).width + 56, 120)
+      ctx.fillStyle = B.amber
+      ctx.beginPath(); ctx.roundRect(ix + iw - w, y + 22, w, 118, 26); ctx.fill()
+      ctx.fillStyle = B.bg; ctx.textAlign = 'center'; ctx.fillText(platform, ix + iw - w / 2, y + 116); ctx.textAlign = 'left'
+    } else if (noPlat) {
+      ctx.font = `28px ${FIG}`
+      const w = ctx.measureText('not yet').width + 44
+      ctx.strokeStyle = B.dim; ctx.setLineDash([6, 5]); ctx.lineWidth = 2
+      ctx.beginPath(); ctx.roundRect(ix + iw - w, y + 50, w, 66, 20); ctx.stroke(); ctx.setLineDash([])
+      ctx.fillStyle = B.dim; ctx.textAlign = 'center'; ctx.fillText('not yet', ix + iw - w / 2, y + 93); ctx.textAlign = 'left'
+    }
+    if (status) { ctx.fillStyle = colour; ctx.font = `700 30px ${FIG}`; ctx.fillText(status, ix, y + 186) }
+  }
+  if (p.dep) {
+    part(p.dep.label, p.dep.time, p.dep.platform, true, p.dep.status, p.dep.off ? TONE.mixed : TONE.good)
+    y += block
+    ctx.fillStyle = B.rule; ctx.fillRect(ix, y, iw, 2)
+    y += 40 + 30
+  } else y += 30
+  part(p.label, p.time, p.platform, p.noPlat, p.status, TONE[p.tone] ?? TONE.none)
+  y += block + 40
+  // The line: the track, the stops, the train.
+  const lx0 = ix + 14, lx1 = ix + iw - 14, ly = y + 10
+  ctx.fillStyle = B.rule
+  ctx.beginPath(); ctx.roundRect(lx0, ly - 4, lx1 - lx0, 8, 4); ctx.fill()
+  const at = lx0 + ((lx1 - lx0) * p.pct) / 100
+  ctx.fillStyle = B.amber
+  ctx.beginPath(); ctx.roundRect(lx0, ly - 4, at - lx0, 8, 4); ctx.fill()
+  p.stops.forEach((s, i) => {
+    const sx = lx0 + ((lx1 - lx0) * i) / Math.max(1, p.stops.length - 1)
+    const r = i === 0 || i === p.stops.length - 1 ? 13 : 9
+    ctx.beginPath(); ctx.arc(sx, ly, r, 0, Math.PI * 2)
+    ctx.fillStyle = s.done ? B.amber : B.bg; ctx.fill()
+    ctx.lineWidth = 4; ctx.strokeStyle = s.done ? B.amber : B.rule; ctx.stroke()
+  })
+  ctx.beginPath(); ctx.arc(at, ly, 30, 0, Math.PI * 2); ctx.fillStyle = B.ink; ctx.fill()
+  trainIcon(ctx, at - 17, ly - 17, 34, B.bg)
+  y = ly + 70
+  ctx.font = `26px ${FIG}`
+  ctx.fillStyle = B.dim
+  ctx.fillText(p.from, ix, y)
+  ctx.textAlign = 'right'; ctx.fillText(p.to, ix + iw, y)
+  ctx.textAlign = 'center'; ctx.fillStyle = B.ink; ctx.font = `600 26px ${FIG}`
+  // The middle words, only where they fit between the two names.
+  ctx.font = `26px ${FIG}`
+  const room = iw - ctx.measureText(p.from).width - ctx.measureText(p.to).width - 60
+  ctx.font = `600 26px ${FIG}`
+  if (ctx.measureText(p.where).width <= room) ctx.fillText(p.where, ix + iw / 2, y)
+  else ctx.fillText(p.where, ix + iw / 2, y + 40)
+  ctx.textAlign = 'left'
+  y += ctx.measureText(p.where).width <= room ? 40 : 80
+  ctx.fillStyle = B.rule; ctx.fillRect(ix, y, iw, 2)
+  y += 56
+  ctx.fillStyle = B.dim
+  ctx.font = `30px ${FIG}`
+  say.forEach((l, i) => ctx.fillText(l, ix, y + i * 44))
+  const fy = bandTop + bandH
+  ctx.strokeStyle = D.rule
+  ctx.lineWidth = 1
+  ctx.beginPath(); ctx.moveTo(60, fy + 44); ctx.lineTo(W - 60, fy + 44); ctx.stroke()
+  ctx.fillStyle = D.kicker
+  ctx.font = `30px ${CAP}`
+  ctx.fillText('Trainchecker', 60, fy + 88)
+  ctx.fillStyle = D.muted
+  ctx.font = `20px ${FIG}`
+  ctx.textAlign = 'right'
+  ctx.fillText('trainchecker.baish.net', W - 60, fy + 86)
+  ctx.textAlign = 'left'
+  return canvas
+}
+
+/** The page's train icon (Icon.tsx "train", 24 units) drawn at `size`. */
+function trainIcon(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, colour: string) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(size / 24, size / 24)
+  ctx.strokeStyle = colour
+  ctx.lineWidth = 2.2
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.beginPath(); ctx.roundRect(4, 3, 16, 16, 2)
+  ctx.moveTo(4, 11); ctx.lineTo(20, 11); ctx.moveTo(12, 3); ctx.lineTo(12, 11)
+  ctx.moveTo(8, 19); ctx.lineTo(6, 22); ctx.moveTo(18, 22); ctx.lineTo(16, 19)
+  ctx.moveTo(8, 15); ctx.lineTo(8.01, 15); ctx.moveTo(16, 15); ctx.lineTo(16.01, 15)
+  ctx.stroke()
+  ctx.restore()
+}

@@ -4,12 +4,13 @@
 // Fact of the Journey for the stretch ahead; for someone else's, where to wait, its own page and the arrivals board.
 // Reuses the follow page's sentences (lib/follow.ts) and the sections' own code with the train given (`fixed`).
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { diff, type Analysis } from '../lib/analyse.ts'
+import { clock, diff, type Analysis } from '../lib/analyse.ts'
 import { byHour, mineOf, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
 import { AFTER_ARRIVAL, MY_TRAIN_AHEAD, bigTime, closedLine, leaveLine, noneToChoose } from '../lib/myTrain.ts'
 import { placeName } from '../lib/passesNear.ts'
-import { kindOf, num, t12, verdict } from '../lib/sentences.ts'
+import { dateShort, kindOf, num, t12, verdict } from '../lib/sentences.ts'
+import { boardImage, deliverImage, isTouch } from '../lib/share.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 import { Connection } from './Connection.tsx'
 import { Exits } from './Exits.tsx'
@@ -170,7 +171,19 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       </div>
       <div className="mt-ends"><span>{a.from}</span><span className="mt-where">{where}</span><span>{a.to}</span></div>
       <p className="mt-say">{f.text}</p>
-      <div className="mt-again"><CheckAgain {...again} /></div>
+      <div className="mt-again"><CheckAgain {...again} />{meet && <BoardShare make={() => boardImage({
+        kicker: 'The train you’re tracking', name: `The ${t12(s.std)} from ${a.from}`, kind: kind(s),
+        dep: dep ? { label: `Expected to leave ${a.from}`, time: dep.exp ? bigTime(dep.exp, s.std) : '?', platform: s.platform ?? null, status: dep.status, off: dep.status !== 'On time' } : undefined,
+        label: `${l?.arrived ? 'Got into' : 'Expected into'} ${a.to}`, time: l?.exp ? bigTime(l.exp, s.std) : '?',
+        platform: l?.platform ?? null, noPlat: !!l?.noPlat, status, tone: f.tone,
+        stops, pct, from: a.from, to: a.to, where, text: f.text,
+        foot: `Checked at ${t12(clock(a.taken))} on ${dateShort(new Date(a.taken))}`,
+      })} file={`trainchecker-tracking-${a.fromCrs}-${a.toCrs}.png`} words={{
+        title: `Trainchecker: the ${t12(s.std)} from ${a.from}`,
+        // Once it's in, no "follow": the journey's link instead (as Message home).
+        text: f.state === 'arrived' ? `${f.text} See how the trains are doing on Trainchecker:` : `${f.text} Follow its progress on Trainchecker:`,
+        url: f.state === 'arrived' ? `${location.origin}/#${a.fromCrs}-${a.toCrs}` : `${location.origin}/${followHash({ from: a.fromCrs, to: a.toCrs, std: s.std, id: s.id.slice(0, 8), date: ukDay(new Date(a.taken)) })}`,
+      }} />}</div>
     </section>
   )
 
@@ -205,6 +218,21 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       <QuoteCard />
     </Fragment>
   )
+}
+
+/** Share the panel as a picture (John, December 15th 2026), sent with the train's sentence and a link to its own page. */
+function BoardShare({ make, file, words }: { make: () => HTMLCanvasElement; file: string; words: { title: string; text: string; url: string } }) {
+  const [said, setSaid] = useState('')
+  const touch = isTouch()
+  const share = async () => {
+    setSaid('')
+    const r = await deliverImage(make(), file, words)
+    setSaid(r === 'copied' ? 'Copied' : r === 'saved' ? 'Saved as a picture' : '')
+  }
+  return <>
+    <button type="button" className="btn btn-secondary" onClick={share}><Icon name={touch ? 'share' : 'copy'} /> {touch ? 'Share' : 'Copy'} this train</button>
+    {said && <span className="share-status" role="status">{said}</span>}
+  </>
 }
 
 /** A section of the view, a card as in All trains (John, December 4th 2026). Outside MyTrain, so the sections inside keep what's been typed when the

@@ -76,7 +76,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### December 15th 2026: Tracking showed the arrival platform as the leaving one (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+### December 15th 2026: Tracking showed the arrival platform as the leaving one ; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 
 - **John (iPhone, Paddington to Reading, the 9.31pm):** "Expected to leave London Paddington" showed platform 9, Reading's;
   All trains showed platform 1, rightly. Cause: Tracking's trains come from Reading's arrival board, whose platform is
@@ -88,6 +88,7 @@ given its own branch). Before committing there, run
 - **Checked:** `npm run check` (12), `tsc -b`, lint, build; `design/previews/track-share/dep-platform.mjs` (Reading to
   Paddington at 6.24pm, the arrival board given another platform, illustration only): the 6.32pm shows 11A leaving (the
   departure board's) and the arrival board's own at Paddington; no errors.
+- **John:** "Yes please" to merging. Checks, `tsc -b`, lint and build clean first; merged into `main`.
 
 ### December 15th 2026: "Share this train" on the tracking panel; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 

@@ -133,9 +133,9 @@ function TapBadge({ pl, open, onTap }: { pl: string; open: boolean; onTap: () =>
   )
 }
 
-// With the options, the hint says what a tap does (Claude's drafts, agreed by John, December 16th 2026).
+// With the options, the hint says what a tap does (Claude’s drafts, agreed by John, December 16th 2026; the first shortened by John for phones the same day).
 const actHint = (pic: ListPicture, guide: boolean, act?: Act | null) => !act ? tapHint(pic)
-  : guide ? 'Tap a train to make it your train, track it, or find its platform.' : 'Tap a train to make it your train, or track it.'
+  : guide ? 'Tap a train to select it or find its platform.' : 'Tap a train to make it your train, or track it.'
 const tapHint = (pic: ListPicture) => pic.one ? `Tap “${pic.one}” for a rough platform location guide.` : 'Tap a platform for a rough location guide.'
 const coachWords = (n: number) => `${n} ${n === 1 ? 'coach' : 'coaches'}`
 

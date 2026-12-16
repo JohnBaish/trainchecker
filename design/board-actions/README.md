@@ -19,7 +19,7 @@ and it works for "not yet" and for the boards where every train has one platform
 
 ## What it changes
 
-1. The hint: "Tap a train to make it your train, track it, or find its platform." (or "…or track it." with no guide).
+1. The hint: "Tap a train to select it or find its platform." (shortened by John for phones, December 16th 2026; was "Tap a train to make it your train, track it, or find its platform."), or "Tap a train to make it your train, or track it." with no guide.
 2. Choosing goes straight to My train or Tracking with that train, at the top of the page.
 3. A train chosen stays in My train's list even when it leaves more than three hours ahead (the later panel reaches four).
 4. Tracking a train not yet on the destination's arrival board (it looks about two hours ahead): it comes from the

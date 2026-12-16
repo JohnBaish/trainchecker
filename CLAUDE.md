@@ -78,6 +78,13 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: the boards' hint shortened; live (`main`; Claude Code)
+
+- **John:** to save space on a phone, "Tap a train to make it your train, track it, or find its platform." becomes
+  "Tap a train to select it or find its platform." (`actHint()` in `JourneyView.tsx`; full stop kept, as the page's
+  other hints have). With no platform guide the hint is unchanged ("Tap a train to make it your train, or track it."),
+  for John. Checks (13 scripts), `tsc -b`, lint (the known warning), build. Not checked in a browser (text only).
+
 ### December 16th 2026: the fresh look, and every change from it; live (branch `claude/magical-hawking-xlklqr`, merged the same day; Claude Code)
 
 - **Review** of live `main` at 2cecfc9 (6.15 to 6.30am, real trains; 1200px, 390px, 844×390 and 667×320 with touch),

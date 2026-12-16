@@ -115,6 +115,8 @@ given its own branch). Before committing there, run
   at the four sizes: every probe from the review again (a 9.13am train in My train; kinds on boards, lists, Tracking and
   arrivals; Tracking's 32 trains; one of each kept; Back; panels at 721 to 1200px; a train marked as in, with and without
   a platform); no errors, no sideways scroll, no small buttons. Not checked: a real iPhone, Safari, a disrupted day.
+- **Live** at trainchecker.baish.net (the same build; the fact files served), and checked there again. Branch tidied:
+  "Delete merged branches" trial run 49739632670, then the real run 49739779571; only `main` is left.
 
 ### December 16th 2026: tapping a train on the boards, option A; My train's order; no Share without a platform; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 

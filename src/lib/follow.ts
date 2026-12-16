@@ -148,12 +148,15 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
   // Where it is: between the last stop passed and the next; nothing between A and B with no stop between.
   const prev = passed >= 0 ? placeName(calls[passed][0]) : from
   const next = passed + 1 < calls.length ? placeName(calls[passed + 1][0]) : to
-  const where = calls.length ? `, now between ${prev} and ${next}` : ''
+  // "currently between", and then plain "expected", so neither "now" nor "currently" is said twice (John, December 16th
+  // 2026); with no stop between A and B, "currently expected" as before.
+  const where = calls.length ? `, currently between ${prev} and ${next}` : ''
+  const ce = where ? 'expected' : 'currently expected'
   const first = `${name} from ${from} to ${to} is on its way${where}.`
   const dueTo = delayWhy ? ` The delay is due to ${delayWhy}.` : ''
   if (!exp) return { heading, line, tone, state: 'onway', text: `${first} It’s delayed, with no new time given yet. It was due ${into}.${dueTo}` }
 
-  const cur = `currently expected ${into}${on}`
+  const cur = `${ce} ${into}${on}`
   let rest: string
   if (!d) {
     // How it left isn't known: by the arrival alone.
@@ -170,8 +173,8 @@ export function followFor(a: Analysis, l: FollowLink, today: string): Follow {
     // not "on time", after "the time" (John, November 26th 2026).
     const soon = diff(d.at, a.now) < 5
     if (Math.abs(late - d.late) <= 1) rest = `${leftLate} so it’s ${cur}.` // 3 (John)
-    else if (!lateArr) rest = `${leftLate} but it${soon ? ' should make' : '’s made'} up the time, and it’s currently expected into ${to} ${early ? 'a little early' : 'as planned'}, at ${t12(exp)}${on}.` // 6
-    else if (late < d.late && soon) rest = `${leftLate} but it should make up some time, and it’s currently expected into ${to} ${minutes(late)} late, at ${t12(exp)}${on}.` // 5, early on
+    else if (!lateArr) rest = `${leftLate} but it${soon ? ' should make' : '’s made'} up the time, and it’s ${ce} into ${to} ${early ? 'a little early' : 'as planned'}, at ${t12(exp)}${on}.` // 6
+    else if (late < d.late && soon) rest = `${leftLate} but it should make up some time, and it’s ${ce} into ${to} ${minutes(late)} late, at ${t12(exp)}${on}.` // 5, early on
     else if (late < d.late) rest = `${leftLate} but it’s made up some time, and it’s now running ${minutes(late)} late, ${cur}.` // 5
     else rest = `${leftLate} and it’s now running ${minutes(late)} late, ${cur}.` // 7
   }

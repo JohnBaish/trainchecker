@@ -76,6 +76,15 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: "currently between" (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (the preview, Tracking):** "currently between" rather than "now between", so "now" isn't said twice; option 2 of
+  two: the later "currently expected" becomes "expected" whenever a location is given ("…is on its way, currently between
+  Slough and Reading. It left on time, 36 minutes ago, but it's now running three minutes late, expected into Reading at
+  5.41am, on platform 9B."). With no stop between A and B, "currently expected" as before. `followFor()` in `follow.ts`
+  (the train's page, My train and Tracking); Message home's messages never had the location, so are unchanged.
+- **Checked:** `npm run check` (13 scripts, 0 failed; check-follow's expected sentences updated), `tsc -b`, lint, build.
+
 ### December 16th 2026: "slower" and "Elizabeth Line" in Tracking's list (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
 
 - **John (the preview, Paddington to Reading):** show Elizabeth Line and Slower by the relevant trains in "Which train to

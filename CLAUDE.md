@@ -82,8 +82,9 @@ given its own branch). Before committing there, run
 
 - **John:** to save space on a phone, "Tap a train to make it your train, track it, or find its platform." becomes
   "Tap a train to select it or find its platform." (`actHint()` in `JourneyView.tsx`; full stop kept, as the page's
-  other hints have). With no platform guide the hint is unchanged ("Tap a train to make it your train, or track it."),
-  for John. Checks (13 scripts), `tsc -b`, lint (the known warning), build. Not checked in a browser (text only).
+  other hints have). Then, to match (John): with no platform guide, "Tap a train to select it." (was "Tap a train to
+  make it your train, or track it."). Checks (13 scripts), `tsc -b`, lint (the known warning), build. Not checked in a
+  browser (text only).
 
 ### December 16th 2026: the fresh look, and every change from it; live (branch `claude/magical-hawking-xlklqr`, merged the same day; Claude Code)
 

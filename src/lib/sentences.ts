@@ -913,7 +913,7 @@ export function listShareWords(a: Analysis, kind: 'platforms' | 'arrivals', pros
  *  when the list is grouped, and the platform (said once in the heading when all share one).
  *  Arrivals: "the 8.47pm" from A, its timetabled departure. Delayed trains with no time are rows
  *  of their own. */
-export type PicRow = { time: string; mid: string; late: string; arr?: string; arrLate?: boolean; platform?: string; lateBy?: number; arrow?: boolean; noPlat?: boolean; coaches?: number; why?: string }
+export type PicRow = { id?: string; time: string; mid: string; late: string; arr?: string; arrLate?: boolean; platform?: string; lateBy?: number; arrow?: boolean; noPlat?: boolean; coaches?: number; why?: string }
 export type ListPicture = {
   kicker: string; title: string; when: string; heads: [string, string] | [string, string, string]
   one: string | null; rows: PicRow[]; note: string | null; words: { text: string; title: string; hash: string }
@@ -979,8 +979,9 @@ export function arrivalsPicture(a: Analysis): ListPicture | null {
   const rows = shown.map((t): PicRow => {
     const late = isTime(t.eta) ? diff(t.sta!, t.eta) : 0
     const mid = [`the ${t12(t.std)}`, kindOf(t)].filter(Boolean).join(' · ')
-    if (delayed(t)) return { time: '?', mid, late: `delayed, was due ${t12(t.sta!)}, no new time yet`, ...plat(t) }
-    return late > 0 ? { time: t12(when(t)), mid, late: minutesLate(late), lateBy: late, arrow: true, ...plat(t) } : { time: t12(when(t)), mid, late: '', ...plat(t) }
+    const id = t.id.slice(0, 8)
+    if (delayed(t)) return { id, time: '?', mid, late: `delayed, was due ${t12(t.sta!)}, no new time yet`, ...plat(t) }
+    return late > 0 ? { id, time: t12(when(t)), mid, late: minutesLate(late), lateBy: late, arrow: true, ...plat(t) } : { id, time: t12(when(t)), mid, late: '', ...plat(t) }
   })
   const pls = rows.map((r) => r.platform)
   const one = a.arr && rows.length > 1 && pls.every((x) => x && x === pls[0]) ? pls[0]! : null

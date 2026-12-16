@@ -5,7 +5,7 @@
 // git history before the merge of `claude/ecstatic-dijkstra-w0herd`); the quote of the day; "The last two hours" across the full
 // width; "The days ahead" (DaysAhead.tsx); "The last week"; Arrivals; Exits; Fact of the Journey.
 import { useKeepPlace } from '../lib/keepPlace.ts'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 import { analyse, type Analysis } from '../lib/analyse.ts'
 import { fetchDays, fetchLive } from '../lib/load.ts'
 import { closedNow, forJourney } from '../lib/incidents.ts'
@@ -133,15 +133,53 @@ function TapBadge({ pl, open, onTap }: { pl: string; open: boolean; onTap: () =>
   )
 }
 
+// MOCK-UP wording (Claude's drafts): with the options, the hint says what a tap now does.
+const actHint = (pic: ListPicture, guide: boolean, act?: Act | null) => !act ? tapHint(pic)
+  : guide ? 'Tap a train to make it your train, track it, or find its platform.' : 'Tap a train to make it your train, or track it.'
 const tapHint = (pic: ListPicture) => pic.one ? `Tap “${pic.one}” for a rough platform location guide.` : 'Tap a platform for a rough location guide.'
 const coachWords = (n: number) => `${n} ${n === 1 ? 'coach' : 'coaches'}`
+
+/** MOCK-UP (John, December 16th 2026; design/board-actions/README.md): tapping a train on the boards offers "This is my
+ *  train", "Track this train" and, with a platform guide, "Find platform 12". Three designs behind `?rowtap=A|B|C`;
+ *  without it the boards are as before. A: a row of buttons under the train, the guide behind its own button. B: a small
+ *  menu. C: the guide straight away (as now), the two buttons under it. */
+export type Act = { style: 'A' | 'B' | 'C'; pick: (id: string, v: 'train' | 'track') => void }
+export const rowTap = (): Act['style'] | null => { const m = /[?&]rowtap=([ABC])/.exec(location.search); return m ? (m[1] as Act['style']) : null }
+
+function RowActs({ act, id, pl, lines, at, label }: { act: Act; id: string; pl?: string; lines: string[] | null; at?: At; label: string }) {
+  const [dirs, setDirs] = useState(act.style === 'C')
+  const mine = <button type="button" className={act.style === 'B' ? 'bmenu-item' : 'btn btn-secondary'} onClick={() => act.pick(id, 'train')}><Icon name="train" /> This is my train</button>
+  const track = <button type="button" className={act.style === 'B' ? 'bmenu-item' : 'btn btn-secondary'} onClick={() => act.pick(id, 'track')}>Track this train</button>
+  const find = lines && pl && act.style !== 'C'
+    ? <button type="button" className={act.style === 'B' ? 'bmenu-item' : `btn btn-secondary${dirs ? ' on' : ''}`} aria-expanded={dirs} onClick={() => setDirs(!dirs)}>Find platform {pl}</button>
+    : null
+  const guide = dirs && lines && pl ? <DirLines lines={lines} pl={pl} at={at} /> : null
+  if (act.style === 'B') return (
+    <div className="bacts" onClick={(e) => e.stopPropagation()}>
+      {!dirs && <div className="bmenu" role="menu" aria-label={label}>{mine}{track}{find}</div>}
+      {guide}
+    </div>
+  )
+  if (act.style === 'C') return (
+    <div className="bacts" onClick={(e) => e.stopPropagation()}>
+      {guide}
+      <div className="bacts-row">{mine}{track}</div>
+    </div>
+  )
+  return (
+    <div className="bacts" onClick={(e) => e.stopPropagation()}>
+      <div className="bacts-row">{mine}{track}{find}</div>
+      {guide}
+    </div>
+  )
+}
 
 /** The trains as a board. Coaches (John, November 27th 2026): the count from the departure board, small under
  *  the platform (or where the badge would be when they all share one, or under the time in a tile); only in the
  *  first panel (`noCoaches` for the later one) and only once a train has a platform. With one platform for all,
  *  a phone says "All from platform [3]" on its own line, the tap hint and the directions under it (the heading
  *  row read as one sentence: "EXPECTED TO LEAVE ALL FROM PLATFORM"); a computer keeps it in the heading row. */
-export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?: Dirs | null; at?: At; hint?: string; noCoaches?: boolean }) {
+export function Board({ p, dirs, at, hint, noCoaches, act }: { p: ListPicture; dirs?: Dirs | null; at?: At; hint?: string; noCoaches?: boolean; act?: Act | null }) {
   const [openRow, setOpenRow] = useState<string | null>(null)
   const arr = p.rows.some((r) => r.arr)
   // A late arrival in the late colour, not bold (John, November 29th 2026).
@@ -160,7 +198,12 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
           <p className="shead">All from platform {oneBadge()}</p>
           {hint && <p className="ptaphint on-phone">{hint}</p>}
           {tap && openRow === 'one' && <DirLines lines={tap(p.one!)!} pl={p.one!} at={at} />}
-          <div className="stimes" role="list">{onceAmPm(p.rows.map((r) => r.time)).map((t, i) => { const c = count(p.rows[i]); return <b key={i} role="listitem">{t}{arr && p.rows[i].arr ? <span className={`tarr ${arrCls(p.rows[i])}`}><Icon name="right" /> {p.rows[i].arr}</span> : null}{c ? <span className="tcoach">{coachWords(c)}</span> : null}</b> })}</div>
+          <div className="stimes" role="list">{onceAmPm(p.rows.map((r) => r.time)).map((t, i) => { const c = count(p.rows[i]); const inner = <>{t}{arr && p.rows[i].arr ? <span className={`tarr ${arrCls(p.rows[i])}`}><Icon name="right" /> {p.rows[i].arr}</span> : null}{c ? <span className="tcoach">{coachWords(c)}</span> : null}</>
+            return act && p.rows[i].id ? <button type="button" key={i} role="listitem" className={`stile${openRow === String(i) ? ' on' : ''}`} aria-expanded={openRow === String(i)} onClick={() => toggle(String(i))}><b>{inner}</b></button> : <b key={i} role="listitem">{inner}</b> })}</div>
+          {act && openRow !== null && openRow !== 'one' && p.rows[Number(openRow)]?.id && (
+            <div className="stile-acts"><p className="small muted">The {p.rows[Number(openRow)].time === '?' ? 'delayed train' : `${p.rows[Number(openRow)].time} train`}:</p>
+              <RowActs key={openRow} act={act} id={p.rows[Number(openRow)].id!} pl={p.one!} lines={tap ? tap(p.one!) : null} at={at} label={`The ${p.rows[Number(openRow)].time} train`} /></div>
+          )}
         </div>
       ) : <>
       {p.one && <>
@@ -181,21 +224,26 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
       {tap && p.one && openRow === 'one' && <div className="on-computer"><DirLines lines={tap(p.one)!} pl={p.one} at={at} /></div>}
       {p.rows.map((r, i) => {
         const c = count(r)
-        const plat = r.platform && !p.one ? (tap && tap(r.platform)
+        const can = !!(act && r.id)
+        const plat = r.platform && !p.one ? (can
+            ? <span role="cell" className="bcell"><span className={`badge tapbadge${openRow === String(i) ? ' on' : ''}`}>{r.platform}<Icon name="down" /></span></span>
+            : tap && tap(r.platform)
             ? <span role="cell" className="bcell"><TapBadge pl={r.platform} open={openRow === String(i)} onTap={() => toggle(String(i))} /></span>
             : <span className="badge" role="cell">{r.platform}</span>)
-          : r.noPlat && !p.one ? <span className="bnoplat" role="cell">not yet</span>
+          : r.noPlat && !p.one ? <span className={`bnoplat${can ? ' tapnoplat' : ''}${can && openRow === String(i) ? ' on' : ''}`} role="cell">not yet{can && <Icon name="down" />}</span>
           // One platform for all, said at the top: the count stands where the badge would be.
           : c && p.one ? <span className="bcoaches bstack" role="cell">{coachWords(c)}</span> : null
         return (
-        <div key={i} className={[tap && openRow === String(i) ? 'brow open' : 'brow', arr ? 'arr-C' : ''].join(' ')} role="row">
+        <div key={i} className={[(tap || can) && openRow === String(i) ? 'brow open' : 'brow', arr ? 'arr-C' : '', can ? 'tappable' : ''].join(' ')} role="row"
+          {...(can ? { tabIndex: 0, 'aria-expanded': openRow === String(i), onClick: () => toggle(String(i)), onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(String(i)) } } } : {})}>
           <span className={r.time === '?' ? 'bt q' : 'bt'} role="cell">{r.time}{arr && r.arr && <span className={`btarr ${arrCls(r)}`}><Icon name="right" />{r.arr}</span>}</span>
           <span className="bmid" role="cell">
             {r.mid && <span>{r.mid}</span>}
             {r.late && <span className={r.arrow ? 'blate own' : 'blate'}>{r.mid && !r.arrow && <span className="bsep" aria-hidden="true">{'\u00a0· '}</span>}{r.arrow && <span className="barrow"><Icon name="left" /></span>}{r.late.split(/(?<=,) /).map((x, j) => <span key={j} className="nw">{j ? ' ' : ''}{x}</span>)}</span>}
           </span>
           {c && plat && !p.one ? <span className="bstack">{plat}<span className="bcoaches">{coachWords(c)}</span></span> : plat}
-          {tap && r.platform && openRow === String(i) && <DirLines lines={tap(r.platform)!} pl={r.platform} at={at} />}
+          {!can && tap && r.platform && openRow === String(i) && <DirLines lines={tap(r.platform)!} pl={r.platform} at={at} />}
+          {can && openRow === String(i) && (() => { const pl = r.platform ?? p.one ?? undefined; return <RowActs act={act!} id={r.id!} pl={pl} lines={tap && pl ? tap(pl) : null} at={at} label={`The ${r.time} train`} /> })()}
         </div>
         )
       })}
@@ -207,7 +255,7 @@ export function Board({ p, dirs, at, hint, noCoaches }: { p: ListPicture; dirs?:
 
 /** Arrivals at B, after the last week: a sentence first, then the board folded under "Show the
  *  arrivals" (John, November 19th 2026, option B; the sentence is Claude's draft). */
-export function Arrivals({ a, title = 'More arrivals' }: { a: Analysis; title?: string }) {
+export function Arrivals({ a, title = 'More arrivals', act }: { a: Analysis; title?: string; act?: Act | null }) {
   const x = arrivals(a)
   const pic = arrivalsPicture(a)
   if (!pic) return (
@@ -229,7 +277,8 @@ export function Arrivals({ a, title = 'More arrivals' }: { a: Analysis; title?: 
       <p>{say}</p>
       <details className="advice arrivals-fold">
         <summary>{x.heading} <Icon name="down" /></summary>
-        <Board p={pic} />
+        {act && <p className="ptaphint">{actHint(pic, false, act)}</p>}
+        <Board p={pic} act={act} />
         {known > 0 && x.after && <p className="tafter">{x.after.replace(/ ?Trains that left .*$/, '')}</p>}
         <ListShare a={a} kind="arrivals" prose={x.text} />
       </details>
@@ -271,7 +320,7 @@ function Trains({ n, share }: { n: NextFour; share?: ListPicture | null }) {
 
 /** "The next hour" (or "The next three trains"), first: every train in it with its platform or "not yet",
  *  folded (John, November 24th 2026; it replaced "The next four hours" and "Platforms"). */
-function FirstPanel({ a }: { a: Analysis }) {
+function FirstPanel({ a, act }: { a: Analysis; act?: Act | null }) {
   const f = firstPanel(a)
   const pic = f.picture
   const dirs = guided(useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : ''), pic)
@@ -285,8 +334,8 @@ function FirstPanel({ a }: { a: Analysis }) {
       {(pic || f.cancelled) && (
         <details className="advice trains-fold">
           <summary>{k === 1 ? 'Show the train and its platform' : 'Show the trains and platforms'} <Icon name="down" /></summary>
-          {pic && dirs && <p className={pic.one ? 'ptaphint on-computer' : 'ptaphint'}>{tapHint(pic)}</p>}
-          {pic && <Board p={pic} dirs={dirs} hint={dirs ? tapHint(pic) : undefined} at={{ station: a.from, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} />}
+          {pic && (dirs || act) && <p className={pic.one ? 'ptaphint on-computer' : 'ptaphint'}>{actHint(pic, !!dirs, act)}</p>}
+          {pic && <Board p={pic} dirs={dirs} act={act} hint={dirs || act ? actHint(pic, !!dirs, act) : undefined} at={{ station: a.from, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} />}
           {f.cancelled && <p className="tafter">{f.cancelled}</p>}
           {(() => { const sp = firstShare(a); return sp && <PicShare pic={sp} what="these trains" file="next-hour" /> })()}
         </details>
@@ -297,7 +346,7 @@ function FirstPanel({ a }: { a: Analysis }) {
 
 /** "The following three hours" (or "Later"): the rest of the four hours, the trains that aren't on time
  *  folded ("the bad news"), then every train with its platform or "not yet" ("everything", John). */
-function LaterPanel({ a }: { a: Analysis }) {
+function LaterPanel({ a, act }: { a: Analysis; act?: Act | null }) {
   const l = laterPanel(a)
   const pic = l.picture
   const dirs = guided(useDirs(pic && pic.rows.some((r) => r.platform) ? a.fromCrs : ''), pic)
@@ -310,8 +359,8 @@ function LaterPanel({ a }: { a: Analysis }) {
       {pic && (
         <details className="advice trains-fold">
           <summary>{pic.rows.length === 1 ? 'Show the train and its platform' : 'Show the trains and platforms'} <Icon name="down" /></summary>
-          {dirs && <p className={pic.one ? 'ptaphint on-computer' : 'ptaphint'}>{tapHint(pic)}</p>}
-          <Board p={pic} dirs={dirs} noCoaches hint={dirs ? tapHint(pic) : undefined} at={{ station: a.from, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} />
+          {(dirs || act) && <p className={pic.one ? 'ptaphint on-computer' : 'ptaphint'}>{actHint(pic, !!dirs, act)}</p>}
+          <Board p={pic} dirs={dirs} act={act} noCoaches hint={dirs || act ? actHint(pic, !!dirs, act) : undefined} at={{ station: a.from, hash: `#${a.fromCrs}-${a.toCrs}`, taken: a.taken }} />
           {l.cancelled && <p className="tafter">{l.cancelled}</p>}
           {(() => { const sp = laterShare(a); return sp && <PicShare pic={sp} what="these trains" file="later" /> })()}
         </details>
@@ -554,6 +603,9 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       </>
     )
   }
+  // MOCK-UP: a train tapped on the boards chosen as My train or tracked, and that view opened (`?rowtap=A|B|C`).
+  const style = rowTap()
+  const act: Act | null = style ? { style, pick: (id, v) => { choose(v)(id); go(v) } } : null
   const running = an.verdict !== 'none'
   return (
     <>
@@ -564,8 +616,8 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       {/* The next hour first, then the rest of the four hours (John, November 24th 2026). */}
       {running && (
         <div className="grid">
-          <FirstPanel a={an} />
-          <LaterPanel a={an} />
+          <FirstPanel a={an} act={act} />
+          <LaterPanel a={an} act={act} />
         </div>
       )}
       {/* The days ahead higher up, as it affects plans; then the destination station: changing there, and its exits; then the

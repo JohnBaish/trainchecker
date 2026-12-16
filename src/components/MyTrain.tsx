@@ -43,14 +43,19 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
     if (meet) {
       // The arrivals at B from A (the arrival board, else the departures), not yet in or in within three minutes, in the next
       // three hours, in the order they're expected.
-      const src = a.arr ?? [...a.past, ...a.ahead]
+      // A train chosen from All trains's boards (mock-up, December 16th 2026) may not be on B's arrival board yet (it looks two
+      // hours ahead): then it comes from A's departures, with no platform, as that one would be A's.
+      const dep = [...a.past, ...a.ahead]
+      const extra = a.arr && mineId && !a.arr.some((s) => s.id.slice(0, 8) === mineId) ? dep.filter((s) => s.id.slice(0, 8) === mineId).map((s) => ({ ...s, platform: null })) : []
+      const src = a.arr ? [...a.arr, ...extra] : dep
       return src.filter((s) => !s.cancelled && s.sta).map((s) => ({ s, m: mineOf(s) }))
-        .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) && diff(a.now, t) <= 180 })
+        .filter(({ m, s }) => { const t = m.exp ?? s.sta!; return diff(a.now, t) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) && (m.id === mineId || diff(a.now, t) <= 180) })
         .sort((x, y) => diff(y.m.exp ?? y.s.sta!, x.m.exp ?? x.s.sta!))
     }
     // Every train on its way, and every one leaving in the next three hours: people plan ahead (John, December 5th 2026;
     // Exits and Message home show only the next four to leave).
-    return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= MY_TRAIN_AHEAD).map((s) => ({ s, m: mineOf(s) }))
+    // A train chosen from All trains's boards stays, though it leaves more than three hours ahead (mock-up, December 16th 2026).
+    return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= MY_TRAIN_AHEAD || s.id.slice(0, 8) === mineId)).map((s) => ({ s, m: mineOf(s) }))
       .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) : s.rel >= -120))
   }, [a, meet, mineId])
   const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only, meet])

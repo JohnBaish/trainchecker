@@ -76,6 +76,17 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: options when tapping a train on All trains's boards, mock-ups (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (iPhone, the preview):** tapping a platform or "not yet" on the boards to offer "Choose as my train", "Track this
+  train" and the platform guide; design options, consequences and wording. Three designs behind `?rowtap=A|B|C`, the live
+  boards unchanged without it: `design/board-actions/README.md`, pictures from `shoot.mjs`. `PicRow.id`; `Board`'s `act`
+  and `RowActs` in `JourneyView.tsx`; in `MyTrain.tsx`, a chosen train kept beyond three hours, and a tracked train not yet
+  on B's arrival board taken from the departures with no platform.
+- **Checked:** `npm run check` (13 scripts, 0 failed; two arrivals checks given the new `id`), `tsc -b`, lint, build; all
+  three at 390px dark and 1200px light: no errors, no sideways scroll; This is my train and Track this train open the right
+  train; without the switch the boards are as before (26 platform badges, no tappable rows).
+
 ### December 16th 2026: "currently between" (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
 
 - **John (the preview, Tracking):** "currently between" rather than "now between", so "now" isn't said twice; option 2 of

@@ -75,8 +75,8 @@ export function trainsPicture(f: Analysis): ListPicture | null {
     // colour when five or more minutes behind its timetabled arrival.
     const arr = isTime(t.eta) ? t12(t.eta!) : isTime(t.sta) ? t12(t.sta!) : undefined
     const arrLate = isTime(t.eta) && isTime(t.sta) && diff(t.sta, t.eta) >= 5
-    if (t.unknown) return { arr, arrLate, time: '?', mid: [kindOf(t), `the ${t12(t.std)}`].filter(Boolean).join(' · '), late: 'delayed, no new time yet', platform: p, noPlat: !p, coaches: t.coaches ?? undefined }
-    return { arr, arrLate, time: t12(late ? t.etd! : t.std), mid: kindOf(t), late: late ? `was due to go at ${t12(t.std).replace(/(am|pm)$/, '')}` : '', platform: p, lateBy: late ? t.late! : undefined, noPlat: !p, coaches: t.coaches ?? undefined }
+    if (t.unknown) return { id: t.id.slice(0, 8), arr, arrLate, time: '?', mid: [kindOf(t), `the ${t12(t.std)}`].filter(Boolean).join(' · '), late: 'delayed, no new time yet', platform: p, noPlat: !p, coaches: t.coaches ?? undefined }
+    return { id: t.id.slice(0, 8), arr, arrLate, time: t12(late ? t.etd! : t.std), mid: kindOf(t), late: late ? `was due to go at ${t12(t.std).replace(/(am|pm)$/, '')}` : '', platform: p, lateBy: late ? t.late! : undefined, noPlat: !p, coaches: t.coaches ?? undefined }
   })
   const one = rows.length > 1 && rows.every((r) => r.platform && r.platform === rows[0].platform) ? rows[0].platform! : null
   const at = `${t12(f.now)} on ${dateShort(new Date(f.taken))}`

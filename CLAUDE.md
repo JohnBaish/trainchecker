@@ -76,6 +76,23 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: tapping a train on the boards, option A; My train's order; no Share without a platform; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
+
+- **John (iPhone, the preview):** option A; the wording right; Back to return to All trains. In My train, "Tell someone"
+  above "Leaving at Reading"; and no "Share these directions" while the arrival platform hasn't been announced. "Merge
+  straight to Main."
+- **Built:** `RowActs` (A only) and `act` always on in both panels' boards; the `?rowtap=` switch, B and C taken out.
+  Choosing adds a history step (`pushState`); `JourneyView` listens for `popstate` and goes back to All trains, reopening
+  the folds and scrolling to where you were. `MyTrain.tsx`: Tell someone before Exits. `Exits.tsx`: the Share shows only
+  with a platform (or at a concourse station), in My train and in All trains's Exits alike.
+- **Checked:** `npm run check` (13 scripts, 0 failed), `tsc -b`, lint, build; `design/board-actions/final.mjs` (Reading to
+  Paddington at 6.24pm, arrival board made up, illustration only) at 390px dark and 1200px light: the hint and three
+  buttons; This is my train opens `#RDG-PAD/mytrain`; the order Tell someone, Leaving at, Changing trains?; no Share
+  without a platform, one with; Back returns to All trains with the board open at the same place; no errors, no sideways
+  scroll. Not checked: a real iPhone's Back swipe.
+- **Merged** at John's word, with the rest of the branch (stations near you, the Recent crosses, "slower" and "Elizabeth
+  Line" in Tracking's list, "currently between").
+
 ### December 16th 2026: options when tapping a train on All trains's boards, mock-ups (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
 
 - **John (iPhone, the preview):** tapping a platform or "not yet" on the boards to offer "Choose as my train", "Track this

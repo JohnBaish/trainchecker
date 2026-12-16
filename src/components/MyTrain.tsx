@@ -43,7 +43,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
     if (meet) {
       // The arrivals at B from A (the arrival board, else the departures), not yet in or in within three minutes, in the next
       // three hours, in the order they're expected.
-      // A train chosen from All trains's boards (mock-up, December 16th 2026) may not be on B's arrival board yet (it looks two
+      // A train chosen from All trains's boards (John, December 16th 2026) may not be on B's arrival board yet (it looks two
       // hours ahead): then it comes from A's departures, with no platform, as that one would be A's.
       const dep = [...a.past, ...a.ahead]
       const extra = a.arr && mineId && !a.arr.some((s) => s.id.slice(0, 8) === mineId) ? dep.filter((s) => s.id.slice(0, 8) === mineId).map((s) => ({ ...s, platform: null })) : []
@@ -54,7 +54,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
     }
     // Every train on its way, and every one leaving in the next three hours: people plan ahead (John, December 5th 2026;
     // Exits and Message home show only the next four to leave).
-    // A train chosen from All trains's boards stays, though it leaves more than three hours ahead (mock-up, December 16th 2026).
+    // A train chosen from All trains's boards stays, though it leaves more than three hours ahead (John, December 16th 2026).
     return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= MY_TRAIN_AHEAD || s.id.slice(0, 8) === mineId)).map((s) => ({ s, m: mineOf(s) }))
       .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) : s.rel >= -120))
   }, [a, meet, mineId])
@@ -224,9 +224,10 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   return (
     <Fragment key={pick.m.id}>
       {head}
+      {/* Tell someone first, above the way out (John, December 16th 2026). */}
+      <Sec title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       <Exits a={a} fixed={pick.m.id} />
       <Sec title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
-      <Sec title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
       {/* The quote of the day back at the bottom (John, December 4th 2026). */}
       <QuoteCard />

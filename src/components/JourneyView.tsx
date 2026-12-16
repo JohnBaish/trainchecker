@@ -5,7 +5,7 @@
 // git history before the merge of `claude/ecstatic-dijkstra-w0herd`); the quote of the day; "The last two hours" across the full
 // width; "The days ahead" (DaysAhead.tsx); "The last week"; Arrivals; Exits; Fact of the Journey.
 import { useKeepPlace } from '../lib/keepPlace.ts'
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { analyse, type Analysis } from '../lib/analyse.ts'
 import { fetchDays, fetchLive } from '../lib/load.ts'
 import { closedNow, forJourney } from '../lib/incidents.ts'
@@ -24,7 +24,7 @@ import { FactCard, QuoteCard } from './Tail.tsx'
 import { Connection } from './Connection.tsx'
 import { Exits } from './Exits.tsx'
 import { MyTrain } from './MyTrain.tsx'
-import { forget, keep, keptFor, viewSuffix, type View } from '../lib/myTrain.ts'
+import { forget, keep, keptFor, viewOfHash, viewSuffix, type View } from '../lib/myTrain.ts'
 import { BoxShare } from './BoxShare.tsx'
 import { firstPanel, firstShare, lateShare, laterPanel, laterShare, topShare } from '../lib/windows.ts'
 
@@ -133,43 +133,27 @@ function TapBadge({ pl, open, onTap }: { pl: string; open: boolean; onTap: () =>
   )
 }
 
-// MOCK-UP wording (Claude's drafts): with the options, the hint says what a tap now does.
+// With the options, the hint says what a tap does (Claude's drafts, agreed by John, December 16th 2026).
 const actHint = (pic: ListPicture, guide: boolean, act?: Act | null) => !act ? tapHint(pic)
   : guide ? 'Tap a train to make it your train, track it, or find its platform.' : 'Tap a train to make it your train, or track it.'
 const tapHint = (pic: ListPicture) => pic.one ? `Tap “${pic.one}” for a rough platform location guide.` : 'Tap a platform for a rough location guide.'
 const coachWords = (n: number) => `${n} ${n === 1 ? 'coach' : 'coaches'}`
 
-/** MOCK-UP (John, December 16th 2026; design/board-actions/README.md): tapping a train on the boards offers "This is my
- *  train", "Track this train" and, with a platform guide, "Find platform 12". Three designs behind `?rowtap=A|B|C`;
- *  without it the boards are as before. A: a row of buttons under the train, the guide behind its own button. B: a small
- *  menu. C: the guide straight away (as now), the two buttons under it. */
-export type Act = { style: 'A' | 'B' | 'C'; pick: (id: string, v: 'train' | 'track') => void }
-export const rowTap = (): Act['style'] | null => { const m = /[?&]rowtap=([ABC])/.exec(location.search); return m ? (m[1] as Act['style']) : null }
+/** Tapping a train on All trains's boards (John, December 16th 2026, option A; design/board-actions/README.md): a row of
+ *  buttons under it, "This is my train", "Track this train" and, with a platform guide, "Find platform 13", the guide
+ *  opening under them. Choosing opens My train or Tracking with that train; Back returns to All trains. */
+export type Act = { pick: (id: string, v: 'train' | 'track') => void }
 
-function RowActs({ act, id, pl, lines, at, label }: { act: Act; id: string; pl?: string; lines: string[] | null; at?: At; label: string }) {
-  const [dirs, setDirs] = useState(act.style === 'C')
-  const mine = <button type="button" className={act.style === 'B' ? 'bmenu-item' : 'btn btn-secondary'} onClick={() => act.pick(id, 'train')}><Icon name="train" /> This is my train</button>
-  const track = <button type="button" className={act.style === 'B' ? 'bmenu-item' : 'btn btn-secondary'} onClick={() => act.pick(id, 'track')}>Track this train</button>
-  const find = lines && pl && act.style !== 'C'
-    ? <button type="button" className={act.style === 'B' ? 'bmenu-item' : `btn btn-secondary${dirs ? ' on' : ''}`} aria-expanded={dirs} onClick={() => setDirs(!dirs)}>Find platform {pl}</button>
-    : null
-  const guide = dirs && lines && pl ? <DirLines lines={lines} pl={pl} at={at} /> : null
-  if (act.style === 'B') return (
-    <div className="bacts" onClick={(e) => e.stopPropagation()}>
-      {!dirs && <div className="bmenu" role="menu" aria-label={label}>{mine}{track}{find}</div>}
-      {guide}
-    </div>
-  )
-  if (act.style === 'C') return (
-    <div className="bacts" onClick={(e) => e.stopPropagation()}>
-      {guide}
-      <div className="bacts-row">{mine}{track}</div>
-    </div>
-  )
+function RowActs({ act, id, pl, lines, at }: { act: Act; id: string; pl?: string; lines: string[] | null; at?: At }) {
+  const [dirs, setDirs] = useState(false)
   return (
     <div className="bacts" onClick={(e) => e.stopPropagation()}>
-      <div className="bacts-row">{mine}{track}{find}</div>
-      {guide}
+      <div className="bacts-row">
+        <button type="button" className="btn btn-secondary" onClick={() => act.pick(id, 'train')}><Icon name="train" /> This is my train</button>
+        <button type="button" className="btn btn-secondary" onClick={() => act.pick(id, 'track')}>Track this train</button>
+        {lines && pl && <button type="button" className={`btn btn-secondary${dirs ? ' on' : ''}`} aria-expanded={dirs} onClick={() => setDirs(!dirs)}>Find platform {pl}</button>}
+      </div>
+      {dirs && lines && pl && <DirLines lines={lines} pl={pl} at={at} />}
     </div>
   )
 }
@@ -202,7 +186,7 @@ export function Board({ p, dirs, at, hint, noCoaches, act }: { p: ListPicture; d
             return act && p.rows[i].id ? <button type="button" key={i} role="listitem" className={`stile${openRow === String(i) ? ' on' : ''}`} aria-expanded={openRow === String(i)} onClick={() => toggle(String(i))}><b>{inner}</b></button> : <b key={i} role="listitem">{inner}</b> })}</div>
           {act && openRow !== null && openRow !== 'one' && p.rows[Number(openRow)]?.id && (
             <div className="stile-acts"><p className="small muted">The {p.rows[Number(openRow)].time === '?' ? 'delayed train' : `${p.rows[Number(openRow)].time} train`}:</p>
-              <RowActs key={openRow} act={act} id={p.rows[Number(openRow)].id!} pl={p.one!} lines={tap ? tap(p.one!) : null} at={at} label={`The ${p.rows[Number(openRow)].time} train`} /></div>
+              <RowActs key={openRow} act={act} id={p.rows[Number(openRow)].id!} pl={p.one!} lines={tap ? tap(p.one!) : null} at={at} /></div>
           )}
         </div>
       ) : <>
@@ -243,7 +227,7 @@ export function Board({ p, dirs, at, hint, noCoaches, act }: { p: ListPicture; d
           </span>
           {c && plat && !p.one ? <span className="bstack">{plat}<span className="bcoaches">{coachWords(c)}</span></span> : plat}
           {!can && tap && r.platform && openRow === String(i) && <DirLines lines={tap(r.platform)!} pl={r.platform} at={at} />}
-          {can && openRow === String(i) && (() => { const pl = r.platform ?? p.one ?? undefined; return <RowActs act={act!} id={r.id!} pl={pl} lines={tap && pl ? tap(pl) : null} at={at} label={`The ${r.time} train`} /> })()}
+          {can && openRow === String(i) && (() => { const pl = r.platform ?? p.one ?? undefined; return <RowActs act={act!} id={r.id!} pl={pl} lines={tap && pl ? tap(pl) : null} at={at} /> })()}
         </div>
         )
       })}
@@ -421,7 +405,26 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   const [view, setView] = useState<View>(() => asked ?? kept?.view ?? 'route')
   // A view named in the address later (a link to #RDG-PAD/mytrain from this journey's own page) is followed.
   const [prevAsked, setPrevAsked] = useState(asked)
-  if (asked !== prevAsked) { setPrevAsked(asked); if (asked) setView(asked) }
+  // Back from a view opened from the boards (no view in the address): All trains again.
+  if (asked !== prevAsked) { setPrevAsked(asked); setView(asked ?? 'route') }
+  const backTo = useRef<{ y: number; open: number[] } | null>(null)
+  // Back and Forward within the journey: the view the address names (App only hears changes of journey, as the boards'
+  // step is added with pushState, which sends no hashchange).
+  useEffect(() => {
+    const onPop = () => setView(viewOfHash(location.hash) ?? 'route')
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  useEffect(() => {
+    const b = backTo.current
+    if (view !== 'route' || !b) return
+    backTo.current = null
+    requestAnimationFrame(() => {
+      const ds = document.querySelectorAll('details')
+      b.open.forEach((i) => { if (ds[i]) ds[i].open = true })
+      requestAnimationFrame(() => window.scrollTo(0, b.y))
+    })
+  }, [view])
   const [myId, setMyId] = useState<string | null>(() => (kept?.view === 'train' ? kept.id : null))
   const [trackId, setTrackId] = useState<string | null>(() => (kept?.view === 'track' ? kept.id : null))
   const choose = (v: 'train' | 'track') => (id: string | null) => {
@@ -603,9 +606,16 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       </>
     )
   }
-  // MOCK-UP: a train tapped on the boards chosen as My train or tracked, and that view opened (`?rowtap=A|B|C`).
-  const style = rowTap()
-  const act: Act | null = style ? { style, pick: (id, v) => { choose(v)(id); go(v) } } : null
+  // A train tapped on the boards chosen as My train or tracked, and that view opened (John, December 16th 2026). Unlike
+  // the switch, it adds a step to the browser's history, so Back returns to All trains, to the same place with the same
+  // boards open.
+  const act: Act = { pick: (id, v) => {
+    backTo.current = { y: window.scrollY, open: [...document.querySelectorAll('details')].map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0) }
+    choose(v)(id)
+    setView(v)
+    history.pushState(null, '', `${location.pathname}${location.search}${jh}${viewSuffix(v)}`)
+    window.scrollTo(0, 0)
+  } }
   const running = an.verdict !== 'none'
   return (
     <>

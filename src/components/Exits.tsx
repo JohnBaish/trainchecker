@@ -67,7 +67,8 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
       {got.s === 'failed' && <p role="alert">Sorry, National Rail’s live arrivals couldn’t be reached just now. Please try again in a minute.</p>}
       {answer && <p className="exit-answer" aria-live="polite">{answer}</p>}
       {/* Share just below the answer (John, November 25th 2026: "Share these directions", the rest of the wording agreed). */}
-      {answer && pick && <BoxShare taken={a.taken} w={{
+      {/* No Share while the platform isn't known: there are no directions yet to share (John, December 16th 2026). */}
+      {answer && pick && (e.k === 'concourse' || (got.s === 'ok' && got.platform)) && <BoxShare taken={a.taken} w={{
         kicker: 'EXITS', heading: `Arriving at ${a.to} on the ${t12(pick.s.std)} from ${a.from}`, text: answer,
         sent: `Here’s the way out at ${a.to} from the ${t12(pick.s.std)} ${a.from} train, from Trainchecker.`, what: 'these directions',
         file: `trainchecker-exits-${a.fromCrs}-${a.toCrs}.png`, hash: `#${a.fromCrs}-${a.toCrs}`,

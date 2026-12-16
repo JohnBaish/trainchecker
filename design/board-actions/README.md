@@ -27,3 +27,11 @@ and it works for "not yet" and for the boards where every train has one platform
 5. Back still leaves the site from a view (`go()` replaces the address); a choice from the boards could add a step so
    Back returns to All trains.
 6. One train kept per journey on the device, as now: choosing to track replaces a train chosen as yours on reopening.
+
+## John's decisions (December 16th 2026), built and live
+
+- **Option A**, the wording as drafted (hint, "This is my train", "Track this train", "Find platform 13").
+- **Back returns to All trains**, to the same place with the same boards open (a step added with `pushState`; `JourneyView`
+  listens for `popstate`). Switching views with the tabs still replaces the address, as before.
+- The `?rowtap=` switch and designs B and C were taken out; their pictures stay here as a record (`shoot.mjs` no longer
+  runs against the page). `final.mjs` checks the built version.

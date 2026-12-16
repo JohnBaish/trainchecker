@@ -76,6 +76,16 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: "slower" and "Elizabeth Line" in Tracking's list (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (the preview, Paddington to Reading):** show Elizabeth Line and Slower by the relevant trains in "Which train to
+  Reading are you tracking?". The code was there but found nothing: Tracking's trains come from B's arrival board, whose
+  ids end differently from A's departures. `kindOf()` in `sentences.ts` now matches by the id's first eight characters;
+  Tracking says only "slower" and "Elizabeth Line" (fast is the usual): "the 5.41pm from Reading, slower, running two
+  minutes late". John: the wording of the stations near you and the Recent crosses is all fine.
+- **Checked:** `npm run check` (13 scripts, 0 failed), `tsc -b`, build; `design/previews/track-share/kinds.mjs` (arrival
+  ids given Paddington's ending, illustration only) at 390px dark and 1200px light: no errors, no sideways scroll.
+
 ### December 16th 2026: stations near you, and a cross on each recent journey (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
 
 - **John (iPhone, the station boxes):** a small cross to remove a recent journey; his location to find the From and To

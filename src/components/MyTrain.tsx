@@ -60,6 +60,8 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   const lost = !!mineId && !pick
   useEffect(() => { if (lost) setMineId(null) }, [lost, setMineId])
   const kind = kindOf(a, all.map(({ s }) => s))
+  // In Tracking, only "Elizabeth Line" and "slower" are said; a fast train is the usual one (John, December 16th 2026).
+  const slowOrEl = (k: string) => k.replace(/^Fast( · )?/, '') ? `, ${k.replace(/^Fast( · )?/, '').replace(/^Slower/, 'slower')}` : ''
 
   if (!pick) {
     const found = all.filter(({ s }) => near.includes(s.id))
@@ -69,7 +71,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         {meet ? <>
           {/* "The 5.47pm arrival · platform 11" (John, December 4th 2026). */}
           The <b>{m.exp ? t12(m.exp) : '?'}</b> {m.arrived ? 'arrival, now in' : 'arrival'}{a.arr && s.platform && <span className="ckind">{'· '}platform {s.platform}</span>}
-          <span className="muted small">the {t12(s.std)} from {a.from}{kind(s) ? `, ${/Elizabeth/.test(kind(s)) ? kind(s) : kind(s).toLowerCase()}` : ''}{!m.exp ? ', delayed, no time given yet' : m.lateBy >= 2 && !m.arrived ? `, running ${num(m.lateBy)} minutes late` : ''}</span>
+          <span className="muted small">the {t12(s.std)} from {a.from}{slowOrEl(kind(s))}{!m.exp ? ', delayed, no time given yet' : m.lateBy >= 2 && !m.arrived ? `, running ${num(m.lateBy)} minutes late` : ''}</span>
         </> : <>
         <b>{t12(s.std)}</b> from {a.from}{kind(s) && <span className="ckind">{'· '}{kind(s)}</span>}
         <span className="muted small">{!m.exp ? 'delayed, no time given yet' : m.arrived ? `got in at ${t12(m.exp)}` : m.lateBy >= 1 ? `now expected into ${a.to} at ${t12(m.exp)}` : `expected into ${a.to} at ${t12(m.exp)}`}</span>

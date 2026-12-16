@@ -1185,7 +1185,10 @@ type Named = { id: string; std: string; operator: string }
 export function kindOf(a: Analysis, among: Named[] = []): (t: Named) => string {
   const groups = speedGroups({ ...a, ahead: [...a.past, ...a.ahead] }).filter((g) => g.kind !== 'all')
   const label = { fast: 'Fast', slower: 'Slower', elizabeth: 'Elizabeth Line', all: '' } as const
-  const kind = (t: { id: string }) => (groups.length < 2 ? '' : label[groups.find((g) => g.trains.some((x) => x.id === t.id))?.kind ?? 'all'])
+  // Matched by the id's first eight characters, the same on every station's board, so a train from B's arrival board
+  // (Tracking) finds its kind among A's departures (John, December 16th 2026).
+  const same = (x: { id: string }, t: { id: string }) => x.id.slice(0, 8) === t.id.slice(0, 8)
+  const kind = (t: { id: string }) => (groups.length < 2 ? '' : label[groups.find((g) => g.trains.some((x) => same(x, t)))?.kind ?? 'all'])
   const co = (t: Named) => companyName(t.operator) ?? t.operator
   return (t) => {
     const k = kind(t)

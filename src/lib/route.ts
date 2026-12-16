@@ -30,3 +30,12 @@ export function remember(r: Recent) {
     // Not kept; the page still works.
   }
 }
+
+/** Takes a journey off the recent list (its cross, John, December 16th 2026). */
+export function forget(r: Journey) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(recentJourneys().filter((x) => x.from !== r.from || x.to !== r.to)))
+  } catch {
+    // Not kept; the page still works.
+  }
+}

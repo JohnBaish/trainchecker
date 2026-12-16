@@ -1,9 +1,10 @@
-// The station boxes (SPEC §8.1): "From", "To", swap, "Show trains" and the recent journeys. Each
+// The station boxes (SPEC §8.1): "From", "To", the location button, "Show trains" and the recent journeys. Each
 // box suggests stations as you type; the arrow keys move through the suggestions and Enter
 // chooses one; a tap or click chooses straight away.
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { alsoStarting, complete, nameOf, resolve, suggest } from '../lib/stations.ts'
-import { hashOf, recentJourneys, type Journey } from '../lib/route.ts'
+import { forget, hashOf, recentJourneys, type Journey } from '../lib/route.ts'
+import { milesSay, nearest, type Positions } from '../lib/nearby.ts'
 import { Icon } from './Icon.tsx'
 
 export function StationBox({ label, value, onChange, error, go, next, boxRef, prefer }: { label: string; value: string; onChange: (v: string) => void; error: string | null; go?: () => void; next?: () => void; boxRef?: { current: HTMLInputElement | null }; prefer?: Set<string> }) {
@@ -94,11 +95,15 @@ export function StationBox({ label, value, onChange, error, go, next, boxRef, pr
   )
 }
 
+type Near = { s: 'idle' } | { s: 'busy' } | { s: 'done'; list: [string, number][] } | { s: 'denied' } | { s: 'lost' }
+
 export function Chooser({ journey, first, onClose }: { journey?: Journey; first?: boolean; onClose?: () => void }) {
   const [from, setFrom] = useState(journey ? nameOf(journey.from) : '')
   const [to, setTo] = useState(journey ? nameOf(journey.to) : '')
   const [errors, setErrors] = useState<[string | null, string | null]>([null, null])
-  const recent = recentJourneys()
+  // Recent kept in state, so a cross takes a journey off at once (John, December 16th 2026).
+  const [recent, setRecent] = useState(recentJourneys)
+  const [near, setNear] = useState<Near>({ s: 'idle' })
   const toBox = useRef<HTMLInputElement>(null)
   // Wording of the two messages: Agreed by John, November 17th 2026.
   const go = () => {
@@ -114,22 +119,72 @@ export function Chooser({ journey, first, onClose }: { journey?: Journey; first?
     if (location.hash === h) onClose?.()
     else location.hash = h
   }
+  // The stations near you (John, December 16th 2026), in place of the swap button, which is also at
+  // the top of the page once a journey is chosen. Your position is used only on the device.
+  const canLocate = typeof navigator !== 'undefined' && !!navigator.geolocation
+  const locate = () => {
+    if (near.s === 'done') { setNear({ s: 'idle' }); return }
+    setNear({ s: 'busy' })
+    const pos = import('../data/station-pos.json').then((m) => m.default as unknown as Positions)
+    navigator.geolocation.getCurrentPosition(
+      async (p) => {
+        try { setNear({ s: 'done', list: nearest([p.coords.latitude, p.coords.longitude], await pos) }) }
+        catch { setNear({ s: 'lost' }) }
+      },
+      (e) => setNear(e.code === e.PERMISSION_DENIED ? { s: 'denied' } : { s: 'lost' }),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+    )
+  }
+  const pick = (which: 'from' | 'to', code: string) => {
+    if (which === 'from') { setFrom(nameOf(code)); setErrors([null, errors[1]]) }
+    else { setTo(nameOf(code)); setErrors([errors[0], null]) }
+    setNear({ s: 'idle' })
+  }
   return (
     <section className="card chooser">
       {first ? <h2>How are the trains running?</h2> : <div className="card-kicker">Choose a journey</div>}
-      <div className="pick">
+      <div className={`pick${canLocate ? '' : ' no-here'}`}>
         <div className="from"><StationBox label="From" value={from} onChange={setFrom} error={errors[0]} next={() => toBox.current?.focus()} /></div>
-        <button type="button" className="btn btn-secondary swap" aria-label="Swap the stations" title="Swap the stations"
-          onClick={() => { setFrom(to); setTo(from); setErrors([errors[1], errors[0]]) }}>
-          <Icon name="swap" />
-        </button>
+        {canLocate && (
+          <button type="button" className={`btn btn-secondary here${near.s === 'done' ? ' on' : ''}`} aria-label="Stations near you" title="Stations near you"
+            aria-expanded={near.s === 'done'} onClick={locate} disabled={near.s === 'busy'}>
+            <Icon name="locate" />
+          </button>
+        )}
         <div className="to"><StationBox label="To" value={to} onChange={setTo} error={errors[1]} go={go} boxRef={toBox} /></div>
         <div className="go"><button type="button" className="btn btn-primary" style={{ width: '100%' }} onClick={go}>Show trains</button></div>
       </div>
+      {near.s === 'busy' && <p className="small muted nearby-said" role="status"><span className="spinner" aria-hidden="true"></span>Finding stations near you…</p>}
+      {near.s === 'denied' && <p className="nearby-said" role="status">Trainchecker wasn’t allowed to see where you are. You can change that in your browser’s settings, or type the stations above.</p>}
+      {near.s === 'lost' && <p className="nearby-said" role="status">Your location couldn’t be found. Please try again, or type the stations above.</p>}
+      {near.s === 'done' && (
+        <div className="nearby">
+          <p className="nearby-head"><span className="card-kicker">Stations near you</span> <span className="small muted">Your location stays on this device.</span></p>
+          <ul>
+            {near.list.map(([c, m]) => (
+              <li key={c}>
+                <span className="nearby-name">{nameOf(c)}<span className="muted small nearby-dist">{milesSay(m)}</span></span>
+                <span className="nearby-acts">
+                  <button type="button" className="btn btn-secondary" aria-label={`From ${nameOf(c)}`} onClick={() => pick('from', c)}>From</button>
+                  <button type="button" className="btn btn-secondary" aria-label={`To ${nameOf(c)}`} onClick={() => pick('to', c)}>To</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {recent.length > 0 && (
         <div className="recent">
           <span className="small muted">Recent:</span>
-          {recent.map((r) => <a key={hashOf(r)} className="chip" href={hashOf(r)} onClick={() => { if (location.hash === hashOf(r)) onClose?.() }}>{r.label}</a>)}
+          {recent.map((r) => (
+            <span key={hashOf(r)} className="chip recent-chip">
+              <a href={hashOf(r)} onClick={() => { if (location.hash === hashOf(r)) onClose?.() }}>{r.label}</a>
+              <button type="button" className="recent-x" aria-label={`Remove ${r.label} from Recent`} title="Remove"
+                onClick={() => { forget(r); setRecent(recentJourneys()) }}>
+                <Icon name="clear" />
+              </button>
+            </span>
+          ))}
         </div>
       )}
     </section>

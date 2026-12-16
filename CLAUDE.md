@@ -76,6 +76,21 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 16th 2026: stations near you, and a cross on each recent journey (branch `claude/adoring-wright-j706xi`, not merged; Claude Code)
+
+- **John (iPhone, the station boxes):** a small cross to remove a recent journey; his location to find the From and To
+  stations, from a list, perhaps in place of the swap button (also at the top of the page once a journey is chosen).
+- **Built:** `forget()` in `route.ts`, a cross in each Recent pill (44px on touch screens); `src/lib/nearby.ts`
+  (`nearest()`, five stations nearest first from `station-pos.json`, worked out on the device; `milesSay()`). The swap
+  button in the boxes becomes a location button; tapped, it lists "Stations near you", each with its distance and "From"
+  and "To" buttons; choosing one fills that box and closes the list. Wording, Claude's drafts: "Stations near you", "Your
+  location stays on this device.", "Finding stations near you…", and the denied and not-found lines, as Find my train's
+  with "or type the stations above". Where a browser has no location, no button and no gap. New `scripts/check-nearby.ts` (10).
+- **Checked:** `npm run check` (13 scripts, 0 failed), `tsc -b`, lint, build; `design/previews/nearby/shoot.mjs` (pretend
+  location at Reading) at 390px dark with touch and 1200px light: Reading, Reading West, Reading Green Park, Earley,
+  Tilehurst; From filled; a recent journey removed and gone from the device; no errors, no sideways scroll. Not checked: a
+  real iPhone's location prompt.
+
 ### December 15th 2026: Tracking showed the arrival platform as the leaving one ; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 
 - **John (iPhone, Paddington to Reading, the 9.31pm):** "Expected to leave London Paddington" showed platform 9, Reading's;

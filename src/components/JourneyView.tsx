@@ -24,7 +24,7 @@ import { FactCard, QuoteCard } from './Tail.tsx'
 import { Connection } from './Connection.tsx'
 import { Exits } from './Exits.tsx'
 import { MyTrain } from './MyTrain.tsx'
-import { forget, keep, keptFor, viewOfHash, viewSuffix, type View } from '../lib/myTrain.ts'
+import { forget, keep, keptFor, keptOf, viewOfHash, viewSuffix, type View } from '../lib/myTrain.ts'
 import { BoxShare } from './BoxShare.tsx'
 import { firstPanel, firstShare, lateShare, laterPanel, laterShare, topShare } from '../lib/windows.ts'
 
@@ -410,6 +410,12 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   const backTo = useRef<{ y: number; open: number[] } | null>(null)
   // Back and Forward within the journey: the view the address names (App only hears changes of journey, as the boards'
   // step is added with pushState, which sends no hashchange).
+  // A view reopened from this device (no view in the address) is named in it, so Back from another view returns to it.
+  useEffect(() => {
+    if (!asked && kept && !viewOfHash(location.hash)) history.replaceState(null, '', `${location.pathname}${location.search}${jh}${viewSuffix(kept.view)}`)
+  // Only when the page opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useEffect(() => {
     const onPop = () => setView(viewOfHash(location.hash) ?? 'route')
     window.addEventListener('popstate', onPop)
@@ -425,12 +431,12 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       requestAnimationFrame(() => window.scrollTo(0, b.y))
     })
   }, [view])
-  const [myId, setMyId] = useState<string | null>(() => (kept?.view === 'train' ? kept.id : null))
-  const [trackId, setTrackId] = useState<string | null>(() => (kept?.view === 'track' ? kept.id : null))
+  const [myId, setMyId] = useState<string | null>(() => keptOf(jh, 'train')?.id ?? null)
+  const [trackId, setTrackId] = useState<string | null>(() => keptOf(jh, 'track')?.id ?? null)
   const choose = (v: 'train' | 'track') => (id: string | null) => {
     (v === 'train' ? setMyId : setTrackId)(id)
     if (id) keep(jh, v, id)
-    else if (keptFor(jh)?.view === v) forget(jh)
+    else forget(jh, v)
     // Choosing a train, or "Not this train?", goes to the top of the page, as switching views does: chosen from further
     // down the list, the page stayed where it was and the panel's time and platform were off the top of the screen
     // (John, December 4th 2026).
@@ -579,9 +585,13 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       </>
     )
   }
+  // The switch adds a step to the browser's history too, so Back always returns to the previous view, as it does after
+  // choosing a train on the boards (fresh look 2.7, December 16th 2026; it used to leave the journey).
   const go = (to: View) => {
-    setView(to)
-    history.replaceState(null, '', `${location.pathname}${location.search}${jh}${viewSuffix(to)}`)
+    if (to !== view) {
+      setView(to)
+      history.pushState(null, '', `${location.pathname}${location.search}${jh}${viewSuffix(to)}`)
+    }
     window.scrollTo(0, 0)
   }
   // "Their advice is here" in the other two views: All trains, at The days ahead (John, December 4th 2026).

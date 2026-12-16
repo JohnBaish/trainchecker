@@ -48,6 +48,9 @@ export type Analysis = {
   /** The trains due at B from A, from B's arrival board, with the platform at B (`platform` here
    *  is B's, not A's); null without it, and then Arrivals uses the departure boards as before. */
   arr: Train[] | null
+  /** The trains the fast/slower line is drawn from (the next four hours'), when `ahead` is only some of them
+   *  or other trains (fresh look 2.3). */
+  basis?: Train[]
 }
 
 export const mins = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m }

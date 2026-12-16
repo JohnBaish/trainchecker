@@ -9,7 +9,7 @@ import { byHour, mineOf, whichTrain } from '../lib/connection.ts'
 import { followFor, followHash, ukDay } from '../lib/follow.ts'
 import { AFTER_ARRIVAL, MY_TRAIN_AHEAD, bigTime, closedLine, leaveLine, noneToChoose } from '../lib/myTrain.ts'
 import { placeName } from '../lib/passesNear.ts'
-import { dateShort, kindOf, num, t12, verdict } from '../lib/sentences.ts'
+import { dateShort, kindOf, num, rangeSay, t12, verdict } from '../lib/sentences.ts'
 import { boardImage, deliverImage, isTouch } from '../lib/share.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 import { Connection } from './Connection.tsx'
@@ -58,7 +58,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
     return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= MY_TRAIN_AHEAD || s.id.slice(0, 8) === mineId)).map((s) => ({ s, m: mineOf(s) }))
       .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (m.id === mineId ? -AFTER_ARRIVAL : -3) : s.rel >= -120))
   }, [a, meet, mineId])
-  const mines = useMemo(() => (meet ? all.slice(0, 12) : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only, meet])
+  const mines = useMemo(() => (meet ? all : only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only, meet])
   const pick = all.find(({ m }) => m.id === mineId)
   // The chosen train stays in the list until 30 minutes after it gets in; after that, or once it's gone from the boards,
   // it's forgotten (John, December 4th 2026).
@@ -114,7 +114,9 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         {found.length > 0 && rest.length > 0 && <p className="small muted cor">Or choose another</p>}
         {(() => {
           // Under hour headings, as Connections, when there's more than one group to tell apart.
-          const groups = meet || only ? [] : byHour(a.now, rest, ({ s }) => s, MY_TRAIN_AHEAD)
+          // Tracking: every train due in the three hours, under hour headings by when it's due in (fresh look 2.4, December
+          // 16th 2026; it showed only the first 12, about an hour on a busy line).
+          const groups = only ? [] : meet ? byArrival(a.now, rest) : byHour(a.now, rest, ({ s }) => s, MY_TRAIN_AHEAD)
           if (groups.length < 2) return <div className="cmines">{rest.map(row)}</div>
           return groups.map((g) => (
             <Fragment key={g.head}>
@@ -140,7 +142,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
   const at = f.state === 'arrived' ? stops.length - 1 : left ? passed + 1.5 : 0
   const pct = (at / (stops.length - 1)) * 100
   const status = !l ? '' : l.arrived ? (l.late === 'got in' ? 'Arrived' : l.late.replace(/^got in/, 'Arrived')) : l.late === 'on time' ? 'On time' : l.late.charAt(0).toUpperCase() + l.late.slice(1)
-  const where = f.state === 'onway' && calls.length ? `Between ${stops[passed + 1]?.name ?? a.from} and ${stops[passed + 2]?.name ?? a.to}` : f.state === 'waiting' || f.state === 'delayed' ? `Not left ${a.from} yet` : f.state === 'arrived' ? `At ${a.to}` : `On its way to ${a.to}`
+  const where = f.state === 'onway' && calls.length ? `Between ${stops[passed + 1]?.name ?? a.from} and ${stops[passed + 2]?.name ?? a.to}` : f.state === 'waiting' || f.state === 'delayed' ? `Not left ${a.from} yet` : f.state === 'arrived' ? '' : `On its way to ${a.to}`
   // The Fact of the Journey, for the stretch still ahead of the train.
   const nextCode = left && passed + 1 < calls.length ? calls[passed + 1][0] : null
   const factFrom = f.state === 'onway' ? (passed >= 0 ? calls[passed][0] : a.fromCrs) : a.fromCrs
@@ -208,14 +210,17 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
         {head}
         {/* Not the way to the platform: someone meeting a train usually can't get past the ticket gates (John, December 4th
             2026). Instead where the exits are. */}
-        {exits && <Sec title="Where to wait">
+        {/* Once it's in, where to meet rather than where to wait, and no page to keep an eye on (fresh look 2.6, December
+            16th 2026; the wording is Claude's draft). */}
+        {exits && <Sec title={f.state === 'arrived' ? 'Where to meet' : 'Where to wait'}>
           {/* The Exits section's summary, its first sentence only (John, December 4th 2026). */}
-          {exits && <p>{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
+          {exits && <p>{f.state === 'arrived' ? 'It’s in, so whoever you’re meeting will be heading for the exits. ' : ''}{stationLine(a.to, exits).split(/(?<=\.)\s(?=[A-Z])/)[0]}</p>}
         </Sec>}
-        <Sec title="Keep an eye on it">
+        {f.state !== 'arrived' && <Sec title="Keep an eye on it">
           <p className="muted">This train has a page of its own, which you can keep open or save.</p>
-          <p><a href={link}>The {t12(s.std)} from {a.from}’s own page</a></p>
-        </Sec>
+          {/* A button, not a small link (fresh look 4.5). */}
+          <p><a className="btn btn-secondary" href={link}>Open its own page <Icon name="right" /></a></p>
+        </Sec>}
         <Arrivals a={a} />
         <QuoteCard />
       </Fragment>
@@ -225,7 +230,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
     <Fragment key={pick.m.id}>
       {head}
       {/* Tell someone first, above the way out (John, December 16th 2026). */}
-      <Sec title="Tell someone"><p className="muted">Send the details, with a link they can use to follow your train.</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Sec title="Tell someone"><p className="muted">{f.state === 'arrived' ? 'Send the details.' : 'Send the details, with a link they can use to follow your train.'}</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       <Exits a={a} fixed={pick.m.id} />
       <Sec title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
       {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
@@ -233,6 +238,21 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       <QuoteCard />
     </Fragment>
   )
+}
+
+/** Tracking's list under hour headings by when each train is due in: "Just in" (in within the last three minutes),
+ *  then "6.17 to 7.17am", "7.17 to 8.17am", "8.17 to 9.17am" (as My train's headings; "Just in" is Claude's draft). */
+function byArrival<T extends { s: { sta: string | null }; m: { exp: string | null } }>(now: string, items: T[]): { head: string; items: T[] }[] {
+  const due = (x: T) => diff(now, x.m.exp ?? x.s.sta!)
+  const plus = (m: number) => { const [h, mi] = now.split(':').map(Number); const t = (h * 60 + mi + m) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
+  const out: { head: string; items: T[] }[] = []
+  const inNow = items.filter((x) => due(x) < 0)
+  if (inNow.length) out.push({ head: 'Just in', items: inNow })
+  for (let f = 0; f < MY_TRAIN_AHEAD; f += 60) {
+    const these = items.filter((x) => { const m = due(x); return m >= f && (m < f + 60 || (f + 60 >= MY_TRAIN_AHEAD && m <= MY_TRAIN_AHEAD)) })
+    if (these.length) out.push({ head: rangeSay(t12(plus(f)), t12(plus(Math.min(f + 60, MY_TRAIN_AHEAD)))), items: these })
+  }
+  return out
 }
 
 /** Share the panel as a picture (John, December 15th 2026), sent with the train's sentence and a link to its own page. */

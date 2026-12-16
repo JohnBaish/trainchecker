@@ -35,6 +35,8 @@ given its own branch). Before committing there, run
    are done (`design/passes-near/COVERAGE.md`; what remains is upkeep when the network is rebuilt).
    On the page as "Fact of the Journey" since November 22nd 2026: after any change to the items, run
    `design/passes-near/to_site.py` (COVERAGE.md step 8), or the change doesn't reach the page.
+   Since December 16th 2026 the page doesn't load the whole file: `scripts/build-facts.mjs` (run by `npm run build` and
+   `npm run dev`) splits it into `public/facts/` (not in git), and a journey fetches only the network and the one fact shown.
 8. `design/follow-my-train/README.md`: "Follow my progress", a link in Message home's Share to a page
    about the train you're on; John's decisions of November 26th 2026; mock-ups on `claude/dreamy-keller-gb9xf7`.
 
@@ -75,6 +77,44 @@ given its own branch). Before committing there, run
   copies.
 
 ## Log
+
+### December 16th 2026: the fresh look, and every change from it; live (branch `claude/magical-hawking-xlklqr`, merged the same day; Claude Code)
+
+- **Review** of live `main` at 2cecfc9 (6.15 to 6.30am, real trains; 1200px, 390px, 844×390 and 667×320 with touch),
+  changing nothing; report and PDF sent. **John:** make every change, with my recommendations (2.4 a, 2.7 a), and merge
+  straight to `main`. Decided and built:
+  - 2.1 A train two to three hours ahead left My train's Tell someone empty and Connections silent: Message home, Exits
+    and Connection now keep the chosen train (`fixed`) whatever its time.
+  - 2.2 A train that's in, with no platform given: "Leaving at" gives the station's summary, not "Check again nearer the
+    time"; with a platform, "Your train came into platform 10" (draft); Tell someone's line "Send the details." once in.
+  - 2.3 The same train "Fast" on the boards and "slower" in the lists: `speedGroups()` now always draws the fast/slower
+    line from the next four hours' trains (`Analysis.basis`, set by `only()`, `kindOf()` and `arrivalsPicture()`), and
+    "Slower (by …)" measures against their fast middle time; Reading to Paddington's 6.33pm now "by 15 minutes" (was 14).
+  - 2.4 (a) Tracking lists every train due in three hours (was the first 12), under hour headings by arrival ("Just in",
+    then "6.52 to 7.52am"…; "Just in" a draft).
+  - 2.5 One train kept of each per journey (`keptOf()`; Tracking's under "#RDG-PAD/tracking"): tracking no longer forgets
+    My train.
+  - 2.6 Tracking a train that's in: "Where to meet", with "It’s in, so whoever you’re meeting will be heading for the
+    exits." (draft) before the station's line; no "Keep an eye on it"; no middle label under the panel.
+  - 2.7 (a) The view switch adds a Back step (`pushState`), so Back returns to the previous view; a view reopened from
+    this device is named in the address.
+  - 3.1 The two panels one above the other up to 1050px wide (the second's board ran off a sideways phone or tablet).
+  - 3.2 The platforms line names every platform up to five, else "mostly from platforms" and the busiest three.
+  - 3.3 The Fact of the Journey's Share sends the journey's link, not /mytrain or /tracking.
+  - 4.1 "Near me" over the location button, in the boxes' label style.
+  - 4.2 About: "The next hour, the following three hours and the last two hours…", Stations near you in the location
+    paragraph; footer: the device also keeps "the train you chose in My train or Tracking (for a few hours)". Drafts.
+  - 4.3 The facts split (`scripts/build-facts.mjs`, `loadFact()`): opening a journey fetches about 20KB of network and
+    one fact of a few hundred bytes, not 250KB.
+  - 4.4 The four stray screenshots moved to `design/previews/connection/` (dated). 4.5 "Open its own page" is a button.
+  - Left alone (5.1–5.7): inline links, My train's long list, 667×320's headings, the midnight follow rule, a hand-typed
+    wrong code, lint's known warning, the checks.
+- **Checked:** `npm run check` (new: one kind per train across the page on every saved board, which fails on the old
+  code; more than five platforms; the split facts give the same fact as the whole file; one kept of each), `tsc -b`,
+  lint (the known warning), build. In Chromium against the new build with live National Rail answers (6.45 to 7am),
+  at the four sizes: every probe from the review again (a 9.13am train in My train; kinds on boards, lists, Tracking and
+  arrivals; Tracking's 32 trains; one of each kept; Back; panels at 721 to 1200px; a train marked as in, with and without
+  a platform); no errors, no sideways scroll, no small buttons. Not checked: a real iPhone, Safari, a disrupted day.
 
 ### December 16th 2026: tapping a train on the boards, option A; My train's order; no Share without a platform; live (branch `claude/adoring-wright-j706xi`, merged the same day; Claude Code)
 

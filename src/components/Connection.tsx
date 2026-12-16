@@ -45,8 +45,9 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
 
   // The trains you might be on: not cancelled, leaving A within two and a half hours (John, November
   // 29th 2026; it was two), and still on their way or arrived within the last three minutes.
-  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= PLAN_AHEAD).map((s) => ({ s, m: mineOf(s) }))
-    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120)), [a])
+  // The train chosen in My train is kept whatever its time (fresh look 2.1, December 16th 2026).
+  const all = useMemo(() => { const isFixed = (s: { id: string }) => !!fixed && s.id.slice(0, 8) === fixed; return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= PLAN_AHEAD || isFixed(s))).map((s) => ({ s, m: mineOf(s) }))
+    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (isFixed(s) ? -30 : -3) : s.rel >= -120)) }, [a, fixed])
   // What the list shows: all of them, under hour headings, or at A only the trains still to leave (FindMyTrain).
   const [only, setOnly] = useState<string[] | null>(null)
   const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : all), [all, only])

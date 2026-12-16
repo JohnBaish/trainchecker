@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { trim, type RawBoard } from '../api/live.ts'
 import { analyse, type Analysis } from '../src/lib/analyse.ts'
 import { firstPanel, firstShare, lateShare, laterPanel, laterShare, split, topShare } from '../src/lib/windows.ts'
-import { slowerBy } from '../src/lib/sentences.ts'
+import { kindOf, slowerBy } from '../src/lib/sentences.ts'
 
 let passed = 0, failed = 0
 function eq(what: string, got: unknown, want: unknown) {
@@ -53,7 +53,7 @@ const eusMkc = A('20261117-2059-EUS-MKC.json'), kgxYrk = A('20261117-1947-KGX-YR
 eq('the next hour: running trains counted, the cancelled one "more" (John)', firstPanel(bth).lines.join(' '), 'There are four trains in the next hour. One more is cancelled, because of a passenger being taken ill on a train. The rest are expected to be on time.')
 const manMia = A('20261117-1824-MAN-MIA.json')
 eq('later: the rate of trains running, "Seven more in that time" (John)', laterPanel(manMia).lines.join(' '), 'There are five trains per hour. Seven more in that time are cancelled, mostly because of a fault with the signalling system, and one is expected to be more than five minutes late, because of a passenger being taken ill on a train. The rest are expected to be on time.')
-eq('the next hour: the platforms line (John)', [firstPanel(bth).platLine, firstPanel(A('20261117-1824-RDG-PAD.json')).platLine], ['Platforms have been announced for all of these: platform 1.', 'Platforms have been announced for all of these: from platforms 10, 11 and 14.'])
+eq('the next hour: the platforms line (John)', [firstPanel(bth).platLine, firstPanel(A('20261117-1824-RDG-PAD.json')).platLine], ['Platforms have been announced for all of these: platform 1.', 'Platforms have been announced for all of these: from platforms 10, 11, 13, 14 and 15A.'])
 eq('two trains on two platforms: not "mostly"', firstPanel(A('20261118-0822-RDG-MDG.json')).platLine, 'Platforms have been announced for two of these: from platforms 2 and 12A.')
 eq('later picture: every train in the fold, cancelled ones under it (John, November 29th 2026)', [laterShare(manMia)!.rows.length, laterShare(manMia)!.rows.map((r) => r.time).slice(0, 3), laterShare(manMia)!.note], [laterPanel(manMia).picture!.rows.length, laterPanel(manMia).picture!.rows.map((r) => r.time).slice(0, 3), laterPanel(manMia).cancelled])
 eq('ranges: "pm" once, at the end (John, November 26th 2026)', [firstShare(manMia)!.words.text, firstShare(manMia)!.when], ['The trains from Manchester Piccadilly to Manchester Airport leaving between 6.24 and 7.24pm on November 17th, with the platforms announced so far, from Trainchecker.', '6.24 to 7.24pm on November 17th'])
@@ -71,7 +71,7 @@ eq('cancelled: two, "pm" once', firstPanel(A('20261117-2059-LST-SRA.json')).canc
 eq('later: the rate once, "per hour" (John)', laterPanel(padRdg).lines[0], 'There are about six fast trains, two slower ones (taking about 35 minutes) and two on the Elizabeth Line per hour.')
 eq('later: one kind, trains running', laterPanel(bth).lines[0], 'There are about four trains per hour.')
 eq('later: a group under one an hour, all totals (John)', laterPanel(eusMkc).lines[0], "There's one fast train and nine slower ones.")
-eq('later: platforms already announced', laterPanel(rdgPad).platLine, 'Platforms have already been announced for 11 of these: from platforms 10, 11 and 13.')
+eq('later: platforms already announced', laterPanel(rdgPad).platLine, 'Platforms have already been announced for 11 of these: from platforms 10, 11, 13, 14 and 15A.')
 eq('later: all on one platform', laterPanel(bth).platLine, 'Platforms have already been announced for all of these: platform 1.')
 { // Two of three announced, both on one platform: "both", not "all" (John, December 5th 2026)
   const two = A('20261117-1824-BTH-BRI.json'); let n = 0
@@ -102,9 +102,36 @@ eq('one platform for all: in the heading', firstPanel(tvp).picture!.one, '2')
 
 // "Slower (by 15 minutes)", exact, against the fast trains' usual time (John, November 27th 2026).
 const slowRows = (a: Analysis) => [firstPanel(a), laterPanel(a)].flatMap((p) => p.picture?.rows ?? []).filter((r) => /Slower/.test(r.mid)).map((r) => `${r.time} ${r.mid}`)
-eq('slower: by how much, Reading to Paddington', slowRows(A('20261117-1824-RDG-PAD.json')).slice(0, 3), ['6.33pm Slower (by 14 minutes)', '7.11pm Slower (by 15 minutes)', '7.42pm Slower (by 16 minutes)'])
+eq('slower: by how much, Reading to Paddington', slowRows(A('20261117-1824-RDG-PAD.json')).slice(0, 3), ['6.33pm Slower (by 15 minutes)', '7.11pm Slower (by 16 minutes)', '7.42pm Slower (by 16 minutes)'])
 eq('slower: under ten minutes in words', slowRows(A('20261127-1640-EUS-MKC.json')).includes('6.26pm Slower (by nine minutes)'), true)
 eq('slower: over an hour', slowRows(A('20261117-1947-PAD-PLY.json')), ['11.45pm Slower (by two hours and 19 minutes)'])
 eq('slowerBy: one minute, an hour', [slowerBy(1), slowerBy(60), slowerBy(61), slowerBy(75)], ['one minute', 'an hour', 'an hour and one minute', 'an hour and 15 minutes'])
+// More than five platforms: the three busiest, "mostly" (fresh look 3.2). Illustration: the 6.24pm board's first
+// hour given seven platforms.
+{
+  const a = A('20261117-1824-RDG-PAD.json')
+  const pl = ['1', '1', '1', '2', '2', '3', '4', '5', '6', '7']
+  a.ahead.forEach((t, i) => { t.platform = pl[i % pl.length] })
+  eq('more than five platforms: mostly the busiest three', /^Platforms have been announced for all of these: mostly from platforms 1, 2 and \d\.$/.test(firstPanel(a).platLine ?? ''), true)
+}
+// One rule for fast and slower across the page (fresh look 2.3, December 16th 2026): a train is the same kind on the
+// boards, in the train lists (kindOf) and on the arrivals board, on every saved board and four times through it.
+{
+  let bad: string[] = []
+  for (const f of readdirSync(dir).filter((x) => /-[A-Z]{3}-[A-Z]{3}\.json$/.test(x))) {
+    for (const back of [0, 30, 60, 90]) {
+      let a: Analysis
+      try { a = A(f, back) } catch { continue }
+      const k = kindOf(a)
+      const word = (m: string) => (/^Slower/.test(m) ? 'Slower' : /^Fast/.test(m) ? 'Fast' : /^Elizabeth/.test(m) ? 'Elizabeth Line' : '')
+      for (const p of [firstPanel(a), laterPanel(a)]) for (const r of p.picture?.rows ?? []) {
+        const t = a.ahead.find((x) => x.id.slice(0, 8) === r.id)
+        const b = word(r.mid.replace(/^the \S+ · /, ''))
+        if (t && b && k(t) && word(k(t)) !== b) bad.push(`${f} -${back} ${t.std} board ${b}, list ${k(t)}`)
+      }
+    }
+  }
+  eq('one kind for each train across the page', bad.slice(0, 5), [])
+}
 console.log(`check-windows: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

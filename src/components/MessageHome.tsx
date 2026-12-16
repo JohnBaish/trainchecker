@@ -26,8 +26,10 @@ export function MessageHome({ a, again, fixed }: { a: Analysis; again: Again; fi
   const [only, setOnly] = useState<string[] | null>(null)
   const [grid, cols] = useGridCols([a])
   // The trains you might be on, as in Connections: every one on its way, then the next four.
-  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
-    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120)), [a])
+  // The train chosen in My train is kept whatever its time: My train lists three hours ahead, and the boards four (fresh
+  // look 2.1, December 16th 2026).
+  const all = useMemo(() => { const isFixed = (s: { id: string }) => !!fixed && s.id.slice(0, 8) === fixed; return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= 120 || isFixed(s))).map((s) => ({ s, m: mineOf(s) }))
+    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (isFixed(s) ? -30 : -3) : s.rel >= -120)) }, [a, fixed])
   const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now])
   if (!all.length) return null
   const pick = all.find(({ m }) => m.id === mineId)

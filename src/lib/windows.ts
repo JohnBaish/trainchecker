@@ -15,7 +15,7 @@ export function only(a: Analysis, trains: Train[]): Analysis {
   const plats: Record<string, number> = {}
   for (const s of ahead) if (s.platform && !s.cancelled) plats[s.platform] = (plats[s.platform] || 0) + 1
   const platList = Object.entries(plats).sort((x, y) => y[1] - x[1])
-  return { ...a, ahead, cancelled: has(a.cancelled), late5: has(a.late5), unknown: has(a.unknown), arrLate: has(a.arrLate), platList, platKnown: platList.reduce((x, [, n]) => x + n, 0) }
+  return { ...a, basis: a.basis ?? a.ahead, ahead, cancelled: has(a.cancelled), late5: has(a.late5), unknown: has(a.unknown), arrLate: has(a.arrLate), platList, platKnown: platList.reduce((x, [, n]) => x + n, 0) }
 }
 
 export const AT_LEAST = 3
@@ -115,7 +115,9 @@ function platformsLine(l: Analysis, already: string): string | null {
   const which = k === running.length ? (k === 1 ? 'this one' : k === 2 ? 'both of these' : 'all of these') : k === 1 ? 'one of these' : `${num(k)} of these`
   const where = top.length === 1 ? (k === 1 || k === running.length ? `platform ${top[0][0]}` : `${k === 2 ? 'both' : 'all'} platform ${top[0][0]}`)
     : k >= 3 && top[0][1] * 2 > k ? `mostly platform ${top[0][0]}`
-    : `from platforms ${and(top.slice(0, 3).map((x) => x[0]).sort((x, y) => parseInt(x) - parseInt(y) || x.localeCompare(y)))}`
+    // Every platform when there are up to five; more than that, the three busiest, "mostly" (fresh look 3.2, December 16th
+    // 2026: "from platforms 10, 11 and 15" read as the full list, with the Elizabeth Line on 13 and 14 left out).
+    : `${top.length > 5 ? 'mostly ' : ''}from platforms ${and(top.slice(0, top.length > 5 ? 3 : 5).map((x) => x[0]).sort((x, y) => parseInt(x) - parseInt(y) || x.localeCompare(y)))}`
   return `${Cap(k === 1 ? 'A platform has' : 'Platforms have')}${already} been announced for ${which}: ${where}.`
 }
 

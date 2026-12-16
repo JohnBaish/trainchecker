@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { trim } from '../api/live.ts'
 import { analyse } from '../src/lib/analyse.ts'
-import { AFTER_ARRIVAL, KEEP_HOURS, closedLine, forget, keep, keptFor, noneToChoose, stillWanted, viewOfHash, viewSuffix } from '../src/lib/myTrain.ts'
+import { AFTER_ARRIVAL, KEEP_HOURS, closedLine, forget, keep, keptFor, keptOf, noneToChoose, stillWanted, viewOfHash, viewSuffix } from '../src/lib/myTrain.ts'
 
 let passed = 0, failed = 0
 function eq(what: string, got: unknown, want: unknown) {
@@ -54,7 +54,12 @@ keep('#RDG-PAD', 'train', 'A1', t0)
 eq('kept', keptFor('#RDG-PAD', t0 + H)?.id, 'A1')
 eq('another journey untouched', keptFor('#PAD-RDG', t0 + H), null)
 keep('#RDG-PAD', 'track', 'B2', t0 + H)
-eq('one per journey, the latest', [keptFor('#RDG-PAD', t0 + H)?.view, keptFor('#RDG-PAD', t0 + H)?.id], ['track', 'B2'])
+eq('the latest decides the view', [keptFor('#RDG-PAD', t0 + H)?.view, keptFor('#RDG-PAD', t0 + H)?.id], ['track', 'B2'])
+// One of each (fresh look 2.5): tracking a train doesn't forget your own.
+eq('my train kept beside the tracked one', [keptOf('#RDG-PAD', 'train', t0 + H)?.id, keptOf('#RDG-PAD', 'track', t0 + H)?.id], ['A1', 'B2'])
+forget('#RDG-PAD', 'track')
+eq('forgetting one view keeps the other', [keptOf('#RDG-PAD', 'train', t0 + H)?.id, keptOf('#RDG-PAD', 'track', t0 + H)], ['A1', null])
+keep('#RDG-PAD', 'track', 'B2', t0 + H)
 eq('gone after four hours', keptFor('#RDG-PAD', t0 + 6 * H), null)
 keep('#PAD-RDG', 'train', 'C3', t0 + 6 * H)
 eq('old ones cleared as new are kept', Object.keys(JSON.parse(store.get('trainchecker.mytrain')!)), ['#PAD-RDG'])

@@ -1,6 +1,6 @@
 // "Fact of the journey" (John, November 22nd 2026; design/passes-near/README.md): one interesting
 // thing near a stretch of the journey, with the train's side, picked at random on each visit.
-// The data is src/data/passes-near.json (design/passes-near/to_site.py), loaded only when needed.
+// The data is src/data/passes-near.json (design/passes-near/to_site.py); the page fetches it split (scripts/build-facts.mjs).
 import { nameOf } from './stations.ts'
 
 export type PnItem = { a: string; b: string; kind: 'near' | 'crosses' | 'boundary' | 'station'; side?: 'left' | 'right'; text: string; textReverse?: string }
@@ -109,4 +109,31 @@ export function journeyFacts(d: PnData, from: string, stops: string[], to: strin
 /** One of them, at random (John: a fresh one on each visit). `r` is for the checks. */
 export function pickFact<T>(facts: T[], r = Math.random()): T | null {
   return facts.length ? facts[Math.min(facts.length - 1, Math.floor(r * facts.length))] : null
+}
+
+// ---- On the page: only the network and the one fact shown (fresh look 4.3, December 16th 2026; scripts/build-facts.mjs) ----
+
+type Net = { s: ([string, string, number] | [string, string, number, 1])[] }
+let netLoad: Promise<{ d: PnData; has: Set<string> }> | null = null
+function network() {
+  netLoad ??= fetch('/facts/network.json').then((r) => { if (!r.ok) throw new Error('facts'); return r.json() as Promise<Net> }).then((n) => ({
+    d: { stretches: n.s.map(([a, b, m]) => [a, b, m] as [string, string, number]), items: {} },
+    has: new Set(n.s.filter((x) => x[3] === 1).map(([a, b]) => stretchId(a, b))),
+  }))
+  // A failed load can be tried again next time.
+  netLoad.catch(() => { netLoad = null })
+  return netLoad
+}
+
+/** One of the journey's facts at random, as journeyFacts() and pickFact() would give, fetching only that one. */
+export async function loadFact(from: string, stops: string[], to: string, r = Math.random()): Promise<string | null> {
+  const { d, has } = await network()
+  const seen = new Set<string>()
+  const legs = journeyLegs(d, from, stops, to).filter((l) => has.has(l.id) && !seen.has(l.id) && (seen.add(l.id), true))
+  const leg = pickFact(legs, r)
+  if (!leg) return null
+  const res = await fetch(`/facts/${leg.id}.json`)
+  if (!res.ok) throw new Error('facts')
+  const item = (await res.json()) as PnItem
+  return withPlace(sentenceFor(item, leg), leg, { from, to })
 }

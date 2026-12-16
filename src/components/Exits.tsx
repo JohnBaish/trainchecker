@@ -30,12 +30,13 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
     return () => { current = false }
   }, [])
   // The trains you might be on, as in Connections.
-  const all = useMemo(() => [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && s.rel <= 120).map((s) => ({ s, m: mineOf(s) }))
-    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= -3 : s.rel >= -120))
+  // The train chosen in My train is kept whatever its time (fresh look 2.1, December 16th 2026).
+  const all = useMemo(() => { const isFixed = (s: { id: string }) => !!fixed && s.id.slice(0, 8) === fixed; return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= 120 || isFixed(s))).map((s) => ({ s, m: mineOf(s) }))
+    .filter(({ m, s }) => (m.exp ? diff(a.now, m.exp) >= (isFixed(s) ? -30 : -3) : s.rel >= -120))
     // A train that ends here isn't offered when its platform can't be seen (John, November 22nd 2026:
     // "we don't ask what train they're on, so then we don't have to say we don't know"). With the
     // arrival board (November 25th 2026) it can be, so every train is offered.
-    .filter(({ s }) => a.arr !== null || s.destination !== a.to), [a])
+    .filter(({ s }) => a.arr !== null || s.destination !== a.to) }, [a, fixed])
   // What the list shows: the first eight, or at A only the trains still to leave (FindMyTrain).
   const [only, setOnly] = useState<string[] | null>(null)
   const mines = useMemo(() => (only ? all.filter(({ s }) => only.includes(s.id)).slice(0, 8) : shownTrains(a.now, all, ({ s }) => s)), [all, only, a.now])
@@ -55,9 +56,14 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
   if (!e) return null
   // Only without the arrival board is a train that ends here one whose platform can't be seen.
   const ends = !!pick && pick.s.destination === a.to && a.arr === null
+  // In, with no platform given (National Rail's arrival board doesn't always say): the station's own summary, not
+  // "check again nearer the time" (fresh look 2.2, December 16th 2026).
+  const inNoPlat = !!pick && pick.m.arrived && got.s === 'ok' && !got.platform && e.k !== 'concourse'
   const answer = !pick ? null
     : e.k === 'concourse' ? trainLine(e, null, ends)
-    : got.s === 'ok' ? trainLine(e, got.platform, ends) : null
+    : inNoPlat ? stationLine(a.to, e)
+    // Once it's in, "came into", not "is due into" (Claude's draft, December 16th 2026).
+    : got.s === 'ok' ? trainLine(e, got.platform, ends).replace(/^Your train is due into platform/, pick.m.arrived ? 'Your train came into platform' : 'Your train is due into platform') : null
   // The answer straight under the train you tapped (John, November 25th 2026: with many trains it
   // appeared below the whole list, out of sight on a phone). On a computer the trains sit in
   // columns, so it goes under the end of that row, across the full width.

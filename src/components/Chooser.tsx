@@ -146,10 +146,13 @@ export function Chooser({ journey, first, onClose }: { journey?: Journey; first?
       <div className={`pick${canLocate ? '' : ' no-here'}`}>
         <div className="from"><StationBox label="From" value={from} onChange={setFrom} error={errors[0]} next={() => toBox.current?.focus()} /></div>
         {canLocate && (
-          <button type="button" className={`btn btn-secondary here${near.s === 'done' ? ' on' : ''}`} aria-label="Stations near you" title="Stations near you"
-            aria-expanded={near.s === 'done'} onClick={locate} disabled={near.s === 'busy'}>
-            <Icon name="locate" />
-          </button>
+          <div className="here-wrap">
+            <span className="here-label" aria-hidden="true">Near me</span>
+            <button type="button" className={`btn btn-secondary here${near.s === 'done' ? ' on' : ''}`} aria-label="Stations near you" title="Stations near you"
+              aria-expanded={near.s === 'done'} onClick={locate} disabled={near.s === 'busy'}>
+              <Icon name="locate" />
+            </button>
+          </div>
         )}
         <div className="to"><StationBox label="To" value={to} onChange={setTo} error={errors[1]} go={go} boxRef={toBox} /></div>
         <div className="go"><button type="button" className="btn btn-primary" style={{ width: '100%' }} onClick={go}>Show trains</button></div>

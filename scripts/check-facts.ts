@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import d from '../src/data/passes-near.json' with { type: 'json' }
 import { trim, type RawBoard } from '../api/live.ts'
-import { journeyFacts, journeyLegs, pickFact, placeName, sentenceFor, shortestLegs, withPlace, type PnData } from '../src/lib/passesNear.ts'
+import { journeyFacts, journeyLegs, loadFact, pickFact, placeName, sentenceFor, shortestLegs, withPlace, type PnData } from '../src/lib/passesNear.ts'
 
 let passed = 0, failed = 0
 function eq(what: string, got: unknown, want: unknown) {
@@ -93,5 +93,20 @@ eq('a fact about the station’s own place keeps no "Between"', withPlace('Your 
 eq('…but a place named after it does', withPlace('Your train passes near Strawberry Hill House.', { id: 'STW-TWI', from: 'STW', to: 'TWI' }, { from: 'WAT', to: 'RDG' }).startsWith('Between Strawberry Hill and Twickenham, your'), true)
 eq('every station on the network has a name', D.stretches.flat().filter((c) => typeof c === 'string').every((c) => placeName(c as string) !== c), true)
 
+// The page fetches only the network and the one fact shown (fresh look 4.3): the same fact as from the whole file, for
+// the same random number, on five journeys, from the split files (made here as before a build).
+{
+  const { execFileSync } = await import('node:child_process')
+  execFileSync('node', [new URL('./build-facts.mjs', import.meta.url).pathname])
+  const pub = new URL('../public/', import.meta.url)
+  globalThis.fetch = (async (u: string) => {
+    try { return new Response(readFileSync(new URL(`.${u}`, pub))) } catch { return new Response('', { status: 404 }) }
+  }) as typeof fetch
+  const same: boolean[] = []
+  for (const j of [rp, pr, board('20261117-1947-PAD-PLY.json'), board('20261117-1824-BTH-BRI.json'), board('20261117-1824-MAN-MIA.json')]) {
+    for (const r of [0, 0.37, 0.71, 0.999]) same.push((await loadFact(j.from, j.stops, j.to, r)) === (pickFact(journeyFacts(D, j.from, j.stops, j.to), r)?.text ?? null))
+  }
+  eq('the split files give the same fact as the whole file', same.every(Boolean) && same.length === 20, true)
+}
 console.log(`check-facts: ${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

@@ -291,31 +291,42 @@ export function companyName(op: string): string | null {
   return op.replace(/^Lumo\b.*$/, 'Lumo')
 }
 
-type Group = { k: number; kind: 'fast' | 'slower' | 'elizabeth' | 'all'; company: string | null; mins: number; trains: Train[] }
+type Group = { k: number; kind: 'fast' | 'slower' | 'elizabeth' | 'all'; company: string | null; mins: number; trains: Train[]; refMins?: number }
 
 /** The next four hours' trains in groups by journey time (to B): fast (no more than a quarter
  *  longer than the quickest, or within 10 minutes of it), slower, and the Elizabeth Line on its own
  *  when it's slower. Each group's company when the whole group is one company and the groups
- *  differ, and its middle journey time. */
+ *  differ, and its middle journey time.
+ *  One rule for the whole page (fresh look 2.3, December 16th 2026): where the line is drawn between fast
+ *  and slower is always worked out from the next four hours' trains (`a.basis`, set by `only()` and the
+ *  callers that group other trains, else `a.ahead`), so a train is the same kind on the boards, in the
+ *  lists, in Tracking and on the arrivals board, whichever trains are being grouped. */
 export function speedGroups(a: Analysis): Group[] {
-  const t = a.ahead.filter((x) => x.sta).map((x) => ({ mins: diff(x.std, x.sta!), op: x.operator, x }))
+  const ofT = (xs: Train[]) => xs.filter((x) => x.sta).map((x) => ({ mins: diff(x.std, x.sta!), op: x.operator, x }))
+  const t = ofT(a.ahead)
   if (!t.length) return [{ k: a.ahead.length, kind: 'all', company: null, mins: 0, trains: a.ahead }]
-  const q = Math.min(...t.map((x) => x.mins)), lim = Math.max(q * 1.25, q + 10)
-  const eliz = t.filter((x) => /elizabeth/i.test(x.op) && x.mins > lim)
-  const rest = t.filter((x) => !eliz.includes(x))
-  const mid = (g: typeof t) => g.map((x) => x.mins).sort((m, n) => m - n)[Math.floor(g.length / 2)]
-  let fast = rest.filter((x) => x.mins <= lim), slow = rest.filter((x) => x.mins > lim)
+  const based = ofT(a.basis ?? a.ahead)
+  const ref = based.length ? based : t
+  const q = Math.min(...ref.map((x) => x.mins)), lim = Math.max(q * 1.25, q + 10)
+  const mid = (g: { mins: number }[]) => g.map((x) => x.mins).sort((m, n) => m - n)[Math.floor(g.length / 2)]
+  const isEliz = (x: { op: string; mins: number }) => /elizabeth/i.test(x.op) && x.mins > lim
+  const refRest = ref.filter((x) => !isEliz(x))
+  const refFast = refRest.filter((x) => x.mins <= lim), refSlow = refRest.filter((x) => x.mins > lim)
   // Slower only if they usually take 10 minutes or more longer than the fast ones; otherwise one
   // group (Manchester to the Airport: 13 to 24 minutes, no real split).
-  if (slow.length && fast.length && mid(slow) - mid(fast) < 10) { fast = rest; slow = [] }
+  const oneGroup = !refSlow.length || !refFast.length || mid(refSlow) - mid(refFast) < 10
+  const eliz = t.filter(isEliz)
+  const rest = t.filter((x) => !eliz.includes(x))
+  const fast = oneGroup ? rest : rest.filter((x) => x.mins <= lim), slow = oneGroup ? [] : rest.filter((x) => x.mins > lim)
   const raw: [typeof t, Group['kind']][] = slow.length || eliz.length ? [[fast, 'fast'], [slow, 'slower'], [eliz, 'elizabeth']] : [[fast, 'all']]
+  const refFastMins = refFast.length ? mid(oneGroup ? refRest : refFast) : undefined
   const groups = raw.filter(([g]) => g.length).map(([g, kind]) => {
     const ops = [...new Set(g.map((x) => x.op))]
     return { k: g.length, kind, company: ops.length === 1 ? companyName(ops[0]) : null, mins: mid(g), ops, trains: g.map((y) => y.x) }
   })
   // Name the companies only when every named group is one company and they differ.
   const named = groups.length > 1 && groups.every((g) => g.ops.length === 1) && new Set(groups.map((g) => g.ops[0])).size === groups.length
-  return groups.map(({ k, kind, company, mins, trains }) => ({ k, kind, company: kind === 'elizabeth' ? 'Elizabeth Line' : named ? company : null, mins, trains }))
+  return groups.map(({ k, kind, company, mins, trains }) => ({ k, kind, company: kind === 'elizabeth' ? 'Elizabeth Line' : named ? company : null, mins, trains, refMins: kind === 'fast' ? refFastMins : undefined }))
 }
 
 /** How much slower a slower train is than the usual fast one, in minutes as they are (John, November 27th
@@ -337,7 +348,7 @@ export function kindLabel(groups: Group[]): (t: Train) => string {
   return (t) => {
     if (groups.length < 2) return ''
     const kind = groups.find((g) => g.trains.includes(t))?.kind ?? 'all'
-    if (kind === 'slower' && fast && t.sta && t.std) return `Slower (by ${slowerBy(diff(t.std, t.sta) - fast.mins)})`
+    if (kind === 'slower' && fast && t.sta && t.std) return `Slower (by ${slowerBy(diff(t.std, t.sta) - (fast.refMins ?? fast.mins))})`
     return label[kind]
   }
 }
@@ -971,7 +982,7 @@ export function arrivalsPicture(a: Analysis): ListPicture | null {
   const shown = [...inHour.slice(0, 10), ...held.sort(bySta)]
   if (!shown.length) return null
   // The kind of train, when the journey has more than one (two "8.58am" trains can be different).
-  const kinds = speedGroups({ ...a, ahead: pool }).filter((g) => g.kind !== 'all')
+  const kinds = speedGroups({ ...a, basis: a.basis ?? a.ahead, ahead: pool }).filter((g) => g.kind !== 'all')
   const kindOf = kindLabel(kinds)
   const longest = a.arr ? 0 : Math.max(0, ...pool.filter((t) => t.sta).map((t) => diff(t.std, t.sta!)))
   // The platform at B, from the arrival board, or "not yet" (November 25th 2026).
@@ -1184,7 +1195,7 @@ type Named = { id: string; std: string; operator: string }
  *  another train in `among` leaves at the same time with the same kind (or none), its company too,
  *  if theirs differ (Liverpool Street to Stratford: "Greater Anglia" and "Elizabeth Line" at 7.48pm). */
 export function kindOf(a: Analysis, among: Named[] = []): (t: Named) => string {
-  const groups = speedGroups({ ...a, ahead: [...a.past, ...a.ahead] }).filter((g) => g.kind !== 'all')
+  const groups = speedGroups({ ...a, basis: a.basis ?? a.ahead, ahead: [...a.past, ...a.ahead] }).filter((g) => g.kind !== 'all')
   const label = { fast: 'Fast', slower: 'Slower', elizabeth: 'Elizabeth Line', all: '' } as const
   // Matched by the id's first eight characters, the same on every station's board, so a train from B's arrival board
   // (Tracking) finds its kind among A's departures (John, December 16th 2026).

@@ -850,3 +850,12 @@ How it works, and the figures to tune: `design/find-my-train/README.md`.
    "Tap “3”…" line under it, and the directions open under that. The tiles layout's heading the same. A computer keeps
    the heading row as before.
 6. The Share pictures are unchanged (no coaches).
+
+## 16. Agreed at the fresh look (December 16th 2026)
+
+John: every change from the review, with Claude's recommendations (CLAUDE.md log, December 16th 2026). In short: My
+train's sections take the chosen train whatever its time; a train that's in gets the station's exits, not "check again";
+one fast/slower rule for the whole page, drawn from the next four hours; Tracking lists the full three hours under hour
+headings; one train kept of each view; the view switch adds a Back step; the two panels stacked up to 1050px; every
+platform named up to five, then "mostly"; the fact's Share sends the journey's link; "Near me" over the location
+button; About and the footer brought up to date; the facts fetched one at a time. Drafts in the log are Claude's.

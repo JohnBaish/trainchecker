@@ -30,3 +30,6 @@ design/passes-near/batches/*/*/cache/
 # Wikipedia's dumps and wiki_dump.py's file (large; remade from the dumps): keep them outside the repo,
 # or in design/passes-near/wikidump/
 design/passes-near/wikidump/
+
+# The Fact of the Journey split for the page (scripts/build-facts.mjs, made before every build)
+public/facts/

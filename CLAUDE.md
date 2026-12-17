@@ -78,6 +78,19 @@ given its own branch). Before committing there, run
 
 ## Log
 
+### December 17th 2026: the Disruptions API's version 1.2 looked at; refused (notes only, straight to `main`; Claude Code)
+
+- **John** was emailed that version 1.2 of the NationalRail Disruptions API is available (same subscription). Address
+  `https://api1.raildata.org.uk/1010-disruptions-experience-api-12_1/…`, `x-apikey` header, no other header. New parts
+  beside station disruptions and incidents: `/stations/disruptions/stationMessages`, `/bulletins/getLatest` and
+  `/bulletins/search`, `/disruptions/incidents/search` and `/{incidentNumber}`, `/tocs/serviceIndicators` and
+  `/tocs/{tocCode}/serviceIndicators`. Still no planned engineering work listed, so the Incidents feed stays needed.
+- **Refused at 4.14pm and 5.37pm:** every part, the page's own example (`?crsCode=LST`) included, answers HTTP 401
+  `GBR-AUTH-2001` "Unauthorised User", and so does the Marketplace's own "Try it" (John, 5.38pm). The key passes the
+  gateway (a wrong key gets "Invalid ApiKey"), so the fault is on the Marketplace's side. Not yet known: what bulletins
+  and service indicators hold, and whether they'd be useful. For John: ask on the product's Discussion tab, or wait.
+- Key saved here now: NationalRail Disruptions API (it replaced the one that was saved; swap back for live-board tests).
+
 ### December 16th 2026: the boards' hint shortened; live (`main`; Claude Code)
 
 - **John:** to save space on a phone, "Tap a train to make it your train, track it, or find its platform." becomes

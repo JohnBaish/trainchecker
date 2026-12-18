@@ -90,6 +90,19 @@ given its own branch). Before committing there, run
   gateway (a wrong key gets "Invalid ApiKey"), so the fault is on the Marketplace's side. Not yet known: what bulletins
   and service indicators hold, and whether they'd be useful. For John: ask on the product's Discussion tab, or wait.
 - Key saved here now: NationalRail Disruptions API (it replaced the one that was saved; swap back for live-board tests).
+- **December 18th, 5pm (John's reminder): it works now**, with the same key. Answers saved in
+  `design/mockups/snapshots/20261218-1700-disruptions-1_2/`. What each part holds:
+  - Station disruptions: Reading two (the Incidents feed's own shape: CrossCountry's crew shortage), Liverpool Street
+    one bulletin (no step-free access to the Underground), Paddington none.
+  - Station messages: the station's alerts as HTML (Paddington: no GWR trains to or from it December 27th to January
+    3rd, plus a stale note about November 28th and 29th); probably the departure board's `nrccMessages` (not compared).
+  - Service indicators: 31 companies, each with a status ("Good service" for 18, "Disruption on some routes" …) and
+    links to National Rail's pages.
+  - Bulletins (`getLatest` gives a link to one 2.7 MB file): 2,709, by category Fares 1,608, Information 624,
+    Accessibility 358 (lifts out of order, at named stations and platforms), Disruption 94, Engineering Works 25 (single
+    trains that "will not run as shown"); most carry a list of train headcodes, not the boards' ids.
+  - For Trainchecker: nothing it lacks for the verdict or "The days ahead". Possible later: lifts out of order in Exits
+    and the platform guide (Accessibility bulletins), or a company's status line. Nothing built. For John.
 
 ### December 16th 2026: the boards' hint shortened; live (`main`; Claude Code)
 

@@ -103,6 +103,7 @@ given its own branch). Before committing there, run
     trains that "will not run as shown"); most carry a list of train headcodes, not the boards' ids.
   - For Trainchecker: nothing it lacks for the verdict or "The days ahead". Possible later: lifts out of order in Exits
     and the platform guide (Accessibility bulletins), or a company's status line. Nothing built. For John.
+- **John (December 19th):** leave it; nothing to build from version 1.2 for now.
 
 ### December 16th 2026: the boards' hint shortened; live (`main`; Claude Code)
 

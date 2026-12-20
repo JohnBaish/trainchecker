@@ -41,9 +41,9 @@ is(platformSide(t, 'RDG', '6', 'DID', pos), null, 'RDG 6 from the west')
 // Elsewhere, nothing.
 is(platformSide(t, 'TWY', '1', 'RDG', pos), null, 'Twyford (not in the table)')
 is(platformSide(t, 'RDG', '9', 'RDG', pos), null, 'no stop before')
-is(withSide('Your train is due into platform 8, by Burger King. Cross the concourse.', 'left'), 'Your train is due into platform 8, by Burger King. The platform will be on the train’s left as it comes in (on your right if you’re facing backwards). Cross the concourse.', 'after the first sentence')
-is(withSide('Your train is due into platform 9.', 'right'), 'Your train is due into platform 9. The platform will be on the train’s right as it comes in (on your left if you’re facing backwards).', 'a one-sentence answer')
-is(withSide('Something else.', 'left'), 'Something else. The platform will be on the train’s left as it comes in (on your right if you’re facing backwards).', 'otherwise at the end')
+is(withSide('Your train is due into platform 8, by Burger King. Cross the concourse.', 'left'), 'Your train is due into platform 8, by Burger King. The platform will be on the train’s left as it comes in. Cross the concourse.', 'after the first sentence')
+is(withSide('Your train is due into platform 9.', 'right'), 'Your train is due into platform 9. The platform will be on the train’s right as it comes in.', 'a one-sentence answer')
+is(withSide('Something else.', 'left'), 'Something else. The platform will be on the train’s left as it comes in.', 'otherwise at the end')
 is(withSide('Your train is due into platform 9.', null), 'Your train is due into platform 9.', 'no side, unchanged')
 // Every platform in the table has a side for at least one way in.
 for (const [crs, st] of Object.entries(t)) for (const [p, s] of Object.entries(st.p)) is(s[0] !== null || s[1] !== null, true, `${crs} ${p} has a side`)

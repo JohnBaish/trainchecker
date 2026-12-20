@@ -5,8 +5,8 @@ only, for now. Shown in "Leaving at …", straight after "Your train is due into
 still on its way and once B's arrival board gives the platform. Nowhere else (not All trains, Tracking, Message
 home or the Share picture).
 
-Sentence (Claude's draft, for John): "The platform will be on the train’s left as it comes in (on your right if
-you’re facing backwards)."
+Sentence (agreed by John, December 20th 2026): "The platform will be on the train’s left as it comes in." John
+checked the table below and confirmed it is right for both stations.
 
 ## How it was worked out
 

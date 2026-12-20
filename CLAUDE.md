@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Which side the platform is on (Reading and Paddington, December 20th 2026): on branch `claude/practical-allen-o9kv7l` for John to check (`design/platform-sides/README.md`). The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. Which side the platform is on in My train: live for Reading and Paddington since December 20th 2026 (`design/platform-sides/README.md`); other stations not done. The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -78,7 +78,7 @@ given its own branch). Before committing there, run
 
 ## Log
 
-### December 20th 2026: which side the platform is on, Reading and Paddington (branch `claude/practical-allen-o9kv7l`, not merged; Claude Code)
+### December 20th 2026: which side the platform is on, Reading and Paddington; live (branch `claude/practical-allen-o9kv7l`, merged the same day; Claude Code)
 
 - **John:** in My train, when arriving, say which side of the train the platform will be; only Reading and Paddington
   for now; station maps or OpenStreetMap, Claude's choice. OpenStreetMap (both stations draw every platform face as its
@@ -90,6 +90,9 @@ given its own branch). Before committing there, run
 - **Checked:** new `scripts/check-sides.ts` (61), all checks, `tsc -b`, lint, build; My train for Reading to Paddington
   and Paddington to Reading at 390px dark and 1200px light (arrival boards made up, illustration only): no errors, no
   sideways scroll. Not checked: at the stations themselves.
+- **John:** every side in the table is correct for both stations; drop the bracket, as it's evident: now "The platform
+  will be on the train’s left as it comes in." Then merge. Checks (14 scripts), `tsc -b`, lint and build clean first;
+  merged into `main`.
 
 ### December 17th 2026: the Disruptions API's version 1.2 looked at; refused (notes only, straight to `main`; Claude Code)
 

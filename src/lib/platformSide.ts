@@ -22,10 +22,10 @@ export function platformSide(t: SidesTable, at: string, platform: string, before
   return along === 0 ? null : sides[along > 0 ? 0 : 1]
 }
 
-/** The sentence (Claude's draft, for John, December 20th 2026), and the way-out answer with it after its first
+/** The sentence (agreed by John, December 20th 2026, without a note for facing backwards), and the way-out answer with it after its first
  *  sentence ("Your train is due into platform 12."), so it's read before the walk out. */
 export const sideLine = (side: Side) =>
-  `The platform will be on the train’s ${side} as it comes in (on your ${side === 'left' ? 'right' : 'left'} if you’re facing backwards).`
+  `The platform will be on the train’s ${side} as it comes in.`
 export function withSide(answer: string, side: Side | null): string {
   if (!side) return answer
   const m = /^Your train is due into platform [^.]*\.(?= |$)/.exec(answer)

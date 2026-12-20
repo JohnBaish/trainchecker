@@ -15,7 +15,7 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
+0. Which side the platform is on (Reading and Paddington, December 20th 2026): on branch `claude/practical-allen-o9kv7l` for John to check (`design/platform-sides/README.md`). The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
    at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
    2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
@@ -77,6 +77,19 @@ given its own branch). Before committing there, run
   copies.
 
 ## Log
+
+### December 20th 2026: which side the platform is on, Reading and Paddington (branch `claude/practical-allen-o9kv7l`, not merged; Claude Code)
+
+- **John:** in My train, when arriving, say which side of the train the platform will be; only Reading and Paddington
+  for now; station maps or OpenStreetMap, Claude's choice. OpenStreetMap (both stations draw every platform face as its
+  own shape; Paddington's tracks carry their numbers, and agree). The table, numbered, and how it was made:
+  `design/platform-sides/README.md`; data `src/data/platform-sides.json`, code `src/lib/platformSide.ts`.
+- **On the page:** "Leaving at …" in My train, after "Your train is due into platform N.": "The platform will be on the
+  train’s left as it comes in (on your right if you’re facing backwards)." (draft). The way in from the train's stop
+  before B; only while on its way and with a platform; nothing for a bay or terminus approached the impossible way.
+- **Checked:** new `scripts/check-sides.ts` (61), all checks, `tsc -b`, lint, build; My train for Reading to Paddington
+  and Paddington to Reading at 390px dark and 1200px light (arrival boards made up, illustration only): no errors, no
+  sideways scroll. Not checked: at the stations themselves.
 
 ### December 17th 2026: the Disruptions API's version 1.2 looked at; refused (notes only, straight to `main`; Claude Code)
 

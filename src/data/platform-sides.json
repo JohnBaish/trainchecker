@@ -1,0 +1,22 @@
+{
+  "RDG": {
+    "axis": 98,
+    "p": {
+      "1": ["left", null], "2": ["right", null], "3": ["left", null],
+      "4": [null, "left"], "5": [null, "right"], "6": [null, "left"],
+      "7": ["right", "left"], "8": ["left", "right"], "9": ["right", "left"],
+      "10": ["left", "right"], "11": ["right", "left"], "12": ["left", "right"],
+      "13": ["right", "left"], "14": ["left", "right"], "15": ["right", "left"]
+    }
+  },
+  "PAD": {
+    "axis": 130,
+    "p": {
+      "1": ["right", null], "2": ["left", null], "3": ["right", null], "4": ["left", null],
+      "5": ["right", null], "6": ["left", null], "7": ["right", null], "8": ["left", null],
+      "9": ["right", null], "10": ["left", null], "11": ["right", null], "12": ["left", null],
+      "14": ["right", null],
+      "A": ["right", null], "B": [null, "right"]
+    }
+  }
+}

@@ -16,3 +16,6 @@ the top of `build_exits_table.py`.
 After any rebuild, and after the corrections, the map's halves of a platform ("1a", "1b", "8w", "2/3") are merged
 into the platform the boards name (John, December 5th 2026): `cd design/platform-links-trial && python3 -I merge_halves.py
 ../../src/data/exits.json ../../src/data/platform-links.json`. `npm run check` fails if any are left.
+
+`platform-sides.json` (which side of the train each platform is on at Reading and Paddington) is also made from
+OpenStreetMap data, © OpenStreetMap contributors, under the same licence; see `design/platform-sides/README.md`.

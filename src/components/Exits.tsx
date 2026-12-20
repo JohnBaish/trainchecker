@@ -6,6 +6,8 @@ import { diff, type Analysis } from '../lib/analyse.ts'
 import { mineOf, shownTrains, whichTrain } from '../lib/connection.ts'
 import { heading, platformWayOut, sharedPlatform, stationLine, trainLine, type ExitsTable } from '../lib/exits.ts'
 import { fetchArrPlatform } from '../lib/load.ts'
+import { platformSide, withSide, type Positions, type SidesTable } from '../lib/platformSide.ts'
+import sidesData from '../data/platform-sides.json'
 import { kindOf, t12 } from '../lib/sentences.ts'
 import { rowEnd, useGridCols } from '../lib/useGridCols.ts'
 import { BoxShare } from './BoxShare.tsx'
@@ -29,6 +31,16 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
     import('../data/exits.json').then((m) => current && setTable(m.default as unknown as ExitsTable), () => {})
     return () => { current = false }
   }, [])
+  // Which side the platform is on, in My train only, at the stations in the table (Reading and Paddington, John,
+  // December 20th 2026). The stations' positions are loaded only there.
+  const sides = sidesData as unknown as SidesTable
+  const [pos, setPos] = useState<Positions | null>(null)
+  useEffect(() => {
+    if (!fixed || !sides[a.toCrs]) return
+    let current = true
+    import('../data/station-pos.json').then((m) => current && setPos(m.default as unknown as Positions), () => {})
+    return () => { current = false }
+  }, [fixed, a.toCrs, sides])
   // The trains you might be on, as in Connections.
   // The train chosen in My train is kept whatever its time (fresh look 2.1, December 16th 2026).
   const all = useMemo(() => { const isFixed = (s: { id: string }) => !!fixed && s.id.slice(0, 8) === fixed; return [...a.past, ...a.ahead].filter((s) => !s.cancelled && s.sta && (s.rel <= 120 || isFixed(s))).map((s) => ({ s, m: mineOf(s) }))
@@ -64,6 +76,9 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
     : inNoPlat ? stationLine(a.to, e)
     // Once it's in, "came into", not "is due into" (Claude's draft, December 16th 2026).
     : got.s === 'ok' ? trainLine(e, got.platform, ends).replace(/^Your train is due into platform/, pick.m.arrived ? 'Your train came into platform' : 'Your train is due into platform') : null
+  // From the stop before B (the train's last call before it, or A), while it's still on its way.
+  const side = fixed && pick && pos && !pick.m.arrived && got.s === 'ok' && got.platform
+    ? platformSide(sides, a.toCrs, got.platform, pick.s.calls?.at(-1)?.[0] ?? a.fromCrs, pos) : null
   // The answer straight under the train you tapped (John, November 25th 2026: with many trains it
   // appeared below the whole list, out of sight on a phone). On a computer the trains sit in
   // columns, so it goes under the end of that row, across the full width.
@@ -71,7 +86,7 @@ export function Exits({ a, fixed, only: summaryOnly }: { a: Analysis; fixed?: st
     <div className="tap-reply">
       {got.s === 'idle' && e.k !== 'concourse' && <p className="muted" role="status"><span className="spinner" aria-hidden="true"></span>Asking National Rail which platform it’s coming into…</p>}
       {got.s === 'failed' && <p role="alert">Sorry, National Rail’s live arrivals couldn’t be reached just now. Please try again in a minute.</p>}
-      {answer && <p className="exit-answer" aria-live="polite">{answer}</p>}
+      {answer && <p className="exit-answer" aria-live="polite">{withSide(answer, side)}</p>}
       {/* Share just below the answer (John, November 25th 2026: "Share these directions", the rest of the wording agreed). */}
       {/* No Share while the platform isn't known: there are no directions yet to share (John, December 16th 2026). */}
       {answer && pick && (e.k === 'concourse' || (got.s === 'ok' && got.platform)) && <BoxShare taken={a.taken} w={{

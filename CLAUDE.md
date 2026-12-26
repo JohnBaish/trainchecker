@@ -44,8 +44,7 @@ given its own branch). Before committing there, run
 
 ## Key points
 
-- Nothing visible is built until John has answered the spec's questions
-  and agreed stage 1.
+- Merge anything a visitor could see only when John says so (house style §10).
 - Never write a key or token into a file, log or commit. Keys live in
   Vercel's settings as "Secret" variables (house style §9). The Rail
   Data Marketplace's key goes in an `x-apikey` header; its "consumer
@@ -84,7 +83,8 @@ given its own branch). Before committing there, run
 
 - After a check of Claude's standing notes (John agreed): in "Read these first" and "Key points", the live address, what's done and
   still open, where the corrections files are, "Follow my progress" live, and the house-style files' copying brought up to date.
-  "Nothing visible is built until … agreed stage 1" left for John, as it's his approval rule. This log stays here while
+  "Nothing visible is built until … agreed stage 1" replaced, at John's word, by "Merge anything a visitor could see only when
+  John says so", as stage 1 was agreed in November. This log stays here while
   Clockmaker tries its own `LOG.md`.
 
 ### December 20th 2026: which side the platform is on, Reading and Paddington; live (branch `claude/practical-allen-o9kv7l`, merged the same day; Claude Code)

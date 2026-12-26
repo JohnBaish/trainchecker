@@ -15,11 +15,13 @@ given its own branch). Before committing there, run
 
 ## Read these first
 
-0. Which side the platform is on in My train: live for Reading and Paddington since December 20th 2026 (`design/platform-sides/README.md`); other stations not done. The station-map exits work: 106 mid-sized stations applied by Claude's judgement on December 13th 2026; John may look through `design/platform-directions/mid-maps-applied-2026-12-13.md` (90 held back, listed there). The three views are live (log, December 5th 2026). Still to do from before: the rest of stage 5 (`design/handover-stage-5-2026-11-18.md`): the baish.net card (Search Console done); search work live
-   at trainchecker.baish.net since November 18th 2026. The fresh look is done (November 18th
-   2026, `SPEC.md` §11). The agreed wording: `SPEC.md` §8 to §11.
+0. Where things stand: live at trainchecker.baish.net since November 18th 2026, and on the baish.net page. Which
+   side the platform is on in My train covers only Reading and Paddington (`design/platform-sides/README.md`).
+   Open, for John: the baish.net overview, and a look through the 106 stations applied by Claude's judgement and
+   the 90 held back (`design/platform-directions/mid-maps-applied-2026-12-13.md`). The agreed wording: `SPEC.md`
+   §8 to §16.
 1. `design/handover-2026-11-17.md`: John's brief, in his own words.
-2. `SPEC.md`: what the tool does, with the open questions.
+2. `SPEC.md`: what the tool does, with John’s answers (§7) and everything agreed since (§8 to §16).
 3. `PLAN.md`: the stages.
 4. `HOUSE-STYLE.md`: the shared design and ways of working.
 5. `SEO-HANDOVER.md`: when search work comes up (stage 5).
@@ -27,7 +29,7 @@ given its own branch). Before committing there, run
    for Connections), live since November 21st 2026; the trial and build in
    `design/platform-links-trial/`. Since November 24th 2026 the same tables give a rough location guide
    when a platform is tapped (`design/platform-directions/`; John's corrections in
-   `exits-overrides.json`, `links-overrides.json` and `src/data/to-platform.json`; Reading in full,
+   `design/platform-links-trial/exits-overrides.json` and `links-overrides.json`, and `src/data/to-platform.json`; Reading in full,
    numbered, in `reading.md`).
 7. `design/passes-near/README.md`: "Your train passes near…" (an interesting thing near each
    stretch, with the train's side), with John's decisions and the prompt for the page. Since November 22nd
@@ -38,7 +40,7 @@ given its own branch). Before committing there, run
    Since December 16th 2026 the page doesn't load the whole file: `scripts/build-facts.mjs` (run by `npm run build` and
    `npm run dev`) splits it into `public/facts/` (not in git), and a journey fetches only the network and the one fact shown.
 8. `design/follow-my-train/README.md`: "Follow my progress", a link in Message home's Share to a page
-   about the train you're on; John's decisions of November 26th 2026; mock-ups on `claude/dreamy-keller-gb9xf7`.
+   about the train you're on; live since November 26th 2026, with John's decisions of that day.
 
 ## Key points
 
@@ -50,7 +52,7 @@ given its own branch). Before committing there, run
   secret" isn't used.
 - `vercel.json` sets the functions' region (`lhr1`) and time limits. Automatic deployments
   are on again since stage 3 was merged (November 17th 2026): `main` is the live site at
-  trainchecker-alpha.vercel.app, each branch gets a preview: `https://trainchecker-git-<branch>-john-baish.vercel.app/`,
+  trainchecker.baish.net (also trainchecker-alpha.vercel.app), each branch gets a preview: `https://trainchecker-git-<branch>-john-baish.vercel.app/`,
   the branch name with "/" as "-" (e.g. `trainchecker-git-claude-quirky-feynman-l9a8pb-john-baish.vercel.app`,
   John, November 20th 2026). Vercel shortens names over 63 characters, so a long branch name
   won't fit this pattern: then use the commit's Vercel "Details" link on GitHub.
@@ -71,12 +73,19 @@ given its own branch). Before committing there, run
   only.
 - Every figure on the page comes from real data. Examples in documents
   are marked "illustration only".
-- Copied from `JohnBaish/clockwheel` at commit `372c03c` (November 17th
-  2026): `HOUSE-STYLE.md`, `SEO-HANDOVER.md`, `.claude/skills/fresh-look/`
+- Copied from `JohnBaish/clockwheel` (first on November 17th
+  2026, re-copied since): `HOUSE-STYLE.md`, `SEO-HANDOVER.md`, `.claude/skills/fresh-look/`
   and `.github/workflows/tidy-branches.yml`. Clockwheel holds the master
   copies.
 
 ## Log
+
+### December 26th 2026: out-of-date notes corrected (notes only, straight to `main`; Claude Code)
+
+- After a check of Claude's standing notes (John agreed): in "Read these first" and "Key points", the live address, what's done and
+  still open, where the corrections files are, "Follow my progress" live, and the house-style files' copying brought up to date.
+  "Nothing visible is built until … agreed stage 1" left for John, as it's his approval rule. This log stays here while
+  Clockmaker tries its own `LOG.md`.
 
 ### December 20th 2026: which side the platform is on, Reading and Paddington; live (branch `claude/practical-allen-o9kv7l`, merged the same day; Claude Code)
 

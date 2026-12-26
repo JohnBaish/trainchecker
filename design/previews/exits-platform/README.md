@@ -34,4 +34,4 @@ another look if Exits, or the train lists generally, are expanded later.
 What was built instead, the same day: the line above the question when the announced trains share
 one platform ("All the trains whose platforms have been announced are coming into platform 2." /
 "The only train whose platform has been announced is coming into platform 2."), with the directions
-from that platform. See `CLAUDE.md`'s log, November 28th 2026.
+from that platform. See `LOG.md`, November 28th 2026.

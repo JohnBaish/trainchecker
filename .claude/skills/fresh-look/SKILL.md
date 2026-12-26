@@ -24,7 +24,7 @@ confirmed, or clearly mark it as unconfirmed.
 
 ## 1. Get ready
 
-1. Read the project's `CLAUDE.md` (the layout notes and the log, especially
+1. Read the project's `CLAUDE.md` (the layout notes) and its log (in `LOG.md` if there is one, especially
    recent entries and anything "left alone deliberately"), then `SPEC.md`,
    `PLAN.md` and `HOUSE-STYLE.md` if they exist. This shows what was agreed, so
    agreed behaviour isn't reported as a fault.
@@ -194,7 +194,7 @@ and including everything up to and including Suggested order.
 
 ## 7. Afterwards
 
-Once John has replied, add a short dated entry to the project's `CLAUDE.md`
-log. Include the review's commit, the numbered findings in one line each, and
+Once John has replied, add a short dated entry to the project's log (`LOG.md` if it has one, otherwise `CLAUDE.md`).
+Include the review's commit, the numbered findings in one line each, and
 his decision on each, so a later thread knows what was reviewed and decided.
 This is a notes-only change, made when John agrees, the same as any other.

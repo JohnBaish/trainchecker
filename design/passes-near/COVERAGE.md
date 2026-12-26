@@ -94,7 +94,7 @@ reads), not the downloads, which take minutes now. Bigger batches risk weaker ch
    (its last part, `check-facts`, must pass) and `npm run build`. Without this step the batch's facts
    never reach the page. A fact shows only on a journey with a train in the next four hours.
 9. Commit straight to `main` (John's standing word for these batches): `batches/NN/` (candidates and
-   items), the data, `src/data/passes-near.json`, this file. That push makes the new facts live. Add a line to the log below and to `CLAUDE.md`'s log; update the tracker's line
+   items), the data, `src/data/passes-near.json`, this file. That push makes the new facts live. Add a line to the log below and to `LOG.md`; update the tracker's line
    (baish.net-directory) when a part is finished.
 
 ## Things to look out for

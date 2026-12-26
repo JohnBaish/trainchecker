@@ -15,7 +15,7 @@ so and suggest the better way.
 the new project and build on them. If something here and the code
 disagree, the code is right; update this file.
 
-`CLAUDE.md` in this repo is the full dated history of Clockmaker and
+`LOG.md` in this repo is the full dated history of Clockmaker and
 Backtimer — long, and mostly about those apps. Read it only for the
 "why" behind a specific decision.
 
@@ -539,7 +539,8 @@ and add its tags. Nothing else needs fixing or remaking first.
   touch emulation, and sideways at 844×390 with touch — not just "it
   builds". Say plainly what couldn't be
   checked (e.g. a real iPhone keyboard).
-- Keep a dated entry in the project's `CLAUDE.md` for every change: what,
+- Keep a dated entry in the project's log (`LOG.md` if it has one, otherwise
+  `CLAUDE.md`) for every change: what,
   why, what was deliberately left alone, how it was verified.
 - Ask before anything destructive or outside the repo.
 - Note every site John allows in the environment's network settings, and
@@ -625,7 +626,7 @@ project a long, careful review on a computer and a phone, and report back
 - Where the tool writes sentences, check all of them across real data, not a
   sample.
 - Build nothing until John picks. Then log the findings and his decisions in
-  `CLAUDE.md`.
+  the project's log (`LOG.md` if it has one, otherwise `CLAUDE.md`).
 
 Clockwheel holds the master copy of the skill, like this file. If it
 changes, re-copy it to the other projects.

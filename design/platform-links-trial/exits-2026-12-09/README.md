@@ -35,5 +35,5 @@ limit, keeping the rest for comparing and discussing.
      `-12.json`; compared in `design/platform-directions/mid-maps-2026-12-13.md` (25 the same, Group A 6, Group B 27).
      All 357 maps now read.
 - **Rebuilding the tables** (from `design/platform-links-trial`): `build_exits_table.py`, `apply_links_overrides.py`,
-  `merge_halves.py` (commands in the trainchecker notes, `CLAUDE.md` log of November 24th to December 9th), then
+  `merge_halves.py` (commands in the trainchecker notes, `LOG.md`, November 24th to December 9th), then
   `npm run check`, `tsc -b`, lint, build.

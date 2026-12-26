@@ -189,7 +189,7 @@ only, straight to main (house style §10); nothing on the page.
    a short "How to do the next batch" for a later session (choose, check every fact against a source,
    write the sentence in the house style of the existing items, run the check, commit, update coverage).
 6. Tell me the real total and the count per region, how long a batch is likely to take, and anything that
-   didn't fit. Update CLAUDE.md's log and the tracker (baish.net-directory) as usual.
+   didn't fit. Update `LOG.md` and the tracker (baish.net-directory) as usual.
 ```
 
 After that, each session started with: "Read design/passes-near/COVERAGE.md and do the next batch." (All done

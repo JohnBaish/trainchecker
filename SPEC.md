@@ -272,7 +272,7 @@ https://claude.ai/artifact/QAUKZcDt6Xrhph1aPAUgAS.
 ## 9. Agreed while trying stage 3 (November 17th 2026)
 
 Agreed by John on November 17th 2026, after trying the branch's preview on his computer and
-iPhone. The exact words are in `src/lib/sentences.ts` and the components; the log in `CLAUDE.md`
+iPhone. The exact words are in `src/lib/sentences.ts` and the components; the log in `LOG.md`
 has the examples.
 
 1. **Station list:** National Rail's Knowledgebase Stations feed, all 2,616 stations, bundled
@@ -733,7 +733,7 @@ they differ.
 
 ## 13. Connections (November 21st 2026)
 
-John's idea, built and agreed with him in one day; `CLAUDE.md`'s log has the order it happened in.
+John's idea, built and agreed with him in one day; `LOG.md` has the order it happened in.
 The sums and sentences are in `src/lib/connection.ts`, with the agreed answers word for word in
 `scripts/check-connection.ts`.
 
@@ -853,7 +853,7 @@ How it works, and the figures to tune: `design/find-my-train/README.md`.
 
 ## 16. Agreed at the fresh look (December 16th 2026)
 
-John: every change from the review, with Claude's recommendations (CLAUDE.md log, December 16th 2026). In short: My
+John: every change from the review, with Claude's recommendations (`LOG.md`, December 16th 2026). In short: My
 train's sections take the chosen train whatever its time; a train that's in gets the station's exits, not "check again";
 one fast/slower rule for the whole page, drawn from the next four hours; Tracking lists the full three hours under hour
 headings; one train kept of each view; the view switch adds a Back step; the two panels stacked up to 1050px; every

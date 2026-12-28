@@ -2,7 +2,7 @@
 
 Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
 
-### December 28th 2026: stations along a closed line; Connections checks the next leg first (branch `claude/funny-faraday-ycjg6j`, not merged; Claude Code)
+### December 28th 2026: stations along a closed line; Connections checks the next leg first; live (branch `claude/funny-faraday-ycjg6j`, merged the same day; Claude Code)
 
 - **John:** (1) Marylebone to Aylesbury, closed but not named (National Rail: "between London Marylebone and Aylesbury Vale
   Parkway via Amersham"): trace the line, as proposed. (2) Connections, Reading to Slough then Paddington, offered trains
@@ -15,8 +15,9 @@ Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
 - **Connections:** the trains offered from Reading were running; it was Slough to Paddington that had none, found out only
   after choosing one. Now asked as soon as the next station is chosen: with none, it says so at once, with why, the other
   ways to go and a link to that journey, and never asks which train. If it can't be asked, the questions go on as before.
-- **John:** in Connections, "Their full advice explains which tickets count." (`WAYS.whichThere`).
-- **For John to confirm:** `noOnward()`, `maybeWork()` and the "National Rail’s advice" button.
+- **John:** in Connections, "Their full advice explains which tickets count." (`WAYS.whichThere`), and on the journey's
+  page "Their full advice below explains which tickets count." (`WAYS.which`). `noOnward()` and the "National Rail’s advice"
+  button agreed; merge.
 - **Checked:** all 14 checks (`check-days.ts` 114), `tsc -b`, lint (the known warning), build; the browser at 390px and
   1200px with this morning's real answers: no errors, no sideways scroll.
 

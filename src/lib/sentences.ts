@@ -1131,7 +1131,7 @@ export const CHECKING_WORK = 'No direct trains found so far. Checking National R
 export const WAYS = {
   heading: 'Other ways to go',
   tickets: 'National Rail says some tickets are accepted at no extra cost on:',
-  which: 'Which tickets count is in their full advice below.',
+  which: 'Their full advice below explains which tickets count.',
   // In Connections, where the advice is on that journey's own page (John's words, December 28th 2026).
   whichThere: 'Their full advice explains which tickets count.',
   buses: 'Replacement buses:',

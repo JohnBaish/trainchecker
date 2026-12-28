@@ -2,6 +2,25 @@
 
 Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
 
+### December 28th 2026: the line closed, when only the advice says so; ways round (branch `claude/funny-faraday-ycjg6j`, not merged; Claude Code)
+
+- **John** (Reading to London Paddington, 6.32am): the page said "We can't find a direct train … please try another" with
+  the line closed for engineering work. Could it show the engineering work, and help in other ways?
+- **Why:** `closedNow()` read only National Rail's headline, here "major engineering work at London Paddington"; "Trains
+  will not run between Reading and London Paddington" is in the advice.
+- **Built:** `closure()` reads the advice too, only when the boards have no train in the last two or next four hours: names
+  both stations → the agreed "Be prepared"; closes something but doesn't name both (Twyford, Oxford) → "That may be
+  because of engineering work", with The days ahead and the station boxes. `todaysAdvice()` leaves out the parts for other
+  days. "The work is listed until …". `WaysRound.tsx`, "Other ways to go": tickets accepted, with that journey to look up,
+  and replacement buses; only today's, and only those that get nearer (`waysRound()`). While the engineering work loads,
+  a waiting line, not "We can't find…". A headline's list ("at A, B or C") counts for each station (Cannon Street was missed).
+- **For John to confirm:** all the new wording (`workUntil()`, `maybeVerdict()`, `maybeShare()`, `CHECKING_WORK`, `WAYS`).
+- **Checked:** all 14 checks (`check-days.ts` 104, on today's feed, saved as `20261228-0634-days.json.gz`), `tsc -b`, lint
+  (the known warning), build; six journeys at 1200px, 390px and 844×390 (`design/previews/closed-advice/try.cjs`, this
+  morning's real answers): no errors, no sideways scroll. The list change tried on 957 incidents: 10 matches added, all
+  right, none lost. Not checked: a real phone's share sheet.
+- **Known limits:** Marylebone to Aylesbury still says "We can't find…", as the headline names only Aylesbury Vale Parkway.
+
 ### December 26th 2026: the history moved out of `CLAUDE.md` into this file (notes only, straight to `main`; Claude Code)
 
 - **John:** do it here too, as Trainchecker is used more than Clockmaker. `CLAUDE.md` loads in full in every session and was

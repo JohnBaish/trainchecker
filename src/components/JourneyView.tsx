@@ -8,16 +8,17 @@ import { useKeepPlace } from '../lib/keepPlace.ts'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { analyse, type Analysis } from '../lib/analyse.ts'
 import { fetchDays, fetchLive } from '../lib/load.ts'
-import { closedNow, forJourney } from '../lib/incidents.ts'
+import { closure, forJourney } from '../lib/incidents.ts'
 import { hashOf, remember, type Journey } from '../lib/route.ts'
 import { useIsNarrow } from '../lib/responsive.ts'
-import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, closedVerdict, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
+import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, CHECKING_WORK, closedVerdict, maybeShare, maybeVerdict, workUntil, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
 import { answerImage, deliverImage, isTouch, listFileName, listImage, shareText } from '../lib/share.ts'
 import { nameOf } from '../lib/stations.ts'
 import { toPlatform, type Fix, type Links } from '../lib/toPlatform.ts'
 import type { ExitsTable } from '../lib/exits.ts'
 import { Chooser } from './Chooser.tsx'
 import { Icon } from './Icon.tsx'
+import { WaysRound } from './WaysRound.tsx'
 import { DaysAhead, type DaysState } from './DaysAhead.tsx'
 import { LastWeek } from './LastWeek.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
@@ -539,8 +540,16 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   // The line closed today (John, November 18th 2026): with no train in the next four hours, say
   // so rather than "We can't find a direct train". And with "Be prepared", point to National
   // Rail's advice when it lists disruption now.
-  const closed = mine && v.kind === 'none' && days.s === 'ok' ? closedNow([...mine.now, ...mine.planned], new Date(days.d.taken)) : null
-  if (closed) { v.kind = 'prepared'; v.lines = closedVerdict(closed, an.from, an.to) }
+  // Read from the advice too, when the headline doesn't say, and "may be because of engineering work" when we can't be
+  // sure (December 28th 2026: Reading and Twyford to London Paddington).
+  const daysNow = days.s === 'ok' ? new Date(days.d.taken) : null
+  const shut = mine && daysNow && v.kind === 'none' ? closure([...mine.now, ...mine.planned], an.fromCrs, an.toCrs, daysNow, !an.lastGone) : null
+  const closed = shut && shut.how !== 'maybe' ? shut.how : null
+  if (shut && closed) {
+    v.kind = 'prepared'
+    const until = workUntil(shut.item, daysNow!)
+    v.lines = [...closedVerdict(closed, an.from, an.to), ...(until ? [{ text: until }] : [])]
+  } else if (shut) v.lines = maybeVerdict(shut.item, an.from, an.to)
   else if (v.kind === 'prepared' && mine?.now.length) v.lines = [...v.lines, { text: disruptionAdvice }]
   const taken = new Date(an.taken)
   const elizabeth = [...an.ahead, ...an.past].some((s) => /Elizabeth/i.test(s.operator))
@@ -570,9 +579,29 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       <section className={`card verdict state-${v.kind}`}>
         {v.lines.map((l, i) => <p key={i}>{l.bold && <b>{l.bold}</b>}{l.text}</p>)}
       </section>
-      <ShareJourney a={an} text={closed ? closedShare(closed, an) : undefined} lines={v.lines} kind={v.kind} />
+      <ShareJourney a={an} text={closed ? closedShare(closed, an) : shut ? maybeShare(shut.item, an) : undefined} lines={v.lines} kind={v.kind} />
     </>
   )
+  // No train found, and National Rail's engineering work not in yet: wait for it, so "We can't find a direct train" doesn't
+  // show for a moment first (December 28th 2026).
+  if (v.kind === 'none' && days.s === 'loading') {
+    return <>{strip}{dateline}<section className="card verdict" role="status"><p className="muted"><span className="spinner" aria-hidden="true"></span>{CHECKING_WORK}</p></section></>
+  }
+  const ways = shut && <WaysRound c={shut} from={an.fromCrs} to={an.toCrs} now={daysNow!} />
+  // Perhaps because of engineering work: its advice, then the boxes to try another journey.
+  if (shut && !closed) {
+    return (
+      <>
+        {strip}
+        {dateline}
+        {verdictCard}
+        {ways}
+        <div id="days-ahead"><DaysAhead days={days} journey={journeyNames} /></div>
+        {!changing && <Chooser journey={journey} />}
+        <QuoteCard />
+      </>
+    )
+  }
   // No direct train at all: no views to switch between, just the boxes to try another and the quote.
   if (an.verdict === 'none' && !closed && !an.lastGone) {
     return (
@@ -644,6 +673,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
           history (John, December 4th 2026). The line closed today: National Rail's advice, which the verdict points to. The
           last train gone for now: the last two hours, the days ahead and the last week, as people then plan for later
           (fresh look 3.1). Message home, the way out from your train and the arrivals are in the other two views. */}
+      {ways}
       <div id="days-ahead"><DaysAhead days={days} journey={journeyNames} /></div>
       {running && <Connection a={an} again={again} title={`Changing at ${an.to}?`} />}
       {!closed && <Exits a={an} only />}

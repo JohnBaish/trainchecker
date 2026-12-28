@@ -1097,6 +1097,35 @@ export function closedVerdict(how: 'buses' | 'none', from: string, to: string): 
     ? ` National Rail says buses are replacing trains between ${from} and ${to} today. Their advice is under “The days ahead” below.`
     : ` National Rail says no trains are running between ${from} and ${to} today. Their advice is under “The days ahead” below.` }]
 }
+/** After the closed line's verdict (Claude's drafts, December 28th 2026): how long the work is listed for, when that's
+ *  after today and within two months ("The work is listed until Sunday January 3rd."); otherwise nothing. */
+export function workUntil(i: { planned: boolean; end: string | null }, now: Date): string | null {
+  const e = i.end ? new Date(i.end) : null
+  if (!i.planned || !e || dayName(e) === dayName(now) || e < now || e.getTime() - now.getTime() > 60 * 864e5) return null
+  return `The work is listed until ${dayName(e)}.`
+}
+/** No train found, and National Rail lists work closing part of the line today, without naming both stations (Claude's
+ *  draft, December 28th 2026): we can't be sure it's the reason. */
+export function maybeVerdict(i: { planned: boolean }, from: string, to: string): Line[] {
+  return [
+    { text: `We can't find a direct train from ${from} to ${to} in the next four hours.` },
+    { text: `That may be because of ${i.planned ? 'engineering work' : 'disruption'}. National Rail’s advice is under “${daysHeading(!i.planned)}” below.` },
+  ]
+}
+/** Its Share words (Claude's draft). */
+export function maybeShare(i: { planned: boolean }, a: { from: string; to: string; now: string; taken: string }): string {
+  return `Here's what Trainchecker found at ${t12(a.now)} on ${dateShort(new Date(a.taken))}: no direct trains from ${a.from} to ${a.to} in the next four hours, which may be because of ${i.planned ? 'engineering work' : 'disruption'}.`
+}
+/** While the engineering work is still being asked for (Claude's draft). */
+export const CHECKING_WORK = 'No direct trains found so far. Checking National Rail’s engineering work…'
+/** The other ways to go, under the closed line's verdict (Claude's drafts). */
+export const WAYS = {
+  heading: 'Other ways to go',
+  tickets: 'National Rail says some tickets are accepted at no extra cost on:',
+  which: 'Which tickets count is in their full advice below.',
+  buses: 'Replacement buses:',
+}
+
 /** Added to "Be prepared" when National Rail lists disruption now for the journey (John,
  *  November 18th 2026). */
 export const disruptionAdvice = 'National Rail’s advice, including other ways to travel with your ticket, is under “Disruption now” below.'

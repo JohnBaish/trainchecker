@@ -8,6 +8,7 @@
 // (/ via)"; one amended train counts only in its own direction. Tested on the feed in stage 4
 // (design/incidents-trial-2026-11-17.md).
 
+import { metres, type Positions } from './nearby.ts'
 import { onceSay, rangeSay } from './timesSaid.ts'
 import STATIONS from '../data/stations.json' with { type: 'json' }
 
@@ -66,7 +67,8 @@ export function stationsIn(t: string): { code: string; at: number; before: strin
   return found.map((f, i) => {
     // The words before it, back to the previous station that isn't part of a "A / B" list.
     let j = i
-    while (j > 0 && /^\s*\/\s*$/.test(s.slice(found[j - 1].end, found[j].at))) j--
+    // "at London Charing Cross, London Waterloo East or London Cannon Street" too (the commas are spaces by now).
+    while (j > 0 && /^\s*(\/|or)?\s*$/.test(s.slice(found[j - 1].end, found[j].at))) j--
     const before = s.slice(j > 0 ? found[j - 1].end : 0, found[j].at + 1)
     return { code: f.code, at: f.at, before }
   })
@@ -298,15 +300,177 @@ export function forJourney(d0: Days, p: DaysJourney, now = new Date()) {
  *  4; John, November 18th 2026): applying now, saying buses replace the trains or there are no
  *  trains, and not only at some hours ("late night", "before 06:30"). 'buses', 'none' or null. */
 export function closedNow(items: Item[], now: Date): 'buses' | 'none' | null {
-  for (const i of items) {
-    if (i.start && new Date(i.start) > now) continue
-    if (i.end && new Date(i.end) < now) continue
-    const s = i.summary
-    if (/late night|early morning|very early|evening|overnight|morning|night|before \d|after \d|from \d\d:\d\d|until \d\d:\d\d/i.test(s)) continue
-    if (/\b(buses|coaches|taxis) replace (all )?trains\b/i.test(s)) return 'buses'
-    if (/\bno\b[^.]{0,40}\btrains\b/i.test(s)) return 'none'
+  return closedByHeadline(items, now)?.how ?? null
+}
+
+const applies = (i: Item, now: Date) => !(i.start && new Date(i.start) > now) && !(i.end && new Date(i.end) < now)
+const SOME_HOURS = /late night|early morning|very early|evening|overnight|morning|night|before \d|after \d|from \d\d:\d\d|until \d\d:\d\d/i
+
+function closedByHeadline(items: Item[], now: Date): { how: 'buses' | 'none'; item: Item } | null {
+  for (const item of items) {
+    const s = item.summary
+    if (!applies(item, now) || SOME_HOURS.test(s)) continue
+    if (/\b(buses|coaches|taxis) replace (all )?trains\b/i.test(s)) return { how: 'buses', item }
+    if (/\bno\b[^.]{0,40}\btrains\b/i.test(s)) return { how: 'none', item }
   }
   return null
+}
+
+/** Why there's no direct train on the boards (December 28th 2026: Reading to London Paddington, closed for a week, whose
+ *  headline says only "major engineering work at London Paddington"). Only asked when the boards have none:
+ *  1. 'buses' or 'none': the headline says so (closedNow), or, when no train ran in the last two hours either (`empty`),
+ *     a sentence of the advice that applies today says so of trains between these two stations;
+ *  2. 'maybe' (only when `empty`): the advice closes something today, but doesn't name both stations, as for Twyford to
+ *     London Paddington. We can't tell whether this journey ever has a direct train, so the page says "may be". */
+export type Closure = { how: 'buses' | 'none' | 'maybe'; item: Item }
+export function closure(items: Item[], from: string, to: string, now: Date, empty: boolean): Closure | null {
+  const head = closedByHeadline(items, now)
+  if (head || !empty) return head
+  const live = items.filter((i) => applies(i, now) && !SOME_HOURS.test(i.summary) && !singleTrain(i.summary))
+  for (const item of live) for (const l of todaysAdvice(item.advice, now).flatMap((b) => sentences(b.text))) {
+    if (/\d\d:\d\d|\blate\b|\bearly\b/i.test(l)) continue
+    const how = /\b(buses|coaches|taxis) (will |are )?(replace|replacing)\b/i.test(l) ? 'buses' : NOT_RUNNING.test(l) ? 'none' : null
+    if (how && between(l, from, to)) return { how, item }
+  }
+  const item = live.find((i) => todaysAdvice(i.advice, now).some((b) => CLOSES.test(b.text)))
+  return item ? { how: 'maybe', item } : null
+}
+const NOT_RUNNING = /\b(trains|services) (will not|won['’]t|cannot|can['’]t|are not|are unable to) (run|be running|running)\b|\bno (?:[\w-]+ ){0,4}(trains|services) (will|can|are) (be )?run/i
+const CLOSES = new RegExp(`closing all lines|\\b(buses|coaches) (will |are )?(replace|replacing)\\b|${NOT_RUNNING.source}`, 'i')
+
+/** Whether a sentence is about "between A and B", either way round, with no other station in between. */
+function between(l: string, from: string, to: string): boolean {
+  const s = norm(l), st = stationsIn(l)
+  return st.some((x, i) => {
+    const y = st[i + 1]
+    return !!y && /\bbetween $/.test(x.before) && ((x.code === from && y.code === to) || (x.code === to && y.code === from)) && / and /.test(s.slice(x.at, y.at + 1))
+  })
+}
+
+// ---- The parts of National Rail's advice that apply today ----
+
+type Block = { text: string; items: string[] }
+// A heading of one company's part, which ends the dates above it ("Local trains:" doesn't).
+const COMPANY = /railway|elizabeth|express|\brail\b|northern|southern|southeastern|thameslink|c2c|avanti|crosscountry|lner|lumo|hull trains|transpennine|overground|scotrail|merseyrail|anglia|information|advice|ticket/i
+
+/** The advice's paragraphs, each with the list after it, leaving out those that are only for other days: under a heading
+ *  of dates ("Thursday 31 December and Friday 1 January:"), or opening with them ("On Saturday 30 and Sunday 31 January, …"). */
+export function todaysAdvice(advice: string, now: Date): Block[] {
+  const out: Block[] = []
+  let on = true, last: Block | null = null
+  for (const [, p, ul] of advice.matchAll(/<p>([\s\S]*?)<\/p>|<[uo]l>([\s\S]*?)<\/[uo]l>/g)) {
+    if (ul !== undefined) {
+      last?.items.push(...[...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]).trim()).filter(Boolean))
+      continue
+    }
+    const t = text(p).trim()
+    last = null
+    if (!t) continue
+    if (/:$/.test(t) && t.length < 90) {
+      const d = onDates(t, now)
+      if (d !== null && DATES_ONLY.test(t)) { on = d; continue }
+      if (COMPANY.test(t)) on = true
+    }
+    const lead = t.match(/^(?:On|From|Until|Between) [^,]*,/)
+    if (!on || (lead && onDates(lead[0], now) === false)) continue
+    last = { text: t, items: [] }
+    out.push(last)
+  }
+  return out
+}
+
+const DAY_MONTHS = '(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?(?: \\d{1,2}(?!:))?(?: (?:January|February|March|April|May|June|July|August|September|October|November|December))?(?: \\d{4})?'
+const DATES_ONLY = new RegExp(`^(?:(?:On|From|Until|Between) )?${DAY_MONTHS}(?:(?:,| to| and| until|,? and)? ${DAY_MONTHS})*:$`, 'i')
+
+/** Whether the days named ("Sunday 27 December to Wednesday 30 December", "Saturday 2 and Sunday 3 January", "Sunday",
+ *  "Mondays to Fridays") include today; null when none are named. */
+export function onDates(t: string, now: Date): boolean | null {
+  const NAMES = ['Sun', 'Mon', 'Tues', 'Wednes', 'Thurs', 'Fri', 'Satur']
+  const found = [...t.matchAll(/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b(?: (\d{1,2})(?!:))?(?: (January|February|March|April|May|June|July|August|September|October|November|December))?/g)]
+  if (!found.length) return null
+  const today = ukDay(now), wd = new Date(`${today}T12:00:00Z`).getUTCDay()
+  const toNext = (i: number) => i + 1 < found.length && /^(?: \d{4})?,? (to|until) $/.test(t.slice(found[i].index + found[i][0].length, found[i + 1].index))
+  // The month said once, after the last of them ("Saturday 2 and Sunday 3 January").
+  const date = (i: number): string | null => {
+    const d = Number(found[i][2]), m = found.slice(i).find((x) => x[3])?.[3] ?? [...found].reverse().find((x) => x[3])?.[3]
+    if (!d || !m) return null
+    const y = Number(today.slice(0, 4))
+    return [y - 1, y, y + 1].map((yy) => new Date(Date.UTC(yy, MONTHS.indexOf(m), d, 12)))
+      .sort((a, b) => Math.abs(a.getTime() - now.getTime()) - Math.abs(b.getTime() - now.getTime()))[0].toISOString().slice(0, 10)
+  }
+  for (let i = 0; i < found.length; i++) {
+    const a = date(i), n = NAMES.indexOf(found[i][1])
+    if (toNext(i)) {
+      const b = date(i + 1), k = NAMES.indexOf(found[i + 1][1])
+      if (a && b ? a <= today && today <= b : (wd - n + 7) % 7 <= (k - n + 7) % 7) return true
+      i++
+    } else if (a && found.length === 1 && /^From\b/i.test(t)) return a <= today
+    else if (a && found.length === 1 && /^Until\b/i.test(t)) return today <= a
+    else if (a ? a === today : wd === n) return true
+  }
+  return false
+}
+
+// ---- Other ways to go, from National Rail's advice ----
+
+export type Way = { text: string; link: { from: string; to: string } | null }
+const ACCEPTS = /at no extra cost|ticket acceptance|tickets? (will be|are|is) (accepted|valid)/i
+const NOT_TRAIN = /underground|\bbus(es)?\b|metrolink|\btrams?\b|metro\b/i
+
+const apart = (p: Positions, a: string, b: string) => (p[a] && p[b] ? metres(p[a], p[b]) : null)
+
+/** When a journey's trains aren't running: where National Rail says its tickets are accepted, and its replacement buses,
+ *  in its own words, today only, naming one of the journey's ends (or, for the buses, a place those trains reach), and
+ *  only those that get nearer to the other end (not Lewisham to Dartford for Charing Cross to Lewisham). At most three buses.
+ *  Another company's trains from A (or to B) come with the journey to look up: "South Western Railway between Reading
+ *  and London Waterloo" → Reading to London Waterloo. */
+export function waysRound(item: Item, from: string, to: string, now: Date, pos: Positions): { tickets: Way[]; buses: string[] } {
+  const tickets: Way[] = [], buses: string[] = []
+  const say = (t: string) => slashes(houseStyle(t.trim()))
+  // Places on the way: from A (heading for B), and back from B (heading for A).
+  const sides = [{ goal: to, reach: new Set([from]) }, { goal: from, reach: new Set([to]) }]
+  /** The hop a list of stations makes: from a place already reached to another one nearer the goal. */
+  const hop = (codes: string[]) => {
+    for (const side of sides) for (const c of codes) {
+      if (!side.reach.has(c)) continue
+      const here = apart(pos, c, side.goal)
+      const next = codes.find((x) => { const d = apart(pos, x, side.goal); return x !== c && d !== null && here !== null && d < here })
+      if (next) return { side, next }
+    }
+    return null
+  }
+  const blocks = todaysAdvice(item.advice, now)
+  const add = (t: string) => {
+    const codes = [...new Set(stationsIn(t).map((x) => x.code))]
+    if (!/\bbetween\b/i.test(t) || !(codes.includes(from) || codes.includes(to))) return
+    const h = hop(codes)
+    // A place that isn't a National Rail station (Baker Street) can't be measured: kept, in words only.
+    if (!h && codes.length > 1) return
+    const w = say(t.replace(/[.\s]+$/, ''))
+    if (tickets.some((x) => x.text === w)) return
+    const trains = h && codes.length === 2 && !codes.every((c) => c === from || c === to) && !NOT_TRAIN.test(t)
+    tickets.push({ text: w, link: !trains ? null : h.side.goal === to ? { from, to: h.next } : { from: h.next, to } })
+    if (h && trains) h.side.reach.add(h.next)
+  }
+  for (const b of blocks) {
+    if (b.items.length && ACCEPTS.test(b.text)) { b.items.forEach(add); continue }
+    for (const l of sentences(b.text)) {
+      const m = l.match(/at no extra cost on (?:the )?(.+)$/i)
+      if (m && !/following/i.test(m[1])) add(m[1])
+    }
+  }
+  const seen = new Set<string>()
+  for (const b of blocks) {
+    const lines = /\bbuses\b/i.test(b.text) && /\bbetween:$/.test(b.text) ? b.items.map((x) => `${b.text.slice(0, -1)} ${x}`) : sentences(b.text)
+    for (const l of lines) {
+      const codes = [...new Set(stationsIn(l).map((x) => x.code))], k = [...codes].sort().join()
+      if (!/^(rail |accessible )*(replacement )?buses (will|are)\b.*\bbetween\b/i.test(l) || /peak|\d\d:\d\d/i.test(l)) continue
+      if (codes.length > 3 || seen.has(k) || !hop(codes) || buses.length === 3) continue
+      seen.add(k)
+      buses.push(say(/[.!?]$/.test(l) ? l : `${l}.`))
+    }
+  }
+  return { tickets, buses }
 }
 
 // ---- National Rail's summaries in the house style (John, November 18th 2026) ----

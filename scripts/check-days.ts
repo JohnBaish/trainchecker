@@ -4,8 +4,8 @@
 import { readFileSync } from 'node:fs'
 import { trim, type RawBoard } from '../api/live.ts'
 import { gunzipSync } from 'node:zlib'
-import { readIncidents, matches, current, endOfSunday, stationsIn, cleanAdvice, liveItems, forJourney, closedNow, gist, mayAffect, earlyOrLate, entries, wordNumbers, plainSummary, houseStyle, sincePast, type Incident } from '../src/lib/incidents.ts'
-import { whenLabel, mayIntro, noPlanned, plannedIntro, daysHeading, closedVerdict, closedShare, singlesLine, singlesKicker } from '../src/lib/sentences.ts'
+import { readIncidents, matches, current, endOfSunday, stationsIn, cleanAdvice, liveItems, forJourney, closedNow, gist, mayAffect, earlyOrLate, entries, wordNumbers, plainSummary, houseStyle, sincePast, closure, onDates, waysRound, type Incident } from '../src/lib/incidents.ts'
+import { whenLabel, mayIntro, noPlanned, plannedIntro, daysHeading, closedVerdict, closedShare, workUntil, maybeVerdict, singlesLine, singlesKicker } from '../src/lib/sentences.ts'
 
 let passed = 0, failed = 0
 function eq(what: string, got: unknown, want: unknown) {
@@ -102,6 +102,44 @@ eq('closed: Victoria on Sunday', closedFor('VIC', 'BTN', 'London Victoria', 'Bri
 eq('closed: Victoria on Wednesday', closedFor('VIC', 'BTN', 'London Victoria', 'Brighton', '2026-11-18T12:00:00Z'), null)
 eq('closed: the verdict (John)', closedVerdict('buses', 'Derby', 'Matlock'), [{ bold: 'Be prepared:', text: ' National Rail says buses are replacing trains between Derby and Matlock today. Their advice is under “The days ahead” below.' }])
 eq('closed: Share', closedShare('buses', { from: 'Derby', to: 'Matlock', now: '12:05', taken: '2026-11-18T12:05:00Z' }), "Here's what Trainchecker found at 12.05pm on November 18th: National Rail said buses were replacing trains between Derby and Matlock that day.")
+
+// Closed by the advice, not the headline (December 28th 2026: Reading to London Paddington, whose headline says only
+// "major engineering work"), on the feed saved that morning.
+{
+  const d28 = JSON.parse(gunzipSync(readFileSync(new URL('../design/mockups/snapshots/20261228-0634-days.json.gz', import.meta.url))).toString())
+  const pos = JSON.parse(readFileSync(new URL('../src/data/station-pos.json', import.meta.url), 'utf8'))
+  const shut = (a: string, b: string, at = '2026-12-28T06:34:00Z', empty = true) => {
+    const j = forJourney(d28, { fromCrs: a, toCrs: b, from: a, to: b, route: [] }, new Date(at))
+    return closure([...j.now, ...j.planned], a, b, new Date(at), empty)
+  }
+  const how = (...x: Parameters<typeof shut>) => shut(...x)?.how ?? null
+  eq('closure: Reading to Paddington, by the advice', how('RDG', 'PAD'), 'none')
+  eq('closure: Paddington to Reading', how('PAD', 'RDG'), 'none')
+  eq('closure: Slough to Paddington', how('SLO', 'PAD'), 'none')
+  eq('closure: Twyford to Paddington, not named', how('TWY', 'PAD'), 'maybe')
+  eq('closure: Birmingham New Street, by the headline', how('BHM', 'EUS'), 'none')
+  eq('closure: Northampton to Rugby, buses', how('NMP', 'RUG'), 'buses')
+  eq('closure: Cannon Street, third in a list', how('CST', 'GNW'), 'none')
+  eq('closure: Reading to Cambridge, never direct', how('RDG', 'CBG'), null)
+  eq('closure: trains ran earlier, headline only', how('RDG', 'PAD', '2026-12-28T06:34:00Z', false), null)
+  eq('closure: over by January 4th', how('RDG', 'PAD', '2027-01-04T12:00:00Z'), null)
+  const w = (a: string, b: string, at = '2026-12-28T06:34:00Z') => waysRound(shut(a, b, at)!.item, a, b, new Date(at), pos)
+  eq('ways: Reading to Paddington', w('RDG', 'PAD'), {
+    tickets: [{ text: 'Great Western Railway services between Reading and Slough', link: { from: 'RDG', to: 'SLO' } }, { text: 'South Western Railway between Reading and London Waterloo', link: { from: 'RDG', to: 'WAT' } }],
+    buses: ['Rail replacement buses will run between Slough and Ealing Broadway or Hillingdon to help you complete your journey.'],
+  })
+  eq('ways: back again, the links turned round', w('PAD', 'RDG').tickets.map((t) => t.link), [{ from: 'SLO', to: 'RDG' }, { from: 'WAT', to: 'RDG' }])
+  eq('ways: January 2nd, that day’s bus', w('RDG', 'PAD', '2027-01-02T12:00:00Z').buses, ['Rail replacement buses will run between Maidenhead and Slough to help you complete your journey.'])
+  eq('ways: none that lead away', w('CHX', 'LEW'), { tickets: [], buses: [] })
+  const on = (t: string, day: string) => onDates(t, new Date(`${day}T12:00:00Z`))
+  eq('dates: a range', ['2026-12-26', '2026-12-27', '2026-12-30', '2026-12-31'].map((d) => on('Sunday 27 December to Wednesday 30 December:', d)), [false, true, true, false])
+  eq('dates: a pair, month once, over New Year', ['2027-01-01', '2027-01-02', '2027-01-03'].map((d) => on('Saturday 2 and Sunday 3 January:', d)), [false, true, true])
+  eq('dates: weekdays only', ['2026-12-27', '2026-12-28', '2027-01-01', '2027-01-02'].map((d) => on('Mondays to Fridays:', d)), [false, true, true, false])
+  eq('dates: from, and none', [on('From Monday 28 December,', '2026-12-29'), on('From Monday 28 December,', '2026-12-27'), on('Local trains:', '2026-12-28')], [true, false, null])
+  const n28 = new Date('2026-12-28T06:34:00Z')
+  eq('closure: how long', [workUntil(shut('RDG', 'PAD')!.item, n28), workUntil(shut('BHM', 'EUS')!.item, n28)], ['The work is listed until Sunday January 3rd.', null])
+  eq('closure: may be', maybeVerdict({ planned: true }, 'Twyford', 'London Paddington')[1].text, 'That may be because of engineering work. National Rail’s advice is under “The days ahead” below.')
+}
 
 // The summaries above the fold (John, November 18th 2026: National Rail's own sentences), the
 // single services grouped, and the route check, on the saved feed and the 6.24pm boards.

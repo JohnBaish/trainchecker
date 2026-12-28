@@ -1132,8 +1132,8 @@ export const WAYS = {
   heading: 'Other ways to go',
   tickets: 'National Rail says some tickets are accepted at no extra cost on:',
   which: 'Which tickets count is in their full advice below.',
-  // In Connections, where the advice is on that journey's own page.
-  whichThere: 'Which tickets count is in their full advice.',
+  // In Connections, where the advice is on that journey's own page (John's words, December 28th 2026).
+  whichThere: 'Their full advice explains which tickets count.',
   buses: 'Replacement buses:',
 }
 

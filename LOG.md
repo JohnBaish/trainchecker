@@ -15,7 +15,8 @@ Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
 - **Connections:** the trains offered from Reading were running; it was Slough to Paddington that had none, found out only
   after choosing one. Now asked as soon as the next station is chosen: with none, it says so at once, with why, the other
   ways to go and a link to that journey, and never asks which train. If it can't be asked, the questions go on as before.
-- **For John to confirm:** `noOnward()`, `maybeWork()`, `WAYS.whichThere`, and the "National Rail’s advice" button.
+- **John:** in Connections, "Their full advice explains which tickets count." (`WAYS.whichThere`).
+- **For John to confirm:** `noOnward()`, `maybeWork()` and the "National Rail’s advice" button.
 - **Checked:** all 14 checks (`check-days.ts` 114), `tsc -b`, lint (the known warning), build; the browser at 390px and
   1200px with this morning's real answers: no errors, no sideways scroll.
 

@@ -13,8 +13,8 @@ Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
   because of engineering work", with The days ahead and the station boxes. `todaysAdvice()` leaves out the parts for other
   days. "The work is listed until …". `WaysRound.tsx`, "Other ways to go": tickets accepted, with that journey to look up,
   and replacement buses; only today's, and only those that get nearer (`waysRound()`). While the engineering work loads,
-  a waiting line, not "We can't find…". A headline's list ("at A, B or C") counts for each station (Cannon Street was missed).
-- **For John to confirm:** all the new wording (`workUntil()`, `maybeVerdict()`, `maybeShare()`, `CHECKING_WORK`, `WAYS`).
+  a waiting line, not "We can't find…"; if it can't be reached, the page says so (`uncheckedVerdict()`). A headline's list ("at A, B or C") counts for each station (Cannon Street was missed).
+- **For John to confirm:** all the new wording (`workUntil()`, `maybeVerdict()`, `maybeShare()`, `uncheckedVerdict()`, `CHECKING_WORK`, `WAYS`).
 - **Checked:** all 14 checks (`check-days.ts` 104, on today's feed, saved as `20261228-0634-days.json.gz`), `tsc -b`, lint
   (the known warning), build; six journeys at 1200px, 390px and 844×390 (`design/previews/closed-advice/try.cjs`, this
   morning's real answers): no errors, no sideways scroll. The list change tried on 957 incidents: 10 matches added, all

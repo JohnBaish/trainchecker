@@ -11,7 +11,7 @@ import { fetchDays, fetchLive } from '../lib/load.ts'
 import { closure, forJourney } from '../lib/incidents.ts'
 import { hashOf, remember, type Journey } from '../lib/route.ts'
 import { useIsNarrow } from '../lib/responsive.ts'
-import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, CHECKING_WORK, closedVerdict, maybeShare, maybeVerdict, workUntil, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
+import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, CHECKING_WORK, closedVerdict, maybeShare, maybeVerdict, uncheckedVerdict, workUntil, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
 import { answerImage, deliverImage, isTouch, listFileName, listImage, shareText } from '../lib/share.ts'
 import { nameOf } from '../lib/stations.ts'
 import { toPlatform, type Fix, type Links } from '../lib/toPlatform.ts'
@@ -550,6 +550,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
     const until = workUntil(shut.item, daysNow!)
     v.lines = [...closedVerdict(closed, an.from, an.to), ...(until ? [{ text: until }] : [])]
   } else if (shut) v.lines = maybeVerdict(shut.item, an.from, an.to)
+  else if (v.kind === 'none' && !an.lastGone && days.s === 'failed') v.lines = uncheckedVerdict(an.from, an.to)
   else if (v.kind === 'prepared' && mine?.now.length) v.lines = [...v.lines, { text: disruptionAdvice }]
   const taken = new Date(an.taken)
   const elizabeth = [...an.ahead, ...an.past].some((s) => /Elizabeth/i.test(s.operator))

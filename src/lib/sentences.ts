@@ -1112,6 +1112,11 @@ export function maybeVerdict(i: { planned: boolean }, from: string, to: string):
     { text: `That may be because of ${i.planned ? 'engineering work' : 'disruption'}. National Rail’s advice is under “${daysHeading(!i.planned)}” below.` },
   ]
 }
+/** No train found, and the list of engineering work couldn't be reached (Claude's draft): not "please try another". */
+export const uncheckedVerdict = (from: string, to: string): Line[] => [
+  { text: `We can't find a direct train from ${from} to ${to} in the next four hours.` },
+  { text: 'National Rail’s list of engineering work couldn’t be reached just now, so we can’t say whether that’s why. Check again in a minute.' },
+]
 /** Its Share words (Claude's draft). */
 export function maybeShare(i: { planned: boolean }, a: { from: string; to: string; now: string; taken: string }): string {
   return `Here's what Trainchecker found at ${t12(a.now)} on ${dateShort(new Date(a.taken))}: no direct trains from ${a.from} to ${a.to} in the next four hours, which may be because of ${i.planned ? 'engineering work' : 'disruption'}.`

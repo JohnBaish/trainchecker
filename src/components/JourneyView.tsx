@@ -636,7 +636,10 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       <button type="button" role="tab" aria-selected={view === 'track'} className={view === 'track' ? 'on' : ''} onClick={() => go('track')}>Tracking someone’s train</button>
     </div>
   )
-  if (view !== 'route') {
+  // The line closed and no train in the last two hours either: nothing to choose, so no switch, and All trains even when the
+  // address names another view (John, December 28th 2026). With a train that left before, it may still be on its way.
+  const noViews = !!closed && !an.lastGone
+  if (view !== 'route' && !noViews) {
     const id = view === 'train' ? myId : trackId
     return (
       <>
@@ -660,7 +663,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   return (
     <>
       {strip}
-      {sw}
+      {!noViews && sw}
       {dateline}
       {verdictCard}
       {/* The next hour first, then the rest of the four hours (John, November 24th 2026). */}

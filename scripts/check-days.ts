@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { trim, type RawBoard } from '../api/live.ts'
 import { gunzipSync } from 'node:zlib'
-import { readIncidents, matches, current, endOfSunday, stationsIn, cleanAdvice, liveItems, forJourney, closedNow, gist, mayAffect, earlyOrLate, entries, wordNumbers, plainSummary, houseStyle, sincePast, closure, onDates, waysRound, type Incident } from '../src/lib/incidents.ts'
+import { readIncidents, matches, current, endOfSunday, stationsIn, cleanAdvice, liveItems, forJourney, closedNow, gist, mayAffect, earlyOrLate, entries, wordNumbers, plainSummary, houseStyle, sincePast, closure, closedLineOf, whyNone, onDates, waysRound, type Incident } from '../src/lib/incidents.ts'
 import { whenLabel, mayIntro, noPlanned, plannedIntro, daysHeading, closedVerdict, closedShare, workUntil, maybeVerdict, singlesLine, singlesKicker } from '../src/lib/sentences.ts'
 
 let passed = 0, failed = 0
@@ -123,6 +123,20 @@ eq('closed: Share', closedShare('buses', { from: 'Derby', to: 'Matlock', now: '1
   eq('closure: Reading to Cambridge, never direct', how('RDG', 'CBG'), null)
   eq('closure: trains ran earlier, headline only', how('RDG', 'PAD', '2026-12-28T06:34:00Z', false), null)
   eq('closure: over by January 4th', how('RDG', 'PAD', '2027-01-04T12:00:00Z'), null)
+  // Along the closed line, though not named (John, December 28th 2026: Marylebone to Aylesbury).
+  const net = { d: JSON.parse(readFileSync(new URL('../src/data/passes-near.json', import.meta.url), 'utf8')), pos }
+  const why = (a: string, b: string, empty = true) => whyNone(d28, { fromCrs: a, toCrs: b, from: a, to: b, route: [] }, empty, net)
+  const along = (a: string, b: string) => why(a, b).shut?.how ?? null
+  eq('along: via Amersham, in order', closedLineOf('No trains between London Marylebone and Aylesbury Vale Parkway via Amersham', net.d, pos), ['MYB', 'HOH', 'RIC', 'CLW', 'CFO', 'AMR', 'GMN', 'WND', 'SKM', 'AYS', 'AVP'])
+  eq('along: never the long way round (Corkickle)', closedLineOf('buses replace trains between Corkickle and Whitehaven', net.d, pos), null)
+  eq('along: a route named, only "may be"', [along('MYB', 'AYS'), along('AYS', 'MYB'), along('GMN', 'WND')], ['maybe', 'maybe', 'maybe'])
+  eq('along: Twyford, Maidenhead to Paddington, sure', [along('TWY', 'PAD'), along('MAI', 'PAD'), along('PAD', 'TWY')], ['none', 'none', 'none'])
+  eq('along: Oxford, beyond it, still "may be"', along('OXF', 'PAD'), 'maybe')
+  eq('along: off the line, or partly on it, nothing', [along('RDG', 'CBG'), along('AYS', 'OXF'), along('HWY', 'MYB'), along('AYS', 'MKC')], [null, null, null, null])
+  eq('along: in The days ahead', forJourney(d28, why('MYB', 'AYS').journey, new Date('2026-12-28T06:34:00Z')).planned.map((i) => i.summary.slice(0, 32)), ['No trains between London Maryleb'])
+  eq('along: its own notice, not the Christmas round-up', why('LST', 'SNF').shut?.item.summary.slice(0, 29), 'Major track renewal programme')
+  eq('along: nor is the round-up listed', forJourney(d28, why('LST', 'SNF').journey, new Date('2026-12-28T06:34:00Z')).now.length, 0)
+  eq('along: trains earlier, no change to the verdict', why('AYS', 'MYB', false).shut, null)
   const w = (a: string, b: string, at = '2026-12-28T06:34:00Z') => waysRound(shut(a, b, at)!.item, a, b, new Date(at), pos)
   eq('ways: Reading to Paddington', w('RDG', 'PAD'), {
     tickets: [{ text: 'Great Western Railway services between Reading and Slough', link: { from: 'RDG', to: 'SLO' } }, { text: 'South Western Railway between Reading and London Waterloo', link: { from: 'RDG', to: 'WAT' } }],

@@ -8,7 +8,7 @@ import { useKeepPlace } from '../lib/keepPlace.ts'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { analyse, type Analysis } from '../lib/analyse.ts'
 import { fetchDays, fetchLive } from '../lib/load.ts'
-import { closure, forJourney } from '../lib/incidents.ts'
+import { forJourney } from '../lib/incidents.ts'
 import { hashOf, remember, type Journey } from '../lib/route.ts'
 import { useIsNarrow } from '../lib/responsive.ts'
 import { NO_RECORD_AT, arrivals, listShareWords, platformsPicture, arrivalsPicture, boardSummary, type ListPicture, type PicRow, Cap, num, companyName, standIn, closedShare, CHECKING_WORK, closedVerdict, maybeShare, maybeVerdict, uncheckedVerdict, workUntil, dayName, disruptionAdvice, lastTwoLines, shareWords, t12, verdict, type NextFour, type Line } from '../lib/sentences.ts'
@@ -19,6 +19,7 @@ import type { ExitsTable } from '../lib/exits.ts'
 import { Chooser } from './Chooser.tsx'
 import { Icon } from './Icon.tsx'
 import { WaysRound } from './WaysRound.tsx'
+import { useNetwork, useWhyNone } from '../lib/useNetwork.ts'
 import { DaysAhead, type DaysState } from './DaysAhead.tsx'
 import { LastWeek } from './LastWeek.tsx'
 import { FactCard, QuoteCard } from './Tail.tsx'
@@ -494,6 +495,10 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   }, [titleFrom, titleTo])
 
   const a = state.s === 'ok' ? state.a : null
+  const none = a?.verdict === 'none'
+  const net = useNetwork(none)
+  // With no train: why, and any work closing a line this journey is on without naming it (whyNone()).
+  const why = useWhyNone(none && days.s === 'ok' ? days.d : null, { fromCrs: a?.fromCrs ?? '', toCrs: a?.toCrs ?? '', from: a?.from ?? '', to: a?.to ?? '' }, !a?.lastGone, net)
   const fromName = a ? a.from : nameOf(journey.from), toName = a ? a.to : nameOf(journey.to)
   const strip = (
     <>
@@ -534,16 +539,17 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   }
 
   const an = state.a
-  const journeyNames = { fromCrs: an.fromCrs, toCrs: an.toCrs, from: an.from, to: an.to, route: an.route }
-  const mine = days.s === 'ok' ? forJourney(days.d, journeyNames) : null
+  const named = { fromCrs: an.fromCrs, toCrs: an.toCrs, from: an.from, to: an.to, route: an.route }
   const v = verdict(an)
+  const journeyNames = why?.journey.closes ? { ...named, closes: why.journey.closes } : named
+  const mine = days.s === 'ok' ? forJourney(days.d, journeyNames) : null
   // The line closed today (John, November 18th 2026): with no train in the next four hours, say
   // so rather than "We can't find a direct train". And with "Be prepared", point to National
   // Rail's advice when it lists disruption now.
   // Read from the advice too, when the headline doesn't say, and "may be because of engineering work" when we can't be
   // sure (December 28th 2026: Reading and Twyford to London Paddington).
   const daysNow = days.s === 'ok' ? new Date(days.d.taken) : null
-  const shut = mine && daysNow && v.kind === 'none' ? closure([...mine.now, ...mine.planned], an.fromCrs, an.toCrs, daysNow, !an.lastGone) : null
+  const shut = why?.shut ?? null
   const closed = shut && shut.how !== 'maybe' ? shut.how : null
   if (shut && closed) {
     v.kind = 'prepared'
@@ -585,7 +591,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
   )
   // No train found, and National Rail's engineering work not in yet: wait for it, so "We can't find a direct train" doesn't
   // show for a moment first (December 28th 2026).
-  if (v.kind === 'none' && days.s === 'loading') {
+  if (v.kind === 'none' && (days.s === 'loading' || (days.s === 'ok' && net === 'loading'))) {
     return <>{strip}{dateline}<section className="card verdict" role="status"><p className="muted"><span className="spinner" aria-hidden="true"></span>{CHECKING_WORK}</p></section></>
   }
   const ways = shut && <WaysRound c={shut} from={an.fromCrs} to={an.toCrs} now={daysNow!} />
@@ -645,7 +651,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
       <>
         {strip}
         {sw}
-        <MyTrain key={view} a={an} again={again} mode={view} mineId={id} setMineId={choose(view)} top={dateline} closed={closed} toAdvice={toAdvice} />
+        <MyTrain key={view} a={an} days={days} again={again} mode={view} mineId={id} setMineId={choose(view)} top={dateline} closed={closed} toAdvice={toAdvice} />
       </>
     )
   }
@@ -679,7 +685,7 @@ export function JourneyView({ journey, view: asked }: { journey: Journey; view: 
           (fresh look 3.1). Message home, the way out from your train and the arrivals are in the other two views. */}
       {ways}
       <div id="days-ahead"><DaysAhead days={days} journey={journeyNames} /></div>
-      {running && <Connection a={an} again={again} title={`Changing at ${an.to}?`} />}
+      {running && <Connection a={an} days={days} again={again} title={`Changing at ${an.to}?`} />}
       {!closed && <Exits a={an} only />}
       {!closed && <section className="card sec block"><h3>The last two hours</h3><p>{lastTwoLines(an).join(' ')}</p></section>}
       {!closed && <LastWeek key={jh} from={journey.from} to={journey.to} fromName={an.from} toName={an.to} elizabeth={elizabeth && endOut} noRecord={noRecord} standIn={stand ? { ...stand, left: stand.side === 'to' ? an.to : an.from } : null} others={others} />}

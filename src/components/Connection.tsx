@@ -6,7 +6,12 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { clock, diff, type Analysis } from '../lib/analyse.ts'
 import { PLAN_AHEAD, answer, byHour, chipLabel, choices, firstChoice, mineOf, speeds, whichTrain, type Mine } from '../lib/connection.ts'
 import { fetchConnect, fetchPlaces } from '../lib/load.ts'
-import { dayName, kindOf, t12 } from '../lib/sentences.ts'
+import { closedLine } from '../lib/myTrain.ts'
+import { hashOf } from '../lib/route.ts'
+import { useNetwork, useWhyNone } from '../lib/useNetwork.ts'
+import { dayName, kindOf, maybeWork, noOnward, t12, workUntil } from '../lib/sentences.ts'
+import type { DaysState } from './DaysAhead.tsx'
+import { WaysRound } from './WaysRound.tsx'
 import { answerImage, deliverImage, isTouch } from '../lib/share.ts'
 import { nameOf, resolve } from '../lib/stations.ts'
 import type { Connect } from '../../api/connect.ts'
@@ -22,7 +27,28 @@ const EDGE = { fine: 'good', tight: 'mixed', unlikely: 'prepared', missed: 'prep
 
 /** `fixed`: the train already chosen (the "My train" mock-ups, December 4th 2026): only where you're going next.
  *  `title`: the section's heading (the planning view's "Changing at Reading?"). */
-export function Connection({ a, again, fixed, title }: { a: Analysis; again: Again; fixed?: string; title?: string }) {
+/** No train from B to C (John, December 28th 2026: Slough to London Paddington, closed): why, where National Rail says,
+ *  the other ways to go, and that journey's own page for its advice. */
+function NoOnward({ d, days, again }: { d: Connect; days: DaysState; again: Again }) {
+  const net = useNetwork(true)
+  const shut = useWhyNone(days.s === 'ok' ? days.d : null, { fromCrs: d.at, toCrs: d.to, from: d.atName, to: d.toName }, true, net)?.shut ?? null
+  if (days.s === 'loading' || net === 'loading') return <p className="muted" role="status"><span className="spinner" aria-hidden="true"></span>Asking National Rail about trains to {d.toName}…</p>
+  const now = days.s === 'ok' ? new Date(days.d.taken) : new Date(d.taken)
+  const sure = shut && shut.how !== 'maybe' ? closedLine(shut.how, d.atName, d.toName) : null
+  const more = !shut ? null : sure ? workUntil(shut.item, now) : maybeWork(shut.item)
+  return (
+    <div className="cstep" aria-live="polite">
+      <div className={`card verdict state-${sure ? 'prepared' : 'none'} canswer`}><p>{sure ?? noOnward(d.atName, d.toName)}</p>{more && <p>{more}</p>}</div>
+      {shut && <WaysRound c={shut} from={d.at} to={d.to} now={now} inside />}
+      <div className="share-row in-fold">
+        {shut && <a className="btn btn-secondary" href={hashOf({ from: d.at, to: d.to })}>National Rail’s advice</a>}
+        <CheckAgain {...again} />
+      </div>
+    </div>
+  )
+}
+
+export function Connection({ a, days, again, fixed, title }: { a: Analysis; days: DaysState; again: Again; fixed?: string; title?: string }) {
   const [open, setOpen] = useState(!!fixed)
   const [text, setText] = useState('')
   const [dest, setDest] = useState<string | null>(null)
@@ -69,8 +95,20 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
     // a.taken: asked again with each "Check again".
   }, [dest, mineId, arr, a.toCrs, a.fromCrs, a.taken])
 
+  // Whether any train goes from B to C, asked as soon as C is chosen: with none, it says so at once, instead of asking which
+  // train you're on first (John, December 28th 2026). If it can't be asked, the questions go on as before.
+  const [onward, setOnward] = useState<{ to: string; d: Connect | null } | null>(null)
+  useEffect(() => {
+    if (!dest) return
+    let current = true
+    fetchConnect({ at: a.toCrs, to: dest }).then((d) => current && setOnward({ to: dest, d }), () => current && setOnward({ to: dest, d: null }))
+    return () => { current = false }
+  }, [dest, a.toCrs, a.taken])
+  const asked = !!dest && onward?.to === dest
+  const nothing = asked && onward.d && !onward.d.trains.length ? onward.d : null
+
   // How many trains sit side by side in the list (before any early return: it's a hook).
-  const [grid, cols] = useGridCols([open, dest, a])
+  const [grid, cols] = useGridCols([open, dest, a, asked, !!nothing])
 
   if (!mines.length) return null
 
@@ -166,7 +204,7 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
           <button type="button" className="btn btn-primary" onClick={go}>Next</button>
         </div>
       </div>
-      {reply}
+      {nothing ? <NoOnward d={nothing} days={days} again={again} /> : reply}
     </div>
   )
   return (
@@ -181,7 +219,9 @@ export function Connection({ a, again, fixed, title }: { a: Analysis; again: Aga
           <button type="button" className="btn btn-primary" onClick={go}>Next</button>
         </div>
       </div>
-      {dest && (
+      {dest && !asked && <p className="muted" role="status"><span className="spinner" aria-hidden="true"></span>Asking National Rail about trains to {nameOf(dest)}…</p>}
+      {nothing && <NoOnward d={nothing} days={days} again={again} />}
+      {asked && !nothing && (
         <div className="cstep">
           <p className="cq">{whichTrain(a.now, mines.map(({ s }) => s))}</p>
           <FindMyTrain a={a} trains={all.map(({ s }) => s)} onFound={(pick, ids, show) => {

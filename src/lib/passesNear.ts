@@ -115,7 +115,8 @@ export function pickFact<T>(facts: T[], r = Math.random()): T | null {
 
 type Net = { s: ([string, string, number] | [string, string, number, 1])[] }
 let netLoad: Promise<{ d: PnData; has: Set<string> }> | null = null
-function network() {
+/** The network of stretches (also for tracing a closed line, lib/incidents.ts). */
+export function network() {
   netLoad ??= fetch('/facts/network.json').then((r) => { if (!r.ok) throw new Error('facts'); return r.json() as Promise<Net> }).then((n) => ({
     d: { stretches: n.s.map(([a, b, m]) => [a, b, m] as [string, string, number]), items: {} },
     has: new Set(n.s.filter((x) => x[3] === 1).map(([a, b]) => stretchId(a, b))),

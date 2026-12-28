@@ -9,6 +9,7 @@
 // (design/incidents-trial-2026-11-17.md).
 
 import { metres, type Positions } from './nearby.ts'
+import { shortestLegs, type PnData } from './passesNear.ts'
 import { onceSay, rangeSay } from './timesSaid.ts'
 import STATIONS from '../data/stations.json' with { type: 'json' }
 
@@ -255,7 +256,8 @@ function goneSentence(l: string, from: string, end: string | null | undefined, n
   return !!m && trainGone(m[1], stationsIn(m[2]).map((x) => x.code), from, end, now)
 }
 
-export type DaysJourney = { fromCrs: string; toCrs: string; from: string; to: string; route?: string[] }
+/** `closes`: the ids of items that close a line this journey is on without naming it (whyNone()), counted too. */
+export type DaysJourney = { fromCrs: string; toCrs: string; from: string; to: string; route?: string[]; closes?: string[] }
 
 /** Single trains very early or late (before 7am, or from 10pm), grouped as one entry when there
  *  are two or more (John, November 18th 2026). */
@@ -289,8 +291,9 @@ export function forJourney(d0: Days, p: DaysJourney, now = new Date()) {
   // One amended train that has already left A today drops out (John, November 22nd 2026).
   const d = { ...d0, items: d0.items.filter((i) => !goneSingle(i, p.fromCrs, now)) }
   const byStart = (a: Item, b: Item) => (a.planned === b.planned ? (a.start ?? '').localeCompare(b.start ?? '') : a.planned ? 1 : -1)
-  const counted = d.items.filter((i) => matches(i, p.fromCrs, p.toCrs)).sort(byStart)
-  const may = d.items.filter((i) => mayAffect(i, p.fromCrs, p.toCrs, p.route)).sort(byStart)
+  const along = (i: Item) => !!p.closes?.includes(i.id)
+  const counted = d.items.filter((i) => along(i) || matches(i, p.fromCrs, p.toCrs)).sort(byStart)
+  const may = d.items.filter((i) => !along(i) && mayAffect(i, p.fromCrs, p.toCrs, p.route)).sort(byStart)
   const codes = new Set(may.flatMap((i) => stationsIn(i.summary).map((x) => x.code)))
   const involved = [codes.has(p.fromCrs) && p.from, codes.has(p.toCrs) && p.to].filter((x): x is string => !!x)
   return { now: counted.filter((i) => !i.planned), planned: counted.filter((i) => i.planned), may, involved }
@@ -345,6 +348,69 @@ function between(l: string, from: string, to: string): boolean {
     const y = st[i + 1]
     return !!y && /\bbetween $/.test(x.before) && ((x.code === from && y.code === to) || (x.code === to && y.code === from)) && / and /.test(s.slice(x.at, y.at + 1))
   })
+}
+
+// ---- Stations along a closed line (John, December 28th 2026: Marylebone to Aylesbury) ----
+
+/** The stations along the line a sentence says is closed: "between London Marylebone and Aylesbury Vale Parkway via
+ *  Amersham" → Harrow-on-the-Hill … Aylesbury, by the network behind Fact of the Journey (England). Null when it has
+ *  no way between them, or only a long way round (a missing link: Corkickle to Whitehaven went by Carlisle). */
+export function closedLineOf(l: string, d: PnData, pos: Positions): string[] | null {
+  const st = stationsIn(l)
+  const k = st.findIndex((x, i) => /\bbetween $/.test(x.before) && !!st[i + 1])
+  if (k < 0 || !/ and /.test(norm(l).slice(st[k].at, st[k + 1].at + 1))) return null
+  const [x, y, v] = [st[k].code, st[k + 1].code, st[k + 2] && VIA.test(st[k + 2].before) ? st[k + 2].code : null]
+  const calls = v ? [x, v, y] : [x, y]
+  const line = [x]
+  for (let i = 0; i + 1 < calls.length; i++) {
+    const legs = shortestLegs(d, calls[i], calls[i + 1])
+    const straight = apart(pos, calls[i], calls[i + 1])
+    const along = legs.reduce((n, g) => n + (apart(pos, g.from, g.to) ?? Infinity), 0)
+    if (!legs.length || straight === null || along > straight * 1.6 + 2000) return null
+    line.push(...legs.map((g) => g.to))
+  }
+  return line
+}
+
+/** The items closing a line today that both A and B are on. Sure ('none' or 'buses') when trains, or all of them, don't
+ *  run between two stations with A and B between; 'maybe' when a route is named ("via Amersham"), as trains may go
+ *  another way, or only some trains are, or it's only "closing all lines". */
+function alongClosed(items: Item[], from: string, to: string, now: Date, d: PnData, pos: Positions): Closure[] {
+  const out: Closure[] = []
+  for (const item of items) {
+    if (!applies(item, now) || SOME_HOURS.test(item.summary) || singleTrain(item.summary)) continue
+    let how: Closure['how'] | null = null
+    const head = closedByHeadline([item], now)?.how
+    const said = [...(head ? [{ l: item.summary, how: head }] : []), ...todaysAdvice(item.advice, now).flatMap((b) => sentences(b.text))
+      .filter((l) => CLOSES.test(l) && !/\d\d:\d\d|\blate\b|\bearly\b/i.test(l))
+      .map((l) => ({ l, how: /\b(buses|coaches) (will |are )?(replace|replacing)\b/i.test(l) ? 'buses' as const : NOT_RUNNING.test(l) ? 'none' as const : 'maybe' as const }))]
+    for (const s of said) {
+      const line = closedLineOf(s.l, d, pos)
+      if (!line?.includes(from) || !line.includes(to)) continue
+      const sure = s.how !== 'maybe' && !/\bvia\b|long.distance|\blocal\b|\bfast\b|\bdirect\b/i.test(s.l)
+      if (sure) { how = s.how; break }
+      how = 'maybe'
+    }
+    if (how) out.push({ how, item })
+  }
+  return out
+}
+
+/** Why no direct train is on the boards from A to B, as closure() above, then by the line A and B are on when it isn't
+ *  named; and the journey with those items counted, for The days ahead. `net` null: the network couldn't be had. */
+export function whyNone(days: Days, p: DaysJourney, empty: boolean, net: { d: PnData; pos: Positions } | null): { shut: Closure | null; journey: DaysJourney } {
+  const now = new Date(days.taken), j = forJourney(days, p, now)
+  const named = closure([...j.now, ...j.planned], p.fromCrs, p.toCrs, now, empty)
+  const along = net ? alongClosed(days.items, p.fromCrs, p.toCrs, now, net.d, net.pos) : []
+  // A round-up ("Major engineering work during Christmas and New Year") may say so too: listed only when nothing else is.
+  const names = (c: Closure) => stationsIn(c.item.summary).length > 0
+  const listed = along.some(names) || named ? along.filter(names) : along
+  const journey = listed.length ? { ...p, closes: listed.map((c) => c.item.id) } : p
+  if (!empty || (named && named.how !== 'maybe')) return { shut: named, journey }
+  const sure = along.filter((c) => c.how !== 'maybe'), own = sure.find(names) ?? sure[0]
+  // Said only in a round-up: the work's own notice, when the journey has one, is still the one to show.
+  if (own && named && !names(own)) return { shut: { how: own.how, item: named.item }, journey }
+  return { shut: own ?? named ?? along[0] ?? null, journey }
 }
 
 // ---- The parts of National Rail's advice that apply today ----

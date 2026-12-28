@@ -9,7 +9,8 @@ import { WAYS } from '../lib/sentences.ts'
 import { nameOf } from '../lib/stations.ts'
 import { Icon } from './Icon.tsx'
 
-export function WaysRound({ c, from, to, now }: { c: Closure; from: string; to: string; now: Date }) {
+/** `inside`: within Connections' fold, with no card of its own. */
+export function WaysRound({ c, from, to, now, inside }: { c: Closure; from: string; to: string; now: Date; inside?: boolean }) {
   const [pos, setPos] = useState<Positions | null>(null)
   useEffect(() => {
     let current = true
@@ -19,9 +20,8 @@ export function WaysRound({ c, from, to, now }: { c: Closure; from: string; to: 
   if (!pos) return null
   const w = waysRound(c.item, from, to, now, pos)
   if (!w.tickets.length && !w.buses.length) return null
-  return (
-    <section className="card sec block ways">
-      <h3>{WAYS.heading}</h3>
+  const body = (
+    <>
       {w.tickets.length > 0 && (
         <>
           <p>{WAYS.tickets}</p>
@@ -33,7 +33,7 @@ export function WaysRound({ c, from, to, now }: { c: Closure; from: string; to: 
               </li>
             ))}
           </ul>
-          <p className="small muted">{WAYS.which}</p>
+          <p className="small muted">{inside ? WAYS.whichThere : WAYS.which}</p>
         </>
       )}
       {w.buses.length > 0 && (
@@ -42,6 +42,9 @@ export function WaysRound({ c, from, to, now }: { c: Closure; from: string; to: 
           <ul>{w.buses.map((b) => <li key={b}>{b}</li>)}</ul>
         </>
       )}
-    </section>
+    </>
   )
+  return inside
+    ? <div className="ways"><p className="cq">{WAYS.heading}</p>{body}</div>
+    : <section className="card sec block ways"><h3>{WAYS.heading}</h3>{body}</section>
 }

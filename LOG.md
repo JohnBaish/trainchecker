@@ -2,6 +2,23 @@
 
 Newest first; add new entries at the top. `CLAUDE.md` has the current notes.
 
+### December 28th 2026: stations along a closed line; Connections checks the next leg first (branch `claude/funny-faraday-ycjg6j`, not merged; Claude Code)
+
+- **John:** (1) Marylebone to Aylesbury, closed but not named (National Rail: "between London Marylebone and Aylesbury Vale
+  Parkway via Amersham"): trace the line, as proposed. (2) Connections, Reading to Slough then Paddington, offered trains
+  and then couldn't find one: look at the logic.
+- **The line:** `closedLineOf()` follows a closure's "between A and B (via C)" through the Fact of the Journey network
+  (England); a way round much longer than the straight line is ignored (Corkickle to Whitehaven, whose link is missing).
+  `whyNone()`: both ends on the line → the "Be prepared" sentence (Twyford to Paddington, "may be" until now); a route
+  named, or only some trains → "may be" (Aylesbury also has trains by High Wycombe). The item is then in The days ahead.
+  Only with no train on the boards; the network and positions are fetched only then (`useNetwork.ts`).
+- **Connections:** the trains offered from Reading were running; it was Slough to Paddington that had none, found out only
+  after choosing one. Now asked as soon as the next station is chosen: with none, it says so at once, with why, the other
+  ways to go and a link to that journey, and never asks which train. If it can't be asked, the questions go on as before.
+- **For John to confirm:** `noOnward()`, `maybeWork()`, `WAYS.whichThere`, and the "National Rail’s advice" button.
+- **Checked:** all 14 checks (`check-days.ts` 114), `tsc -b`, lint (the known warning), build; the browser at 390px and
+  1200px with this morning's real answers: no errors, no sideways scroll.
+
 ### December 28th 2026: the line closed, when only the advice says so; ways round; live (branch `claude/funny-faraday-ycjg6j`, merged the same day; Claude Code)
 
 - **John** (Reading to London Paddington, 6.32am): the page said "We can't find a direct train … please try another" with

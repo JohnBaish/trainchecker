@@ -13,6 +13,7 @@ import { dateShort, kindOf, num, rangeSay, t12, verdict } from '../lib/sentences
 import { boardImage, deliverImage, isTouch } from '../lib/share.ts'
 import { CheckAgain, type Again } from './CheckAgain.tsx'
 import { Connection } from './Connection.tsx'
+import type { DaysState } from './DaysAhead.tsx'
 import { Exits } from './Exits.tsx'
 import { FindMyTrain } from './FindMyTrain.tsx'
 import { Icon } from './Icon.tsx'
@@ -24,8 +25,8 @@ import { stationLine, type ExitsTable } from '../lib/exits.ts'
 /** `mode`: "train", the train you're on; "track", someone else's train (the arrivals at B as the list). `top`: the time and
  *  Check again, shown until a train is chosen (the panel has its own after). `closed`: the line closed today, with
  *  `toAdvice` to show National Rail's advice in All trains. */
-export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvice }: {
-  a: Analysis; again: Again; mode: 'train' | 'track'; mineId: string | null; setMineId: (id: string | null) => void
+export function MyTrain({ a, days, again, mode, mineId, setMineId, top, closed, toAdvice }: {
+  a: Analysis; days: DaysState; again: Again; mode: 'train' | 'track'; mineId: string | null; setMineId: (id: string | null) => void
   top: ReactNode; closed: 'buses' | 'none' | null; toAdvice: () => void
 }) {
   const meet = mode === 'track'
@@ -232,7 +233,7 @@ export function MyTrain({ a, again, mode, mineId, setMineId, top, closed, toAdvi
       {/* Tell someone first, above the way out (John, December 16th 2026). */}
       <Sec title="Tell someone"><p className="muted">{f.state === 'arrived' ? 'Send the details.' : 'Send the details, with a link they can use to follow your train.'}</p><MessageHome a={a} again={again} fixed={pick.m.id} /></Sec>
       <Exits a={a} fixed={pick.m.id} />
-      <Sec title="Changing trains?"><Connection a={a} again={again} fixed={pick.m.id} /></Sec>
+      <Sec title="Changing trains?"><Connection a={a} days={days} again={again} fixed={pick.m.id} /></Sec>
       {f.state !== 'arrived' && <FactCard key={`${factFrom}-${nextCode}`} from={factFrom} to={a.toCrs} fromName={a.from} toName={a.to} stops={factStops} />}
       {/* The quote of the day back at the bottom (John, December 4th 2026). */}
       <QuoteCard />

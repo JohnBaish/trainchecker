@@ -1121,6 +1121,10 @@ export const uncheckedVerdict = (from: string, to: string): Line[] => [
 export function maybeShare(i: { planned: boolean }, a: { from: string; to: string; now: string; taken: string }): string {
   return `Here's what Trainchecker found at ${t12(a.now)} on ${dateShort(new Date(a.taken))}: no direct trains from ${a.from} to ${a.to} in the next four hours, which may be because of ${i.planned ? 'engineering work' : 'disruption'}.`
 }
+/** Connections, when no train goes from B to C (Claude's drafts, December 28th 2026): said at once, before asking which
+ *  train you're on. A closed line has closedLine()'s words instead of the first. */
+export const noOnward = (at: string, to: string) => `Trainchecker can’t see a direct train from ${at} to ${to} in the next four hours.`
+export const maybeWork = (i: { planned: boolean }) => `That may be because of ${i.planned ? 'engineering work' : 'disruption'}.`
 /** While the engineering work is still being asked for (Claude's draft). */
 export const CHECKING_WORK = 'No direct trains found so far. Checking National Rail’s engineering work…'
 /** The other ways to go, under the closed line's verdict (Claude's drafts). */
@@ -1128,6 +1132,8 @@ export const WAYS = {
   heading: 'Other ways to go',
   tickets: 'National Rail says some tickets are accepted at no extra cost on:',
   which: 'Which tickets count is in their full advice below.',
+  // In Connections, where the advice is on that journey's own page.
+  whichThere: 'Which tickets count is in their full advice.',
   buses: 'Replacement buses:',
 }
 
